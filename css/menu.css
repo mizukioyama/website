@@ -399,7 +399,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
 .header-inner { display: contents; }
 .page-navigation:not(main .page-navigation) { display: none; }
 @media screen and (min-width: 1024px) {
-  h1 { font-family: "Portfolio Shippori", "Shippori Mincho", serif; font-synthesis: none; }
+  h1 { font-family: Jost, "Shippori Mincho", serif; font-synthesis: none; }
   #header-container header {
     position: fixed;
     inset: 0 0 auto;

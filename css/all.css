@@ -376,9 +376,9 @@ hr {
 h1,
 .creator-title {
   width: 100%;
-  font-family: "Shippori Mincho", serif;
+  font-family: Jost, "Shippori Mincho", serif;
   font-optical-sizing: auto;
-  font-weight: 100;
+  font-weight: 400;
 }
 .creator-title { font-weight: 400; }
 
