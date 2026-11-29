@@ -887,6 +887,13 @@ function showModal(item) {
     const modalBox = document.getElementById("modalBox");
     if (!modalBox) return;
 
+    // Previous / next work within the current filtered list.
+    const currentIndex = filtered.indexOf(item);
+    const prevItem = currentIndex > 0 ? filtered[currentIndex - 1] : null;
+    const nextItem = currentIndex >= 0 && currentIndex < filtered.length - 1 ? filtered[currentIndex + 1] : null;
+    const prevLabel = lang === "ja" ? "前の作品" : "Previous";
+    const nextLabel = lang === "ja" ? "次の作品" : "Next";
+
     // 言語別メッセージ
     const inquiryMessage = lang === "ja"
         ? `作品「${item.title.ja}」についてのお問い合せ、購入は当WebサイトのContactページのフォームよりご連絡ください。`
@@ -905,6 +912,7 @@ function showModal(item) {
                 <p>${truncateText(item.caption[lang])}</p>
                 <p>${truncateText(item.textContent[lang])}</p>
             </div>
+            <div class="gallery-modal-ornament" aria-hidden="true"><i></i></div>
             <div class="modal-text">
                 ${descriptionHtml}
                 ${hasLink ? `
@@ -914,6 +922,10 @@ function showModal(item) {
                 <a href="contact.html" class="noise gallery-modal-contact">Contact</a>
 
             </div>
+            </div>
+            <div class="gallery-modal-nav">
+                ${prevItem ? `<button type="button" class="gallery-modal-prev">&#8592; ${prevLabel}</button>` : "<span></span>"}
+                ${nextItem ? `<button type="button" class="gallery-modal-next">${nextLabel} &#8594;</button>` : "<span></span>"}
             </div>
         </div>
     `;
@@ -934,6 +946,8 @@ function showModal(item) {
         document.getElementById("modalCloseBtn")?.focus({ preventScroll: true });
         modalBox.onkeydown = event => {
             if (event.key === "Escape") { event.preventDefault(); closeModal(); }
+            if (event.key === "ArrowLeft" && prevItem) { event.preventDefault(); goToWork(prevItem); }
+            if (event.key === "ArrowRight" && nextItem) { event.preventDefault(); goToWork(nextItem); }
             if (event.key === "Tab") {
                 const controls = [...modalBox.querySelectorAll("a[href],button,[tabindex='0']")].filter(e => e.getClientRects().length);
                 const first = controls[0], last = controls.at(-1);
@@ -943,6 +957,14 @@ function showModal(item) {
         };
 
         document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal, { once: true });
+        const goToWork = (target) => {
+            if (!target) return;
+            showModal(target);
+            const body = modalBox.querySelector(".gallery-modal-body");
+            if (body) body.scrollTop = 0;
+        };
+        modalBox.querySelector(".gallery-modal-prev")?.addEventListener("click", () => goToWork(prevItem));
+        modalBox.querySelector(".gallery-modal-next")?.addEventListener("click", () => goToWork(nextItem));
         if (modalOverlay) modalOverlay.onclick = closeModal;
 
         function closeModal() {
