@@ -1,16 +1,36 @@
 /* Standard-page background source. Home does not import gallery.css or this file.
    Biography / Artist Statement values and layer geometry are preserved verbatim. */
-html,
+html {
+  /* Fallback behind the photo layer (e.g. overscroll). */
+  background-color: #101819;
+}
+
 body {
-  background-image:
-    linear-gradient(rgba(20, 20, 20, 0.3), rgba(20, 20, 20, 0.3)), url("../img/shinju.jpg");
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
   transition:
     background-color 0.5s,
     color 0.5s;
+}
+
+/* Background photo on its own layer (Mizuki 2026-11-29): the dark
+   tint that used to sit on the photo is gone, so the only colour
+   filter left is the main backdrop. The photo's opacity is set
+   here - 0.4 as chosen by Mizuki. Explicit width/height because
+   the shared reset collapses absolutely positioned layers. */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: -1;
+  background-image: url("../img/shinju.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 #vanta-bg,
