@@ -59,17 +59,17 @@
         }
     }
 
-    /* On PC the Gallery bottom spacing joins the other pages (30vmin). */
+    /* On PC the Gallery bottom spacing joins the other pages (28vmin). */
     @media only screen and (min-width:1024px) {
         .art-page main.gallery {
-            padding-bottom: 30vmin;
+            padding-bottom: 28vmin;
         }
     }
 
     /* On tablet the Gallery bottom spacing also joins the other pages. */
     @media only screen and (min-width:600px) and (max-width:1023px) {
         .art-page main.gallery {
-            padding-bottom: 30vmin;
+            padding-bottom: 28vmin;
         }
     }
 

@@ -53,7 +53,7 @@
     top: 52%;
   }
   body:not(.home):not(.art-page):has(.h1-text) main {
-    padding: 0 44px 6rem;
+    padding: 0 44px 8rem;
   }
   body:not(.home) .h1-text {
     position: relative;
@@ -369,7 +369,7 @@
   /* SP spacing unification (Mizuki 2026-11-25): divider lines and
      Policy subheads join the 64px / 32px rhythm. */
   main.order-page .page-line { margin-top: 64px; margin-bottom: 64px; }
-  .art-page main.gallery { padding-bottom: 6rem; }
+  .art-page main.gallery { padding-bottom: 8rem; }
   #policy .page-line { margin-top: 64px; margin-bottom: 64px; }
   .gallery.statement .page-line { margin-top: 64px; margin-bottom: 64px; }
   #policy h3 { margin-top: 32px; }

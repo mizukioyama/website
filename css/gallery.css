@@ -623,7 +623,8 @@ main {
   position: relative;
   width: 100%;
   margin: 0 auto;
-  padding: 30vmin 2rem;
+  /* Bottom spacing matches the top (28vmin) - Mizuki 2026-11-29. */
+  padding: 28vmin 2rem;
   /* Top spacing scaled to 70% (Mizuki 2026-11-25, with the
      phone hero change): the first view starts higher. */
   padding-top: 21vmin;
