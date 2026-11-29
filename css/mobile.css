@@ -36,10 +36,12 @@
     padding-bottom: 10em;
     padding: 5rem 2.5rem 15rem;
     padding-inline: min(2.5rem, calc((100vw - 1rem) / 2));
+    backdrop-filter: blur(15px);
     z-index: 10;
     display: block;
   }
   .art-page main {
+    backdrop-filter: blur(10px);
   }
   /* Full-bleed width, as in gallery.css (Mizuki
      2026-11-22). */
@@ -146,7 +148,7 @@
   ======================================== */
   .art-page .gallery {
     padding: 0 0 30vmin clamp(1.25rem, calc(0.8rem + 2vw), 2.5rem);
-    background-color: transparent;
+    background-color: rgba(0, 0, 0, 0.6);
   }
 
   .art-page #category-glass-overlay {

@@ -12,11 +12,13 @@ body {
 }
 
 /* Background photo on its own layer (Mizuki 2026-11-29). The
-   photo's opacity is set here - 0.2 as chosen by Mizuki. The
-   softness the frosted main used to give it is applied directly
-   (blur + slight scale so the blurred edge stays off-screen).
+   photo's opacity is set here - 0.2 as chosen by Mizuki.
    Explicit width/height because the shared reset collapses
-   absolutely positioned layers. */
+   absolutely positioned layers. The one dark colour filter is
+   main's own background, above the photo and the sphere: the
+   sphere was briefly moved above it for stronger colours, but
+   Mizuki chose the softer frosted look with the sphere behind
+   main again (2026-11-29). */
 body::before {
   content: "";
   position: fixed;
@@ -31,31 +33,6 @@ body::before {
   background-size: cover;
   background-position: center;
   opacity: 0.2;
-  filter: blur(10px);
-  transform: scale(1.06);
-  pointer-events: none;
-}
-
-@media screen and (max-width: 600px) {
-  body::before {
-    filter: blur(15px);
-  }
-}
-
-/* The one dark colour filter (Mizuki 2026-11-29): it used to be
-   main's own background, which sat above the sphere and washed
-   its gradient colours out. As a background layer below the
-   sphere it darkens only the photo and the ink field. */
-body::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  z-index: -1;
-  background-color: rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
 
@@ -71,10 +48,6 @@ body::after {
 
 #vanta-bg-bio {
   opacity: 0.75;
-  /* Its own slight blur (Mizuki 2026-11-29): the softness no
-     longer depends on main's backdrop-filter, which did not
-     reach the sphere on his phone. */
-  filter: blur(2px);
 }
 
 /* Match Biography/Statement: overlay (5) stays below the reading/artwork layer (10).
