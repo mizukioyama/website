@@ -12,7 +12,7 @@ body {
 }
 
 /* Background photo on its own layer (Mizuki 2026-11-29). The
-   photo's opacity is set here - 0.15 as chosen by Mizuki.
+   photo's opacity is set here - 0.1 as chosen by Mizuki.
    Explicit width/height because the shared reset collapses
    absolutely positioned layers. The one dark colour filter is
    main's own background, above the photo and the sphere: the
@@ -32,7 +32,7 @@ body::before {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  opacity: 0.15;
+  opacity: 0.1;
   pointer-events: none;
 }
 
@@ -50,7 +50,7 @@ body::before {
   opacity: 0.75;
   /* Extra softness for the sphere only (Mizuki 2026-11-29),
      on top of main's frosted backdrop-filter. */
-  filter: blur(2px);
+  filter: blur(4px);
 }
 
 /* Match Biography/Statement: overlay (5) stays below the reading/artwork layer (10).
