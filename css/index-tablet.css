@@ -124,14 +124,17 @@
     margin: 0;
   }
 
-  .home .button-wrap,
   .home .button {
     margin-top: 0;
   }
 
+  .home .button-wrap {
+    margin-top: -4px;
+  }
+
   .home .button {
     font-size: 12px;
-    padding: 12px 6px;
+    padding: 10px 40px;
     width: auto;
     min-height: 44px;
   }
