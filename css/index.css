@@ -932,8 +932,8 @@ body.card-liquid-on .card__slide::after {
 
 .content__slide {
   display: grid;
-  justify-content: center;
-  justify-items: center;
+  justify-content: end;
+  justify-items: end;
   gap: 16px;
   align-content: safe center;
   overflow-y: auto;
@@ -941,7 +941,7 @@ body.card-liquid-on .card__slide::after {
   top: 0;
   width: min(560px, calc(100% - 48px));
   height: 100%;
-  margin: 0 auto;
+  margin: 0 16px 0 auto;
   pointer-events: none;
 }
 
@@ -955,7 +955,8 @@ body.card-liquid-on .card__slide::after {
 
 .content__slide.active .title__inner,
 .content__slide.active .desc,
-.content__slide.active .button-wrap {
+.content__slide.active .button-wrap,
+.content__slide.active .card-subname {
   opacity: 1;
   transform: translateX(0);
 }
@@ -974,7 +975,8 @@ body.card-liquid-on .card__slide::after {
 
 .content__slide.exit .title__inner,
 .content__slide.exit .desc,
-.content__slide.exit .button-wrap {
+.content__slide.exit .button-wrap,
+.content__slide.exit .card-subname {
   transform: translateX(-2.5rem);
   transition: transform 400ms ease-out, opacity 300ms linear;
 }
@@ -990,7 +992,8 @@ body.card-liquid-on .card__slide::after {
 /*== タイトル、説明文、ボタンのアニメーションスタイリング ==*/
 .title__inner,
 .desc,
-.button-wrap {
+.button-wrap,
+.card-subname {
   opacity: 0;
   position: relative;
   transform: translateX(-5.5rem);
@@ -1000,7 +1003,7 @@ body.card-liquid-on .card__slide::after {
 .top-page h1.title,
 .top-page h2.title {
   width: fit-content;
-  font-size: var(--type-home-title-size);
+  font-size: clamp(30px, calc(24px + 1.2vw), 44px);
   /* Same typeface as the slide-2 heading (the inherited
      body stack), per Mizuki 2026-11-20. */
   font-family: inherit;
@@ -1016,16 +1019,26 @@ body.card-liquid-on .card__slide::after {
   justify-content: flex-start;
   color: var(--inv);
   -webkit-text-fill-color: var(--inv);
-  font-weight: 200;
-  /* Heading noise: denser dots than the shared .noise
-     (gap x2 instead of x3, Mizuki 2026-11-20). */
-  -webkit-mask: repeating-radial-gradient(circle at center, #000, var(--lines), #000, 0, #0000, calc(var(--lines) * 2), #0000 0);
-  mask: repeating-radial-gradient(circle at center, #000, var(--lines), #000, 0, #0000, calc(var(--lines) * 2), #0000 0);
+  font-weight: 300;
+  /* Solid paint (Mizuki 2026-11-30): the dotted mask made
+     the card text hard to read over the artwork, so the
+     card headings no longer use it. The shared .noise rule
+     in noise.css also sets a mask, hence the explicit none. */
+  -webkit-mask: none;
+  mask: none;
   text-shadow: none;
   line-height: 1.2;
   letter-spacing: clamp(2.56px, calc(2.16px + 0.055vw), 2.88px);
 }
 
+
+.top-page .title span {
+  /* The language spans inside the heading must keep the
+     heading's size; the shared Home span rule would
+     otherwise shrink them to the small span size. */
+  font-size: inherit;
+  letter-spacing: inherit;
+}
 
 .top-page .title:nth-child(even)::before {
   transition-delay: 200ms;
@@ -1034,13 +1047,68 @@ body.card-liquid-on .card__slide::after {
 }
 
 /*== 内容 ==*/
+/* Small line above the name, and the quiet name line under
+   it (poster-style card text, Mizuki 2026-11-30). */
+.desc--above {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.content__slide.active .desc--above {
+  transition-delay: 1700ms;
+}
+
+.card-subname {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: rgba(249, 250, 251, 0.75);
+  margin: 0;
+  text-align: right;
+}
+
+.card-subname span {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.content__slide.active .card-subname {
+  transition-delay: 2000ms;
+}
+
+/* Small detail block at the card's lower left, like the
+   detail column on an exhibition poster. */
+.card-detail {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  color: rgba(249, 250, 251, 0.7);
+  text-align: left;
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+
+.card-detail span {
+  font-size: inherit;
+}
+
+.content__slide.active .card-detail {
+  opacity: 1;
+  transition-delay: 2300ms;
+}
+
 .desc {
   font-family: "Shippori Mincho", serif;
-  color: #f9fafbb3;
+  color: #f9fafbe6;
   text-shadow: 1px 1px 10px rgba(15, 53, 43);
-  margin: 0 auto;
-  font-size: var(--type-home-p-size);
-  line-height: 1.8;
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.9;
 }
 
 .content__slide:nth-child(even) .title {
@@ -1052,8 +1120,15 @@ body.card-liquid-on .card__slide::after {
 .content__slide:nth-child(even) .button-wrap {
   /* Same text color as slide 1 (Mizuki 2026-11-20);
      shadow follows slide 1's desc for legibility. */
-  color: #f9fafbb3;
+  color: #f9fafbe6;
   text-shadow: 1px 1px 10px rgba(15, 53, 43);
+}
+
+.content__slide:nth-child(even) .desc {
+  /* The long slide-2 text reads left-aligned; its box
+     stays anchored to the right like the other text. */
+  text-align: left;
+  max-width: 88%;
 }
 
 /*==================================== button ==*/
@@ -1061,8 +1136,8 @@ body.card-liquid-on .card__slide::after {
   width: 100%;
   display: flex;
   position: relative;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-end;
+  text-align: right;
   /* Per-breakpoint spacing (Mizuki 2026-11-30): the grid gap
      (16px) plus this margin gives desktop 24px before the
      button; tablet and phone zero the margin and keep 16px. */
@@ -1110,6 +1185,34 @@ body.card-liquid-on .card__slide::after {
 
 .button:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Text-link button (Mizuki 2026-11-30): in the poster-style
+   card layout the View action is a quiet underlined word,
+   not a pill. The ring and glass are removed. */
+.top-page .button {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 6px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(244, 246, 249, 0.55);
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.top-page .button::before {
+  display: none;
+}
+
+.top-page .button:hover {
+  box-shadow: none;
 }
 
 /* The three-colour ring, same as the NEXT button
@@ -1319,7 +1422,8 @@ footer,
   }
 
   .desc {
-    margin: 0 auto;
+    margin: 0;
+    font-size: 11px;
   }
 
   .button-wrap,

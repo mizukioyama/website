@@ -121,7 +121,7 @@
   }
 
   .home .desc {
-    margin: 0 auto;
+    margin: 0;
   }
 
   .home .button-wrap,
@@ -130,8 +130,10 @@
   }
 
   .home .button {
-    font-size: var(--font-ui-size);
-    padding: 1rem 0.5rem;
+    font-size: 12px;
+    padding: 12px 6px;
+    width: auto;
+    min-height: 44px;
   }
 
   /* menu.css mobile-equivalent rules, scoped to home */
