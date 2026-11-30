@@ -295,7 +295,7 @@ const HEADER_MARKUP = `
     <small>前のページへ</small>
   </a>
   <a class="frame-instagram" href="https://www.instagram.com/o.mizuki_1998" target="_blank" rel="noopener" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="frameIgGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#79aebb" stop-opacity="0.95"/><stop offset="0.33" stop-color="#f9fafb" stop-opacity="0.95"/><stop offset="0.66" stop-color="#54648f" stop-opacity="0.95"/><stop offset="1" stop-color="#101918" stop-opacity="0.95"/><animateTransform id="frameIgSpin" attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="14s" repeatCount="indefinite" begin="0s"/></linearGradient></defs><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" stroke="url(#frameIgGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#frameIgGrad)"/><circle cx="17.2" cy="6.8" r="0.6" fill="url(#frameIgGrad)" stroke="none"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="frameIgGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#79aebb" stop-opacity="0.95"/><stop offset="0.33" stop-color="#f9fafb" stop-opacity="0.95"/><stop offset="0.66" stop-color="#54648f" stop-opacity="0.95"/><stop offset="1" stop-color="#101918" stop-opacity="0.95"/></linearGradient></defs><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" stroke="url(#frameIgGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#frameIgGrad)"/><circle cx="17.2" cy="6.8" r="0.6" fill="url(#frameIgGrad)" stroke="none"/></svg>
   </a>
   <div class="frame-copy">&copy; <span id="frameYear"></span> Mizuki Oyama</div>
 </header>
@@ -1115,6 +1115,49 @@ function initializeFrameLiquid() {
 // says the page is already being displayed. The modal
 // closes on any tap, on Escape, or by itself after a
 // moment.
+// Instagram icon gradient: one turn every 14s, driven from here
+// (the SMIL animateTransform was removed from the markup). Every
+// 2-4 turns the gradient briefly whirls: over 2s the speed rises
+// to about 12x and falls back on a sine bump, adding roughly one
+// extra turn (Mizuki 2026-11-30).
+function initializeInstagramWhirl() {
+  const grad = document.getElementById('frameIgGrad');
+  if (!grad || grad.dataset.whirlStarted) return;
+  grad.dataset.whirlStarted = '1';
+  const BASE = 360 / 14;
+  const WHIRL_MS = 2000;
+  const nextCountdown = () => 2 + Math.floor(Math.random() * 3);
+  let angle = 0;
+  let last = performance.now();
+  let countdown = nextCountdown();
+  let whirlStart = null;
+  function frame(now) {
+    let dt = (now - last) / 1000;
+    last = now;
+    if (dt > 0.1) dt = 0.1;
+    if (dt < 0) dt = 0;
+    let mult = 1;
+    if (whirlStart !== null) {
+      const p = (now - whirlStart) / WHIRL_MS;
+      if (p >= 1) {
+        whirlStart = null;
+        countdown = nextCountdown();
+      } else {
+        mult = 1 + 11 * Math.sin(Math.PI * p);
+      }
+    }
+    const prev = angle;
+    angle += BASE * mult * dt;
+    if (whirlStart === null && Math.floor(angle / 360) > Math.floor(prev / 360)) {
+      countdown -= 1;
+      if (countdown <= 0) whirlStart = now;
+    }
+    grad.setAttribute('gradientTransform', `rotate(${(angle % 360).toFixed(2)} 0.5 0.5)`);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 function initializeCurrentPageModal() {
   if (document.querySelector('.current-page-modal')) return;
   const modal = document.createElement('div');
@@ -1183,7 +1226,9 @@ function initializeHeader() {
     const frameYear = document.getElementById("frameYear");
     if (frameYear) frameYear.textContent = String(new Date().getFullYear());
     // Instagram icon: its gradient rotates continuously
-    // (SMIL, begin="0s", 14s per turn - Mizuki 2026-11-25).
+    // (14s per turn, with a brief faster whirl every 2-4
+    // turns - Mizuki 2026-11-25, whirl added 2026-11-30).
+    initializeInstagramWhirl();
     setupFramePrev();
     initializeFrameLiquid();
 
