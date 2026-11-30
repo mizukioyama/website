@@ -572,6 +572,30 @@ main li {
   opacity: 1;
 }
 
+/* Category items on tablet/PC get the same readable treatment
+   as SP (Mizuki 2026-11-30): the grain-painted text (.noise)
+   at 40% opacity is hard to read at these sizes too, so paint
+   the items solid. */
+@media (min-width: 600px) {
+  .art-page #category-menu li[data-category] {
+    color: var(--inv);
+    -webkit-text-fill-color: var(--inv);
+    background-image: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    mask-image: none;
+    -webkit-mask-image: none;
+    opacity: 0.8;
+  }
+
+  .art-page #category-menu li[data-category].active {
+    color: var(--accent);
+    -webkit-text-fill-color: var(--accent);
+    text-shadow: none;
+    opacity: 1;
+  }
+}
+
 #sidebar-container .noise {
   background-image: linear-gradient(to right, var(--inv));
 }
