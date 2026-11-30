@@ -1062,7 +1062,10 @@ body.card-liquid-on .card__slide::after {
   position: relative;
   justify-content: center;
   text-align: center;
-  margin-top: 1rem;
+  /* Per-breakpoint spacing (Mizuki 2026-11-30): the grid gap
+     (16px) plus this margin gives desktop 24px before the
+     button; tablet and phone zero the margin and keep 16px. */
+  margin-top: 0.5rem;
   gap: 0;
 }
 
@@ -1290,7 +1293,10 @@ footer,
 
   .date {
     letter-spacing: var(--legacy-px-0_05);
-    bottom: calc(3% - 0.5rem);
+    /* Per-breakpoint spacing (Mizuki 2026-11-30): a fixed
+       offset suited to the phone card; the old 3% of the
+       card height left only ~6px under the strip. */
+    bottom: 12px;
   }
 
   .date:before {
