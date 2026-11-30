@@ -1079,7 +1079,7 @@ body.card-liquid-on .card__slide::after {
    alignment of the lines around it (a deliberate break). */
 .card-bigword {
   font-size: clamp(18px, calc(17px + 0.35vw), 26px);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.10em;
   color: #f4f6f9;
   margin: 0;
@@ -1315,7 +1315,7 @@ body.card-liquid-on .card__slide::after {
   align-items: center;
   justify-content: center;
   width: auto;
-  min-height: 42px;
+  min-height: 36px;
   margin: 0;
   padding: 10px 40px;
   font-size: 11px;
