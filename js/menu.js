@@ -1115,7 +1115,7 @@ function initializeFrameLiquid() {
 // says the page is already being displayed. The modal
 // closes on any tap, on Escape, or by itself after a
 // moment.
-// Instagram icon gradient: one turn every 14s, driven from here
+// Instagram icon gradient: one turn every 8s, driven from here
 // (the SMIL animateTransform was removed from the markup). Every
 // 2-4 turns the gradient briefly whirls: over 2s the speed rises
 // to about 12x and falls back on a sine bump, adding roughly one
@@ -1124,7 +1124,7 @@ function initializeInstagramWhirl() {
   const grad = document.getElementById('frameIgGrad');
   if (!grad || grad.dataset.whirlStarted) return;
   grad.dataset.whirlStarted = '1';
-  const BASE = 360 / 14;
+  const BASE = 360 / 8;
   const WHIRL_MS = 2000;
   const nextCountdown = () => 2 + Math.floor(Math.random() * 3);
   let angle = 0;
@@ -1226,7 +1226,7 @@ function initializeHeader() {
     const frameYear = document.getElementById("frameYear");
     if (frameYear) frameYear.textContent = String(new Date().getFullYear());
     // Instagram icon: its gradient rotates continuously
-    // (14s per turn, with a brief faster whirl every 2-4
+    // (8s per turn, with a brief faster whirl every 2-4
     // turns - Mizuki 2026-11-25, whirl added 2026-11-30).
     initializeInstagramWhirl();
     setupFramePrev();
