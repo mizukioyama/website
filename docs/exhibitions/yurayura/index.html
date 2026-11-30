@@ -101,6 +101,19 @@
             margin: 13.5vmin auto 0;
         }
 
+        /* Remove the double-counted vertical offsets left over from
+           the absolute-hero era (Mizuki 2026-11-30): the shared
+           36vmin hero gap already positions the content. */
+        @media (min-width: 600px) {
+            .exhibition-page .exhibition-box {
+                padding-top: 0;
+            }
+
+            .exhibition-page .content {
+                margin-top: 0;
+            }
+        }
+
         .exhibition-page .content > h2,
         .exhibition-page section > h2 {
             justify-content: flex-start;
