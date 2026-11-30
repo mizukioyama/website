@@ -313,8 +313,9 @@
     .policy-modal-header, #policy-modal-content { padding: clamp(24px, 2.4vw, 40px); }
     .policy-modal-header h2 { font-size: var(--type-home-modal-h2-size); margin: 0; }
     .policy-modal-header .modal-close-label { margin: 0; padding: 8px; display: inline-flex; gap: 8px; }
-    /* Policy reading uses the existing 14-16px UI token; artwork/thanks retain their modal token. */
-    #policy-modal-content p { font-size: var(--font-ui-size); line-height: 1.8; margin: 0 0 20px; }
+    /* Policy reading text is 12px like the other modals (Mizuki, 2026-11-30). */
+    #policy-modal-content p { font-size: 12px; line-height: 1.8; margin: 0 0 20px; }
+    .policy-modal-header { border-bottom: 1px solid rgba(244, 246, 249, .18); }
     #policy-modal-content > .content { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; }
     #policy-modal-content :is(h2, h3) { color: inherit; background: none; background-clip: border-box; -webkit-text-fill-color: currentColor; mask: none; animation: none; text-shadow: none; }
     #policy-modal-content h2 { font-size: var(--type-home-modal-h2-size); margin: 0 0 24px; color: #f4f6f9; }
