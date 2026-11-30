@@ -1115,17 +1115,21 @@ function initializeFrameLiquid() {
 // says the page is already being displayed. The modal
 // closes on any tap, on Escape, or by itself after a
 // moment.
-// Instagram icon gradient: one turn every 8s, driven from here
+// Instagram icon gradient: one turn every 6s, driven from here
 // (the SMIL animateTransform was removed from the markup). Every
-// 2-4 turns the gradient briefly whirls: over 2s the speed rises
-// to about 12x and falls back on a sine bump, adding roughly one
-// extra turn (Mizuki 2026-11-30).
+// 2-4 turns the gradient briefly whirls: over 3s it turns 3
+// times in total, the speed rising and falling on a sine bump
+// (Mizuki 2026-11-30).
 function initializeInstagramWhirl() {
   const grad = document.getElementById('frameIgGrad');
   if (!grad || grad.dataset.whirlStarted) return;
   grad.dataset.whirlStarted = '1';
-  const BASE = 360 / 8;
-  const WHIRL_MS = 2000;
+  const BASE = 360 / 6;
+  const WHIRL_MS = 3000;
+  const WHIRL_TURNS = 3;
+  // Sine-bump strength so one whirl turns WHIRL_TURNS times in
+  // total: BASE*T*(1 + bump*2/PI) = WHIRL_TURNS*360.
+  const WHIRL_BUMP = (WHIRL_TURNS * 360) / (BASE * (WHIRL_MS / 1000)) * (Math.PI / 2) - Math.PI / 2;
   const nextCountdown = () => 2 + Math.floor(Math.random() * 3);
   let angle = 0;
   let last = performance.now();
@@ -1143,7 +1147,7 @@ function initializeInstagramWhirl() {
         whirlStart = null;
         countdown = nextCountdown();
       } else {
-        mult = 1 + 11 * Math.sin(Math.PI * p);
+        mult = 1 + WHIRL_BUMP * Math.sin(Math.PI * p);
       }
     }
     const prev = angle;
@@ -1226,7 +1230,7 @@ function initializeHeader() {
     const frameYear = document.getElementById("frameYear");
     if (frameYear) frameYear.textContent = String(new Date().getFullYear());
     // Instagram icon: its gradient rotates continuously
-    // (8s per turn, with a brief faster whirl every 2-4
+    // (6s per turn, with a brief faster whirl every 2-4
     // turns - Mizuki 2026-11-25, whirl added 2026-11-30).
     initializeInstagramWhirl();
     setupFramePrev();
