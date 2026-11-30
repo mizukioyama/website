@@ -274,6 +274,9 @@
   }
 
   .art-page #category-menu li[data-category].active {
+    color: var(--accent);
+    -webkit-text-fill-color: var(--accent);
+    text-shadow: none;
     opacity: 1;
   }
 
