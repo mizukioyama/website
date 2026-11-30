@@ -64,6 +64,17 @@
      device pixels beyond 1:1 buy nothing and only make the
      compositor move larger textures. */
   var MAX_DPR = 1.0;
+  /* The fog is drawn on a half-resolution canvas and upscaled
+     by the compositor (the canvas CSS size stays 100%). Fog is
+     soft by nature, so the upscale is invisible, while the
+     per-frame blending work drops to about a quarter: at full
+     resolution the field's overdraw kept a slow phone from
+     holding a steady frame rate, and the cover advanced in
+     visible steps (flicker). The field's absolute motion
+     values (drift, wander) are scaled by the same factor in
+     makeField, so the visible motion is unchanged
+     (Mizuki 2026-11-30). */
+  var RENDER_SCALE = 0.5;
   /* Neutral fog wash colour (no tint). */
   var WASH = "46,46,46";
   /* The flat cover colour, brightness-matched to the average
@@ -300,14 +311,14 @@
           spr: Math.floor(Math.random() * 6),
           rot: Math.random() * Math.PI * 2,
           rotV: (Math.random() - 0.5) * 0.05,
-          drift: layer.drift * (0.7 + Math.random() * 0.6),
+          drift: layer.drift * (0.7 + Math.random() * 0.6) * RENDER_SCALE,
           opacity: layer.opacity * (0.7 + Math.random() * 0.5),
           delay: edgeDist * FRONT_LAG,
           ph1: Math.random() * Math.PI * 2,
           ph2: Math.random() * Math.PI * 2,
           f1: 0.25 + Math.random() * 0.3,
           f2: 0.7 + Math.random() * 0.6,
-          wander: layer.wander * (0.7 + Math.random() * 0.6),
+          wander: layer.wander * (0.7 + Math.random() * 0.6) * RENDER_SCALE,
           breathPh: Math.random() * Math.PI * 2
         });
       }
@@ -390,8 +401,8 @@
     overlay.className = "page-transition-overlay";
     overlay.setAttribute("aria-hidden", "true");
     var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    var cw = Math.max(1, Math.round((window.innerWidth || 1024) * dpr));
-    var ch = Math.max(1, Math.round((window.innerHeight || 768) * dpr));
+    var cw = Math.max(1, Math.round((window.innerWidth || 1024) * dpr * RENDER_SCALE));
+    var ch = Math.max(1, Math.round((window.innerHeight || 768) * dpr * RENDER_SCALE));
     function makeCanvas(cls) {
       var canvas = document.createElement("canvas");
       canvas.className = cls;
@@ -516,12 +527,13 @@
       var px = p.x + field.wind.x * p.drift * driftBoost * timeSec + wx;
       var py = p.y + field.wind.y * p.drift * driftBoost * timeSec + wy;
       var sz = p.size * scale * (1 + 0.05 * Math.sin(timeSec * 0.4 + p.breathPh));
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(p.rot + p.rotV * timeSec);
+      /* No per-particle rotation here: the sprites are
+         amorphous clouds whose turning is imperceptible over
+         a transition, and dropping the save/translate/rotate
+         path keeps the draw cheap (the gate's own loop in
+         js/gate-fog.js keeps its rotation). */
       ctx.globalAlpha = alpha;
-      ctx.drawImage(fogSprites[p.spr % fogSprites.length], -sz / 2, -sz / 2, sz, sz);
-      ctx.restore();
+      ctx.drawImage(fogSprites[p.spr % fogSprites.length], px - sz / 2, py - sz / 2, sz, sz);
     }
     ctx.restore();
     ctx.globalAlpha = 1;
