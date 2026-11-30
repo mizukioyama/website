@@ -1119,10 +1119,8 @@ body.card-liquid-on .card__slide::after {
   font-size: var(--head-fs);
   font-weight: 400;
   line-height: 1.35;
-  /* The glyph pitch is set so the five glyphs fill exactly
-     the height of the four lines beside them: the vertical
-     and horizontal texts then share the same top edge. */
-  letter-spacing: calc((var(--points-fs) * 1.52) - var(--head-fs));
+  /* Fixed glyph pitch (Mizuki 2026-12-01). */
+  letter-spacing: 2px;
   color: #f9fafb;
   margin: 0;
   opacity: 0;
@@ -1131,8 +1129,7 @@ body.card-liquid-on .card__slide::after {
 
 .card-points-head[lang="en"] {
   text-orientation: upright;
-  /* Six glyphs filling the same height as the lines. */
-  letter-spacing: calc((var(--points-fs) * 1.2667) - var(--head-fs));
+  letter-spacing: 2px;
 }
 
 .content__slide.active .card-points-head {
@@ -1529,7 +1526,7 @@ footer,
     /* Per-breakpoint spacing (Mizuki 2026-11-30): a fixed
        offset suited to the phone card; the old 3% of the
        card height left only ~6px under the strip. */
-    bottom: 12px;
+    bottom: 10px;
   }
 
   .date:before {
