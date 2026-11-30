@@ -997,7 +997,8 @@ body.card-liquid-on .card__slide::after {
   transition: transform 800ms cubic-bezier(0.165, 0.84, 0.44, 1), opacity 200ms linear;
 }
 
-.top-page h1.title {
+.top-page h1.title,
+.top-page h2.title {
   width: fit-content;
   font-size: var(--type-home-title-size);
   /* Same typeface as the slide-2 heading (the inherited
@@ -1238,6 +1239,13 @@ footer,
   .content__slide {
     width: calc(100% - 64px);
     gap: 16px;
+  }
+
+  .top-page h2.title {
+    /* Phones only (Mizuki 2026-11-30): at the shared title
+       size the slide-2 heading wraps to two lines inside
+       the 232px slide; 19px keeps it on one line. */
+    font-size: 19px;
   }
 
   .creator {
