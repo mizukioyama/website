@@ -912,7 +912,7 @@ function showModal(item) {
                 <p>${truncateText(item.caption[lang])}</p>
                 <p>${truncateText(item.textContent[lang])}</p>
             </div>
-            <div class="gallery-modal-ornament" aria-hidden="true"><i></i></div>
+            <div class="gallery-modal-ornament" aria-hidden="true"></div>
             <div class="modal-text">
                 ${descriptionHtml}
                 ${hasLink ? `
