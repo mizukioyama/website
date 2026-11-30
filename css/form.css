@@ -443,10 +443,10 @@ input:-webkit-autofill:focus {
   color: var(--inv); background: rgba(0,0,0,.94); border: 1px solid rgba(255,255,255,.14);
   box-shadow: 0 3px 10px rgba(0,0,0,.5);
 }
-#thanksModal .thanks-modal-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#thanksModal .thanks-modal-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid rgba(244,246,249,.18); padding-top: 16px; }
 #thanksModal .modal-content p {
   width: 100%; min-width: 0; margin: 0 0 24px; overflow-wrap: anywhere;
-  font-size: var(--type-home-modal-body-size); line-height: 1.8;
+  font-size: 12px; line-height: 1.8;
 }
 #thanksModal .modal-content p:last-child { margin-bottom: 0; }
 #thanksModal .close {
