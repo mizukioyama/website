@@ -154,7 +154,11 @@
   .art-page #category-glass-overlay {
     position: fixed;
     inset: 0;
-    z-index: 2999;
+    /* Must stay at 0: at z-index >= 1 this overlay paints above the
+       whole gallery box (including the category menu it belongs to),
+       which made the open menu unreadable (Mizuki report, 2026-11-30).
+       The !important is needed because menu.js sets z-index inline. */
+    z-index: 0 !important;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -253,6 +257,24 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+  }
+
+  /* Category items: the grain-painted text (.noise) is unreadable at
+     this size over the glass panel, so paint them solid (Mizuki report,
+     2026-11-30). */
+  .art-page #category-menu li[data-category] {
+    color: var(--inv);
+    -webkit-text-fill-color: var(--inv);
+    background-image: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    mask-image: none;
+    -webkit-mask-image: none;
+    opacity: 0.8;
+  }
+
+  .art-page #category-menu li[data-category].active {
+    opacity: 1;
   }
 
   body p:nth-child(n + 1) {
