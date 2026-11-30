@@ -741,7 +741,7 @@ body.back--anim .card__slide:not(.active) .date {
 .content__ping::before, .content__ping::after {
   content: ""; display: block; position: absolute;
   width: 28px; height: 1px; left: 8px; top: 50%;
-  background: linear-gradient(90deg, rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95), rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95));
+  background: linear-gradient(90deg, rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95), rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95));
   pointer-events: none;
 }
 .content__ping::after {
@@ -754,7 +754,7 @@ body.back--anim .card__slide:not(.active) .date {
    card's bottom-right corner (flush right, 14px above the
    bottom). The glass itself is nearly clear (no blur, no
    white tint); the design is the rim: a faint ring in the
-   TOP page's own colors (blue #5ddcff / #3c67e3, white
+   TOP page's own colors (blue #79aebb / #54648f, white
    #f9fafb, black #101918) at 35% intensity, with a soft
    glow behind it. Square corners. */
 .card-nav {
@@ -807,11 +807,11 @@ body.back--anim .card__slide:not(.active) .date {
   height: 100%;
   padding: 1.5px;
   background: conic-gradient(from var(--ring-angle, 210deg),
-    rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95),
-    rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95),
-    rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95),
-    rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95),
-    rgba(93, 220, 255, 0.95));
+    rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95),
+    rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95),
+    rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95),
+    rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95),
+    rgba(121, 174, 187, 0.95));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1122,11 +1122,11 @@ body.card-liquid-on .card__slide::after {
   height: 100%;
   padding: 1.5px;
   background: conic-gradient(from var(--ring-angle, 210deg),
-    rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95),
-    rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95),
-    rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95),
-    rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95),
-    rgba(93, 220, 255, 0.95));
+    rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95),
+    rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95),
+    rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95),
+    rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95),
+    rgba(121, 174, 187, 0.95));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1371,11 +1371,11 @@ footer,
   height: 100%;
   padding: 1.5px;
   background: conic-gradient(from var(--ring-angle, 210deg),
-    rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95),
-    rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95),
-    rgba(93, 220, 255, 0.95), rgba(249, 250, 251, 0.95),
-    rgba(60, 103, 227, 0.95), rgba(16, 25, 24, 0.95),
-    rgba(93, 220, 255, 0.95));
+    rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95),
+    rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95),
+    rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95),
+    rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95),
+    rgba(121, 174, 187, 0.95));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
