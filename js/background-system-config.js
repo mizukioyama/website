@@ -27,8 +27,8 @@
      lines take the gradient; the ink background stays untouched. */
   const SPHERE_GRADIENT = {
     white: "#f9fafb",
-    cyan: "#5ddcff",
-    blue: "#3c67e3",
+    cyan: "#79aebb",
+    blue: "#54648f",
     grey: "#6b7278",
     periodMs: 60000,
     swing: 0.05
