@@ -629,13 +629,18 @@ html[lang="ja"] .creator-title {
   transform-origin: 0 50%;
   transform: rotate(0deg);
   font-weight: 400;
-  font-size: var(--type-home-date-size);
+  /* Unified with the number at the smaller size
+     (Mizuki 2026-12-01): the strip now uses the same
+     fluid token as the number. */
+  font-size: var(--type-home-span-size);
   z-index: -1;
 }
 
 .date__time {
   opacity: 0.75;
-  font-size: var(--type-home-time-size);
+  /* Keeps the designed 0.7 ratio to the strip size
+     now that the strip itself shrank (Mizuki 2026-12-01). */
+  font-size: 0.7em;
   letter-spacing: var(--legacy-px-0_05);
 }
 
@@ -805,7 +810,7 @@ body.back--anim .card__slide:not(.active) .date {
   z-index: 12;
   padding: 0.55em 0.95em;
   font-family: "Shippori Mincho", serif;
-  font-size: 18px;
+  font-size: clamp(16px, calc(15px + 0.3vw), 20px);
   letter-spacing: 0.18em;
   color: #f4f4ee;
   /* Frosted glass (Mizuki 2026-11-20): blur 12px, no white
@@ -821,10 +826,10 @@ body.back--anim .card__slide:not(.active) .date {
   cursor: pointer;
 }
 
-/* NEXT size (Mizuki 2026-11-25): PC and SP were chosen
-   separately - PC larger (19px), tablet keeps 18px. */
+/* NEXT size (Mizuki 2026-12-01): one fluid size,
+   16px to 20px, on every width. */
 @media screen and (min-width: 1024px) {
-  .card-nav { font-size: 19px; }
+  .card-nav { font-size: clamp(16px, calc(15px + 0.3vw), 20px); }
 }
 
 .card-nav::before {
@@ -1286,6 +1291,12 @@ h2.title span {
 .desc--above {
   font-size: clamp(7px, calc(6.5px + 0.2vw), 10px);
   letter-spacing: 0.14em;
+}
+
+/* The small line shares the prose size (Mizuki
+   2026-12-01): unified at the smaller of the two. */
+.content__slide .desc--above {
+  font-size: var(--points-fs);
 }
 
 .content__slide.active .desc--above {
@@ -1899,7 +1910,13 @@ footer,
     min-height: 40px;
   }
   .card-nav {
-    font-size: 16px;
+    font-size: clamp(16px, calc(15px + 0.3vw), 20px);
+  }
+
+  /* The number shares the date strip's 11px on phones
+     (Mizuki 2026-12-01): unified at the smaller size. */
+  .card__slide .number {
+    font-size: 11px;
   }
 }
 
