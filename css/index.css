@@ -946,7 +946,10 @@ body.card-liquid-on .card__slide::after {
   gap: 10px;
   align-content: end;
   padding-bottom: 76px;
-  overflow-y: auto;
+  /* The View pill may stick out past the slide's right
+     edge; it clips there instead of making the card
+     scrollable (Mizuki 2026-12-01). */
+  overflow: hidden;
   position: relative;
   top: 0;
   width: min(557px, calc(100% - 51px));
@@ -962,6 +965,27 @@ body.card-liquid-on .card__slide::after {
 
 .card-bigword span {
   font-size: inherit;
+}
+
+/* Slide 2's prose is wider and split into paragraphs
+   (Mizuki 2026-12-01). */
+.content__slide:nth-child(even) .card-prose {
+  width: calc(var(--points-fs) * 28);
+}
+
+.content__slide:nth-child(even) .card-prose p {
+  margin: 0;
+  /* A shared home rule sizes bare paragraphs at 12px;
+     the prose paragraphs keep the prose size. */
+  font-family: "Shippori Mincho", serif;
+  font-size: var(--points-fs);
+  line-height: 1.9;
+  font-weight: 400;
+  color: #f9fafb;
+}
+
+.content__slide:nth-child(even) .card-prose p + p {
+  margin-top: 10px;
 }
 
 .content__slide.active {
