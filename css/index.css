@@ -1796,7 +1796,11 @@ footer,
      and the descender sits 7px above the pill gap, so the
      offsets compensate by those amounts. */
   .card-bigword {
-    margin-top: -19px;
+    /* -19px while the grid gap was 16px; the proximity
+       unification took the gap to 10px, so the offset
+       shrinks to keep the glyph gap at 8px (Mizuki
+       2026-12-01). */
+    margin-top: -11px;
   }
 
   .top-page .button-wrap {
