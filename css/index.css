@@ -1839,8 +1839,9 @@ footer,
     /* Per-breakpoint spacing (Mizuki 2026-11-30): a fixed
        offset suited to the phone card; the old 3% of the
        card height left only ~6px under the strip.
-       Raised to 18px by Mizuki on 2026-12-01. */
-    bottom: 18px;
+       Raised to 18px by Mizuki on 2026-12-01, then unified
+       with the number's 42px top margin the same day. */
+    bottom: 42px;
     /* Smaller type so the label and the elapsed time share
        one line down to a 320px viewport (Mizuki 2026-12-01). */
     font-size: 11px;
