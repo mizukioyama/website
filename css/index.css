@@ -1588,6 +1588,20 @@ footer,
     margin-right: -11px;
   }
 
+  /* NatureInspire spacing (Mizuki 2026-12-01): 8px above
+     it (to the artist line) and 16px below it (to View),
+     measured between the glyphs themselves: the word's
+     line box carries about 11px of slack above the glyphs
+     and the descender sits 7px above the pill gap, so the
+     offsets compensate by those amounts. */
+  .card-bigword {
+    margin-top: -19px;
+  }
+
+  .top-page .button-wrap {
+    margin-top: 7px;
+  }
+
   .card-nav {
     /* Portrait card: its height is the width times the
        golden ratio, not the shared --card-height. The
