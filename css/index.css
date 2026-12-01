@@ -1735,10 +1735,36 @@ footer,
      its place on the line via its margin. */
   .card-edge-text {
     right: 35px;
+    /* Unified text margins (Mizuki 2026-12-01): the small
+       edge text starts 60px below the card's top edge.
+       It sits 13px above the name, a tuned relationship
+       that is kept, so the name lands at 73px. Relative to
+       .content (top edge at 56px), this is +4px. */
+    top: 4px;
   }
 
   .card-name-zone {
     right: 11px;
+  }
+
+  /* Unified text margins (Mizuki 2026-12-01): the slide's
+     top edge moves down 17px so the name zone (which sits
+     at the slide's top) starts 73px below the card's top
+     edge - 60px for the small edge text plus their tuned
+     13px offset. Moving the name zone itself would clip
+     its first glyph against the slide's top edge, so the
+     slide box moves instead. The slide's bottom edge stays
+     where it was; the prose pair is lifted separately. */
+  .content__slide {
+    height: calc(100% - 17px);
+    top: 17px;
+  }
+
+  /* The prose pair lifts 4px inside the slide so its
+     bottom margin matches the unified 60px. */
+  .card-points,
+  .card-points-head {
+    bottom: 4px;
   }
 
   .card-subname {
