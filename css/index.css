@@ -763,12 +763,14 @@ body.back--anim .card__slide:not(.active) .date {
   transition: transform 1200ms cubic-bezier(0.22, 0.9, 0.24, 1);
 }
 /* The bar travels with the slides (Mizuki 2026-11-24):
-   slide 1 rests 72px left of its base position, slide 2
-   rests 72px right (widened, Mizuki 2026-12-01); the
-   transition above animates the move whenever a switch
-   flips .active. */
+   slide 1 rests 72px left of its base position (widened,
+   Mizuki 2026-12-01); the transition above animates the
+   move whenever a switch flips .active. */
 .card__slide:nth-child(1).active ~ .content__ping { transform: translateX(calc(-50% - 72px)); }
-.card__slide:nth-child(2).active ~ .content__ping { transform: translateX(calc(-50% + 72px)); }
+/* On slide 2 the bar travels to the card's right edge:
+   its right end lands on the edge at any card width
+   (Mizuki 2026-12-01). */
+.card__slide:nth-child(2).active ~ .content__ping { transform: translateX(calc(-50% + var(--card-width) / 2 - 62px)); }
 /* A single 1px line (Mizuki 2026-12-01): the identical
    ::after copy is gone, and the travel is wider (72px). */
 .content__ping::before {
