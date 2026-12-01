@@ -1768,6 +1768,13 @@ footer,
     top: calc(-100% + 34px);
   }
 
+  /* The switch bar sits 24px lower on phones (Mizuki
+     2026-12-01): its container's bottom edge meets the
+     card's bottom edge. */
+  .content__ping {
+    bottom: 0;
+  }
+
   /* The prose pair lifts 4px inside the slide so its
      bottom margin matches the unified 60px. */
   .card-points,
