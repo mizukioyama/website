@@ -114,7 +114,9 @@
   }
 
   .home .date__time {
-    display: block;
+    /* Inline, on the same line as the label (Mizuki
+       2026-12-01); it was stacked on its own row before. */
+    display: inline;
     opacity: 0.5;
     position: static;
     text-align: left;
