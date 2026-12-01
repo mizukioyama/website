@@ -1180,7 +1180,8 @@ h2.title span {
   color: #f9fafb;
   margin: 0;
   opacity: 0;
-  transition: opacity 300ms linear;
+  translate: 0 -48px;
+  transition: opacity 850ms linear, translate 850ms linear;
 }
 
 .card-points-head[lang="en"] {
@@ -1190,7 +1191,12 @@ h2.title span {
 
 .content__slide.active .card-points-head {
   opacity: 1;
+  translate: 0 0;
   transition-delay: 2300ms;
+  /* Enters from below, like the left label (Mizuki
+     2026-12-01); the hidden state below carries the
+     upward exit position. */
+  animation: creator-in 850ms 2300ms linear backwards;
 }
 
 /* Small vertical profile line at the card's right edge,
@@ -1208,7 +1214,8 @@ h2.title span {
   color: rgba(249, 250, 251, 0.8);
   margin: 0;
   opacity: 0;
-  transition: opacity 300ms linear;
+  translate: 0 -48px;
+  transition: opacity 850ms linear, translate 850ms linear;
 }
 
 .card-edge-text span {
@@ -1222,14 +1229,18 @@ h2.title span {
 
 .content:has(.content__slide:first-child.active .card-points-head) .card-edge-text:not(.card-edge-text--yura) {
   opacity: 1;
+  translate: 0 0;
   transition-delay: 2300ms;
+  animation: creator-in 850ms 2300ms linear backwards;
 }
 
 /* Slide 2's own edge line, in the same place as slide 1's
    (Mizuki 2026-12-01). */
 .content:has(.content__slide:nth-child(2).active) .card-edge-text--yura {
   opacity: 1;
+  translate: 0 0;
   transition-delay: 2300ms;
+  animation: creator-in 850ms 2300ms linear backwards;
 }
 
 /* The reasons as connected prose (Mizuki 2026-12-01):
