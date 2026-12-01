@@ -1159,7 +1159,10 @@ h2.title span {
   padding: 0;
   text-align: left;
   opacity: 0;
-  transition: opacity 300ms linear;
+  /* The prose is horizontal writing: it leaves to the
+     left and enters from the right (Mizuki 2026-12-01). */
+  translate: -48px 0;
+  transition: opacity 850ms linear, translate 850ms linear;
 }
 
 /* The detail block follows the poster: a short vertical
@@ -1267,7 +1270,9 @@ h2.title span {
 
 .content__slide.active .card-points {
   opacity: 1;
+  translate: 0 0;
   transition-delay: 2300ms;
+  animation: creator-in-x 850ms 2300ms linear backwards;
 }
 
 /* Small line above the name, and the quiet name line under
