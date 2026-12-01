@@ -1299,24 +1299,27 @@ h2.title span {
   transition-delay: 2000ms;
 }
 
-/* The name switches vertically too (Mizuki 2026-12-01):
-   out upward, in from below, instead of the group's
-   horizontal slide. Only the name (title + subname); the
-   other group members keep the horizontal motion. */
-.content__slide .title__inner,
-.content__slide .card-subname {
+/* The name switches by sliding too (Mizuki 2026-12-01):
+   the vertical Japanese title goes out upward and in
+   from below; the horizontal roman-letter lines (the
+   subname, and the title in English) go out to the left
+   and in from the right. The other group members keep
+   the group's horizontal motion. */
+.content__slide .title__inner {
   transform: none;
   translate: 0 -48px;
   transition: opacity 850ms linear, translate 850ms linear;
 }
 
-.content__slide.active .title__inner,
-.content__slide.active .card-subname {
-  translate: 0 0;
-  animation: creator-in 850ms linear backwards;
+.content__slide .card-subname {
+  transform: none;
+  translate: -48px 0;
+  transition: opacity 850ms linear, translate 850ms linear;
 }
 
 .content__slide.active .title__inner {
+  translate: 0 0;
+  animation: creator-in 850ms linear backwards;
   animation-delay: 1882ms;
 }
 
@@ -1325,14 +1328,48 @@ body.auto-speed .content__slide.active .title__inner {
 }
 
 .content__slide.active .card-subname {
+  translate: 0 0;
+  animation: creator-in-x 850ms linear backwards;
   animation-delay: 2000ms;
 }
 
-.content__slide.exit .title__inner,
-.content__slide.exit .card-subname {
+.content__slide.exit .title__inner {
   transform: none;
   translate: 0 -48px;
   transition: translate 850ms ease-out, opacity 300ms linear;
+}
+
+.content__slide.exit .card-subname {
+  transform: none;
+  translate: -48px 0;
+  transition: translate 850ms ease-out, opacity 300ms linear;
+}
+
+/* In English the title itself is a horizontal roman line,
+   so it slides horizontally like the subname. */
+html[lang="en"] .content__slide .title__inner {
+  translate: -48px 0;
+}
+
+html[lang="en"] .content__slide.active .title__inner {
+  translate: 0 0;
+  animation-name: creator-in-x;
+}
+
+html[lang="en"] .content__slide.exit .title__inner {
+  translate: -48px 0;
+}
+
+@keyframes creator-in-x {
+  from {
+    translate: 48px 0;
+    opacity: 0;
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
 }
 
 .desc {
