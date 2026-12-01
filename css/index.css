@@ -1041,7 +1041,7 @@ body.card-liquid-on .card__slide::after {
   mask: none;
   text-shadow: none;
   line-height: 1.2;
-  letter-spacing: clamp(2.56px, calc(2.16px + 0.055vw), 2.88px);
+  letter-spacing: clamp(5.5px, calc(4.6px + 0.12vw), 6.2px);
 }
 
 
@@ -1087,7 +1087,7 @@ body.card-liquid-on .card__slide::after {
 .card-bigword {
   font-size: clamp(18px, calc(17px + 0.35vw), 26px);
   font-weight: 400;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.22em;
   color: #f4f6f9;
   margin: 0;
   text-align: right;
