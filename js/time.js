@@ -156,10 +156,13 @@ waitForJQuery(function ($) {
     // x1.64) at the very back, the real artwork images
     // (cover) over it at the original 50% opacity, grain
     // on top (100%). Material softness 55%, sliminess 0%.
-    // Surface opacity 35% and pattern aspect 0.50
-    // (Mizuki, 2026-11-24, tuner values).
+    // Surface opacity 26% and pattern aspect 0.50
+    // (Mizuki, 2026-11-24 tuner values; opacity lowered
+    // 2026-12-01).
     // No automatic surface animation: the pattern is
-    // frozen (fixed time phase, no drift); only the
+    // frozen during a visit (no drift), but its phase is
+    // chosen at random on each load so the pattern differs
+    // per visit (Mizuki, 2026-12-01); only the
     // pointer-driven bulge moves. Deformation
     // 0%. The surface drift direction random-walks on its
     // own; the silhouette swells only where the pointer
@@ -313,6 +316,8 @@ waitForJQuery(function ($) {
         const AMP = 30;
         const TAU = 280;
         const SOFT = 0.55;
+        // Random pattern phase per load (Mizuki 2026-12-01).
+        const metalPhase = Math.random() * 100;
         const SLIM = 0.0;
         // Gel spring at 100% (user setting).
         const STIFF = 0.215;
@@ -356,9 +361,10 @@ waitForJQuery(function ($) {
             on += (onTarget - on) * (1 - Math.exp(-dt / 120));
             // No automatic surface animation (user instruction,
             // 2026-11-19): the flow offset stays fixed at zero
-            // and u_time below is a fixed phase, so the metal
-            // surface is static. Only the pointer-driven bulge
-            // still moves.
+            // and u_time below is a per-load random phase, so
+            // the metal surface is static during the visit but
+            // differs between visits. Only the pointer-driven
+            // bulge still moves.
             const qk = 1 - Math.exp(-dt / (200 + 380 * SLIM));
             qx += (px - qx) * qk;
             qy += (py - qy) * qk;
@@ -398,9 +404,9 @@ waitForJQuery(function ($) {
             gl.uniform2f(uni.u_flow, flowOff.x * sx, flowOff.y * sy);
             gl.uniform1f(uni.u_amp, Math.max(0, ampS) * AMP * sx);
             gl.uniform1f(uni.u_on, on);
-            gl.uniform1f(uni.u_time, 12.0);
+            gl.uniform1f(uni.u_time, metalPhase);
             gl.uniform1f(uni.u_soft, SOFT);
-            gl.uniform1f(uni.u_opaque, 0.35);
+            gl.uniform1f(uni.u_opaque, 0.26);
             gl.uniform1f(uni.u_aspect, 0.5);
             gl.uniform1f(uni.u_slim, SLIM);
             gl.uniform1f(uni.u_wob, wob);
