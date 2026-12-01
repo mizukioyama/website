@@ -1553,6 +1553,30 @@ footer,
     text-orientation: sideways;
   }
 
+  /* Align the points heading's glyph edge with the A of
+     "Abstract Artist" in the date strip below (Mizuki
+     2026-12-01): the A sits 1.6px further left. */
+  .card-points-head {
+    left: -1.6px;
+  }
+
+  /* Top-right group on the shared right line (Mizuki
+     2026-12-01): the edge text's glyphs end 5px short of
+     the line the word NatureInspire ends on, so the edge
+     text and the name shift 5px right; the subname keeps
+     its place on the line via its margin. */
+  .card-edge-text {
+    right: 35px;
+  }
+
+  .card-name-zone {
+    right: 11px;
+  }
+
+  .card-subname {
+    margin-right: -11px;
+  }
+
   .card-nav {
     /* Portrait card: its height is the width times the
        golden ratio, not the shared --card-height. The
