@@ -34,6 +34,19 @@
  * picture changes so little between frames that a slow phone
  * shows a smooth fog even at a modest frame rate.
  *
+ * At the navigation boundary itself the fog is frozen into a
+ * still (2026-12-01): the leaving page captures its covered
+ * frame (flat + fog canvases composited) into sessionStorage,
+ * and the landing page paints that exact frame as its own
+ * first cover, then crossfades to its living fog across the
+ * hold and the start of the reveal. The two pages previously
+ * met as textured fog -> flat solid -> a different textured
+ * fog, and both swaps read as a blink on the artist's phone
+ * even after the render load was halved; with the still, the
+ * boundary frame is identical on both sides and the pattern
+ * change is a blend, not a step. The engine's motion is
+ * untouched before and after the boundary.
+ *
  * The script runs in <head>, before <body> exists, so the overlay
  * is attached to <html> (it is position:fixed, so this is
  * equivalent). If anything goes wrong while building or animating
@@ -43,6 +56,8 @@
   "use strict";
 
   var STORAGE_KEY = "portfolio-page-transition";
+  /* The frozen boundary frame travels under its own key. */
+  var SNAP_KEY = STORAGE_KEY + "-still";
 
   /* Motion. */
   var COVER_MS = 1050; /* fog gathers from the edges to full cover */
@@ -131,6 +146,41 @@
   function clearFlag() {
     try {
       window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      /* Nothing to clear. */
+    }
+  }
+
+  /* ---- Frozen boundary frame (see the header note) ---- */
+  function saveStill(dataUrl, w, h) {
+    try {
+      window.sessionStorage.setItem(
+        SNAP_KEY,
+        JSON.stringify({ u: dataUrl, w: w, h: h })
+      );
+    } catch (error) {
+      /* Storage full or unavailable: the landing falls back
+         to the flat cover, exactly as before. */
+    }
+  }
+  /* Read-and-remove: a still is consumed by the first landing
+     that finds it, so it can never be replayed by a later,
+     unrelated navigation. */
+  function takeStill() {
+    try {
+      var raw = window.sessionStorage.getItem(SNAP_KEY);
+      window.sessionStorage.removeItem(SNAP_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.u) return null;
+      return parsed;
+    } catch (error) {
+      return null;
+    }
+  }
+  function clearStill() {
+    try {
+      window.sessionStorage.removeItem(SNAP_KEY);
     } catch (error) {
       /* Nothing to clear. */
     }
@@ -435,6 +485,7 @@
       canvas: fogC.el, ctx: fogC.ctx,
       field: null, raf: 0, phase: "", phaseStart: 0, timeStart: 0,
       framesDrawn: 0, flatPending: false, solidsPainted: false,
+      still: false,
       w: cw, h: ch,
       contour: contourFor(window.innerWidth || 1024, window.innerHeight || 768)
     };
@@ -597,15 +648,41 @@
     later(removeOverlay, REVEAL_MS + 400);
   }
 
+  /* Composite the covered frame (flat backing + living fog)
+     into a still for the landing page. Best-effort: any
+     failure leaves the landing with the flat cover it has
+     always had. */
+  function captureStill() {
+    if (!fog || !fogSprites || !fog.field || !fog.ctx || !fog.flatCtx) {
+      return;
+    }
+    try {
+      var tmp = document.createElement("canvas");
+      tmp.width = fog.w;
+      tmp.height = fog.h;
+      var tg = tmp.getContext("2d");
+      if (!tg) return;
+      tg.drawImage(fog.flat, 0, 0);
+      tg.drawImage(fog.canvas, 0, 0);
+      saveStill(tmp.toDataURL("image/jpeg", 0.72), fog.w, fog.h);
+    } catch (error) {
+      /* The still is an enhancement, never a requirement. */
+    }
+  }
+
   /* ---- Enter (leaving page): fog gathers, then navigate ---- */
   var navigating = false;
   function startEnter(targetHref) {
     if (navigating) return;
     navigating = true;
+    /* A still from an earlier, interrupted navigation must
+       never be picked up by this one. */
+    clearStill();
     var navigated = false;
     function go() {
       if (navigated) return;
       navigated = true;
+      captureStill();
       setFlag();
       window.location.href = targetHref;
     }
@@ -641,6 +718,26 @@
     }
     later(removeOverlay, EXIT_SAFETY_MS);
     if (fogSprites && fog.ctx) {
+      if (fog.still) {
+        /* The flat layer carries the frozen frame the leaving
+           page ended on. The living fog starts underneath it
+           (this page's own field, at full cover) with its
+           canvas transparent, then fades in across the hold
+           boundary, so the pattern change is a blend while
+           both sides are at full cover; the reveal then runs
+           as usual. The flat is not retired early here — it
+           carries the still until the overlay is removed. */
+        setTransition(fog.canvas, 520, 0);
+        fog.canvas.style.opacity = "0";
+        startLoop("hold");
+        later(toReveal, HOLD_MS);
+        later(function () {
+          if (fog) {
+            fog.canvas.style.opacity = "1";
+          }
+        }, HOLD_MS);
+        return;
+      }
       /* Start the living fog at full cover — it breathes while
          it holds, exactly like the gate — then dissipate. */
       fog.flatPending = true;
@@ -718,6 +815,40 @@
          step. */
       document.documentElement.style.background = "rgb(" + FLAT + ")";
       fog.flat.style.opacity = "1";
+      /* Frozen boundary frame: if the leaving page captured
+         one at this canvas size, paint it over the flat solid
+         so this page's first cover is the leaving page's last
+         frame, texture included. The reveal waits for the
+         still to settle (the fallback timer still caps the
+         wait); a size mismatch or a failed decode simply
+         leaves the flat cover in place. */
+      var stillSettled = true;
+      var stillData = takeStill();
+      if (
+        stillData &&
+        stillData.w === fog.w &&
+        stillData.h === fog.h
+      ) {
+        stillSettled = false;
+        var stillImg = new Image();
+        stillImg.onload = function () {
+          if (fog && fog.flatCtx) {
+            try {
+              fog.flatCtx.drawImage(stillImg, 0, 0, fog.w, fog.h);
+              fog.still = true;
+            } catch (error) {
+              /* Keep the flat cover. */
+            }
+          }
+          stillSettled = true;
+          tryReveal();
+        };
+        stillImg.onerror = function () {
+          stillSettled = true;
+          tryReveal();
+        };
+        stillImg.src = stillData.u;
+      }
       var revealed = false;
       var domReady = false;
       var reveal = function () {
@@ -739,7 +870,7 @@
          timer still caps the total wait. */
       var calmQueued = false;
       var tryReveal = function () {
-        if (!domReady || !spritesSettled || revealed || calmQueued) return;
+        if (!domReady || !spritesSettled || !stillSettled || revealed || calmQueued) return;
         calmQueued = true;
         window.requestAnimationFrame(function () {
           window.requestAnimationFrame(reveal);
