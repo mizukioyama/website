@@ -120,11 +120,30 @@ body.bg-switching .back__slide.active {
 /* The side label keeps its original crossfade timing;
    only the image layer switches by sliding. */
 .back__slide .creator {
-  transition: opacity 850ms 1500ms linear;
+  transition: opacity 850ms 1500ms linear, translate 850ms 1500ms linear;
 }
 
 .back__slide.active .creator {
   opacity: 0;
+  /* The label leaves upward (Mizuki 2026-12-01). */
+  translate: 0 -48px;
+}
+
+/* And enters from below when its turn comes. */
+.back__slide:not(.active) .creator {
+  animation: creator-in 850ms 1500ms linear backwards;
+}
+
+@keyframes creator-in {
+  from {
+    translate: 0 48px;
+    opacity: 0;
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
 }
 
 .back__slide .progress {
@@ -985,7 +1004,7 @@ body.card-liquid-on .card__slide::after {
 }
 
 .content__slide:nth-child(even) .card-prose p + p {
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .content__slide.active {
