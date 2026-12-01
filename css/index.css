@@ -1817,7 +1817,11 @@ footer,
         top: 0.75rem;
         left: 0;
         border-top: 1px solid;
-        transform: translatex(-130%);
+        /* The gap between the dash and the number tightens
+           from about 14px to 8px (Mizuki 2026-12-01):
+           the dash is 3rem wide, so the overshoot past
+           -100% is the gap (0.167 x 48px = 8px). */
+        transform: translatex(-116.7%);
   }
 
   .card__slide .number {
