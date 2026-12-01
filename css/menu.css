@@ -1086,7 +1086,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
   height: 100%;
   /* I/P initials sit at 11-12px on every width
      (Mizuki 2026-12-01). */
-  font-size: clamp(11px, calc(10.6px + 0.1vw), 12px);
+  font-size: 12px;
   line-height: 1;
   text-align: center;
   transition: opacity 0.2s ease;
@@ -1096,7 +1096,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
    sizes above (band 14px, I/P 18px) stay; phones shrink
    the I/P, tablets grow the band and shrink the I/P. */
 @media screen and (max-width: 599px) {
-  .frame-initial { font-size: clamp(11px, calc(10.6px + 0.1vw), 12px); }
+  .frame-initial { font-size: 11px; }
   /* Optical centring on phones (Mizuki 2026-11-25): the right
      band's initials read as left-shifted on the owner's device,
      so nudge them 3px right. The I/P initials stay unshifted:
@@ -1106,7 +1106,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
   #navArea .nav-initial { transform: translateX(3px); }
 }
 @media screen and (min-width: 600px) and (max-width: 1199px) {
-  .frame-initial { font-size: clamp(11px, calc(10.6px + 0.1vw), 12px); }
+  .frame-initial { font-size: 11px; }
   #navArea .nav-initial { font-size: 16px; }
 }
 /* No text shadow on the frame's hover labels: the global
@@ -1289,6 +1289,11 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   font-size: var(--font-caption-size);
   letter-spacing: 0.04em;
   white-space: nowrap;
+}
+/* Tablet: round the caption token's 11.8px to 12px
+   (Mizuki 2026-12-02, integer sizes). */
+@media only screen and (min-width: 600px) and (max-width: 1023px) {
+  .frame-copy { font-size: 12px; }
 }
 /* PC: a smaller copyright line (Mizuki 2026-11-24). */
 @media only screen and (min-width: 1024px) {
