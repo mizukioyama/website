@@ -478,6 +478,13 @@ html[lang="ja"] .creator-title {
   display: block;
 }
 
+/* L-shaped corner label (SP only, see the <=599px block):
+   hidden on wider layouts, where the single vertical
+   .creator-title column remains the label. */
+.creator-l {
+  display: none;
+}
+
 
 /* ========== Card Slide ========== */
 .card {
@@ -1459,8 +1466,16 @@ footer,
   }
 
   .content__slide {
-    width: calc(100% - 67px);
+    /* Side insets of 40px on phones (Mizuki 2026-12-01):
+       the right cluster and the bottom-left block both sit
+       40px inside the card edges. */
+    width: calc(100% - 80px);
+    margin-right: 40px;
     gap: 16px;
+  }
+
+  .card-edge-text {
+    right: 40px;
   }
 
   .top-page h2.title {
@@ -1471,15 +1486,71 @@ footer,
   }
 
   .creator {
-    /* The card spans nearly the full width here, so the
-       rotated label sits just inside the card's left edge. */
-    left: calc(50% - var(--card-width) / 2 + 1.8rem);
+    /* L-shaped corner label (Mizuki 2026-12-01): the
+       container becomes the card itself (top-left corner
+       anchored), the single vertical title is hidden and
+       the two .creator-l arms carry the text: one along
+       the top edge, read from the right for Japanese, and
+       one down the left edge. 44px at 80% strength. */
+    top: calc(50% - var(--card-width) * 1.61803398875 / 2);
+    left: calc(50% - var(--card-width) / 2);
+    width: var(--card-width);
+    height: calc(var(--card-width) * 1.61803398875);
+    transform: none;
+    white-space: normal;
     z-index: 3;
-    /* Inside the card the label lies over the (dark)
-       artwork, so it takes the light colour here; the
-       dark page colour only reads in the margin on wide
-       screens (Mizuki 2026-11-22: keep it, in light). */
     color: var(--inv);
+  }
+
+  html[lang="ja"] .creator {
+    transform: none;
+  }
+
+  .creator-title {
+    position: absolute;
+    visibility: hidden;
+  }
+
+  .creator-l {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .creator-l .creator-l-top,
+  .creator-l .creator-l-side {
+    position: absolute;
+    font-size: 44px;
+    line-height: 1;
+    color: rgba(244, 246, 249, 0.15);
+  }
+
+  .creator-l .creator-l-top {
+    top: 0;
+    left: 0;
+    width: 264px;
+    text-align: right;
+  }
+
+  /* Japanese top arm starts from the right (Mizuki
+     2026-12-01): bidi override lays the string out
+     right-to-left inside its 264px span. */
+  .creator-l .creator-l-top[lang="ja"] {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+  }
+
+  .creator-l .creator-l-side {
+    top: 44px;
+    left: 0;
+    writing-mode: vertical-rl;
+  }
+
+  .creator-l .creator-l-side[lang="en"] {
+    text-orientation: sideways;
   }
 
   .card-nav {
@@ -1499,7 +1570,10 @@ footer,
 .card__slide:first-child .number,
 .card__slide:nth-child(even) .number {
     left: 2rem;
-    top: 3rem;
+    /* Aligned with the small vertical text beside the name
+       (its glyph top is 43px from the card top; the number's
+       glyphs sit 1px below its box top). Mizuki 2026-12-01. */
+    top: 42px;
 }
 
   .number:before {
