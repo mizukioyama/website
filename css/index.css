@@ -1299,6 +1299,42 @@ h2.title span {
   transition-delay: 2000ms;
 }
 
+/* The name switches vertically too (Mizuki 2026-12-01):
+   out upward, in from below, instead of the group's
+   horizontal slide. Only the name (title + subname); the
+   other group members keep the horizontal motion. */
+.content__slide .title__inner,
+.content__slide .card-subname {
+  transform: none;
+  translate: 0 -48px;
+  transition: opacity 850ms linear, translate 850ms linear;
+}
+
+.content__slide.active .title__inner,
+.content__slide.active .card-subname {
+  translate: 0 0;
+  animation: creator-in 850ms linear backwards;
+}
+
+.content__slide.active .title__inner {
+  animation-delay: 1882ms;
+}
+
+body.auto-speed .content__slide.active .title__inner {
+  animation-delay: 1000ms;
+}
+
+.content__slide.active .card-subname {
+  animation-delay: 2000ms;
+}
+
+.content__slide.exit .title__inner,
+.content__slide.exit .card-subname {
+  transform: none;
+  translate: 0 -48px;
+  transition: translate 850ms ease-out, opacity 300ms linear;
+}
+
 .desc {
   font-family: "Shippori Mincho", serif;
   color: #f9fafbe6;
