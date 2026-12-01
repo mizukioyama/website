@@ -1810,6 +1810,9 @@ footer,
        offset suited to the phone card; the old 3% of the
        card height left only ~6px under the strip. */
     bottom: 10px;
+    /* Smaller type so the label and the elapsed time share
+       one line down to a 320px viewport (Mizuki 2026-12-01). */
+    font-size: 11px;
   }
 
   .date:before {
@@ -1817,7 +1820,10 @@ footer,
   }
 
   .date__time {
-    display: block;
+    /* Inline, on the same line as the label (Mizuki
+       2026-12-01); it was stacked on its own row before. */
+    display: inline;
+    font-size: 8px;
     opacity: 0.5;
     position: static;
     text-align: left;
