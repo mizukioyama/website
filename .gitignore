@@ -14,4 +14,10 @@ docs/img/thumb/
 # Generated frame iron textures (build-time, deployed from the built tree)
 docs/img/frame-iron-dark.webp
 docs/img/frame-iron-light.webp
+
+# Optimized delivered copies of oversized site images (build-time,
+# scripts/optimize-site-images.cjs; sources stay in img/)
+docs/img/uraura-opt.webp
+docs/img/shinju-opt.jpg
+docs/img/couryoku-opt.jpg
 # deploy retrigger 2026-11-26 (PR #326 recovery)
