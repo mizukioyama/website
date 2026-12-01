@@ -959,6 +959,11 @@ body.card-liquid-on .card__slide::after {
   top: -100%;
 }
 
+
+.card-bigword span {
+  font-size: inherit;
+}
+
 .content__slide.active {
   pointer-events: auto;
 }
@@ -1045,7 +1050,8 @@ body.card-liquid-on .card__slide::after {
 }
 
 
-.top-page .title span {
+.top-page .title span,
+h2.title span {
   /* The language spans inside the heading must keep the
      heading's size; the shared Home span rule would
      otherwise shrink them to the small span size. */
@@ -1077,7 +1083,7 @@ body.card-liquid-on .card__slide::after {
   font-weight: 600;
 }
 
-.top-page .title span[lang="ja"] {
+.card-name-zone .title span[lang="ja"] {
   writing-mode: vertical-rl;
 }
 
@@ -1155,7 +1161,7 @@ body.card-liquid-on .card__slide::after {
   writing-mode: vertical-rl;
   font-family: "Shippori Mincho", serif;
   font-size: clamp(6.5px, calc(6.5px + 0.15vw), 9px);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.24rem;
   color: rgba(249, 250, 251, 0.8);
   margin: 0;
   opacity: 0;
@@ -1171,7 +1177,14 @@ body.card-liquid-on .card__slide::after {
   text-orientation: upright;
 }
 
-.content:has(.content__slide.active .card-points-head) .card-edge-text {
+.content:has(.content__slide:first-child.active .card-points-head) .card-edge-text:not(.card-edge-text--yura) {
+  opacity: 1;
+  transition-delay: 2300ms;
+}
+
+/* Slide 2's own edge line, in the same place as slide 1's
+   (Mizuki 2026-12-01). */
+.content:has(.content__slide:nth-child(2).active) .card-edge-text--yura {
   opacity: 1;
   transition-delay: 2300ms;
 }
@@ -1485,6 +1498,7 @@ footer,
     gap: 16px;
   }
 
+
   .card-edge-text {
     right: 40px;
   }
@@ -1600,6 +1614,9 @@ footer,
 
   .top-page .button-wrap {
     margin-top: 7px;
+    /* View sits 16px further right than the shared line
+       (Mizuki 2026-12-01). */
+    margin-right: -16px;
   }
 
   .card-nav {
