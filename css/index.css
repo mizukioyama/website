@@ -1633,7 +1633,10 @@ footer,
        40px inside the card edges. */
     width: calc(100% - 80px);
     margin-right: 40px;
-    gap: 16px;
+    /* Proximity follows the PC value (Mizuki 2026-12-01):
+       the right cluster's internal spacing is 10px on
+       every width. */
+    gap: 10px;
   }
 
 
@@ -1967,3 +1970,89 @@ footer,
 #home-entry button[aria-pressed="true"]::before { opacity: 0.55; }
 #home-entry button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 #home-start { width: min(100%, 420px); margin-top: 30px; }
+
+/* PC card layout follows the phone relationships
+   (Mizuki 2026-12-01): the bottom-left block anchors to
+   the card's left edge instead of floating mid-card, the
+   top and bottom text margins unify at 60px, and the
+   number and the date strip share the 42px line. */
+@media (min-width: 1025px) {
+  .content__slide {
+    /* margin-right is 7% + 3px, so this width leaves the
+       slide's left inset at exactly 40px at any card
+       width; the right cluster keeps its positions. */
+    width: calc(93% - 43px);
+    height: calc(100% - 17px);
+    top: 17px;
+  }
+
+  .content__slide:nth-child(even) {
+    top: calc(-100% + 34px);
+  }
+
+  .card-points,
+  .card-points-head {
+    bottom: 4px;
+  }
+
+  .card-edge-text {
+    top: 4px;
+  }
+
+  .date {
+    bottom: 42px;
+  }
+
+  /* The number's glyphs sit 56px below the card top
+     inside their box; -14px puts them on the 42px line. */
+  .number {
+    top: -14px;
+  }
+
+  /* Card text one step lighter on PC (Mizuki 2026-12-01):
+     every text alpha scaled by 0.85. */
+  .top-page h1.title,
+  .top-page h2.title,
+  .top-page .title {
+    color: rgba(244, 246, 249, 0.61);
+    -webkit-text-fill-color: rgba(244, 246, 249, 0.61);
+  }
+
+  .card-subname {
+    color: rgba(249, 250, 251, 0.77);
+  }
+
+  .card-edge-text {
+    color: rgba(249, 250, 251, 0.68);
+  }
+
+  .card-bigword {
+    color: rgba(244, 246, 249, 0.85);
+    -webkit-text-fill-color: rgba(244, 246, 249, 0.85);
+  }
+
+  .desc--above {
+    color: rgba(249, 250, 251, 0.72);
+  }
+
+  .card-points,
+  .card-points-head {
+    color: rgba(249, 250, 251, 0.85);
+  }
+
+  .content__slide:nth-child(even) .card-prose p {
+    color: rgba(249, 250, 251, 0.85);
+  }
+
+  .date {
+    color: rgba(221, 221, 221, 0.85);
+  }
+
+  .number {
+    color: rgba(244, 246, 249, 0.61);
+  }
+
+  .button {
+    color: rgba(244, 244, 238, 0.85);
+  }
+}
