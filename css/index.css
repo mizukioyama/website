@@ -208,7 +208,11 @@ body.bg-switching .back__slide.active {
   height: 100%;
   background-position: center;
   background-size: cover;
-  filter: grayscale(30%) opacity(0.8);
+  /* Fainter and blurred (Mizuki 2026-12-01, candidate 3);
+     the slight scale keeps the blurred edge outside the
+     card's clip. */
+  filter: grayscale(30%) opacity(0.35) blur(5px);
+  scale: 1.08;
   transform: translate3d(-100%, 0, 0);
   opacity: 0;
 }
