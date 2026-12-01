@@ -1704,6 +1704,11 @@ footer,
   .creator-l .creator-l-top[lang="ja"] {
     direction: rtl;
     unicode-bidi: bidi-override;
+    /* Pack the glyphs to the corner: a short arm otherwise
+       starts in from the left edge, leaving a gap at the
+       L's bend (Mizuki 2026-12-01). Full-width arms are
+       unaffected. */
+    text-align: left;
   }
 
   .creator-l .creator-l-side {
