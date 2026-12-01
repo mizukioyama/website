@@ -1176,6 +1176,17 @@ body.card-liquid-on .card__slide::after {
   transition-delay: 2300ms;
 }
 
+/* The reasons as connected prose (Mizuki 2026-12-01):
+   about 18 characters per line at every width. */
+.card-prose {
+  font-family: "Shippori Mincho", serif;
+  font-size: var(--points-fs);
+  line-height: 1.9;
+  font-weight: 400;
+  color: #f9fafb;
+  width: calc(var(--points-fs) * 18);
+}
+
 .card-points li {
   font-family: "Shippori Mincho", serif;
   font-size: var(--points-fs);
