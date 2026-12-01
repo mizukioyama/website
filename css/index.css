@@ -1760,6 +1760,14 @@ footer,
     top: 17px;
   }
 
+  /* The second slide overlays the first through the base
+     top: -100% rule, which outranks the rule above; it
+     needs the 17px shift plus 17px for the height shrink
+     so its top edge lands on the same 73px line. */
+  .content__slide:nth-child(even) {
+    top: calc(-100% + 34px);
+  }
+
   /* The prose pair lifts 4px inside the slide so its
      bottom margin matches the unified 60px. */
   .card-points,
