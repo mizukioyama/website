@@ -455,11 +455,11 @@ body.auto-speed .content__slide.active .button-wrap {
 
 /* 背景画像 */
 .back__slide:nth-child(1) .back__img {
-  background-image: linear-gradient(rgba(180, 180, 180, 0.62), rgba(180, 180, 180, 0.62)), url("../img/couryoku.jpg");
+  background-image: linear-gradient(rgba(180, 180, 180, 0.62), rgba(180, 180, 180, 0.62)), url("../img/couryoku-opt.jpg");
 }
 
 .back__slide:nth-child(even) .back__img {
-  background-image: linear-gradient(rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.2)), url("../img/shinju.jpg");
+  background-image: linear-gradient(rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.2)), url("../img/shinju-opt.jpg");
 }
 
 /* ========== Header / Creator / Time ========== */

@@ -526,7 +526,11 @@ function validateGalleryArtworkMetadata(failures) {
       for (const relativeImage of [artwork?.img, artwork?.ImageData]) {
          if (!relativeImage) continue;
          const imagePath = path.join(root, relativeImage);
-         if (!fs.existsSync(imagePath)) {
+         // Build-generated delivered copies (scripts/optimize-site-images.cjs,
+         // gitignored under docs/) satisfy the reference: the check runs
+         // after the build, so the generated file exists by then.
+         const generatedPath = path.join(root, "docs", relativeImage);
+         if (!fs.existsSync(imagePath) && !fs.existsSync(generatedPath)) {
             failures.push(`${label}: image path is missing (${relativeImage})`);
          }
       }

@@ -10,7 +10,7 @@ function setupCategoryFilter() {
             category: ["2026", "Paint"],
             textContent: { ja: "アクリル, キャンバス", en: "acrylic, canvas" },
             img: "img/uraura-web.webp",
-            ImageData: "img/uraura-web.webp"
+            ImageData: "img/uraura-opt.webp"
         },
         {
             title: { ja: "表表", en: "hyouhyou" },

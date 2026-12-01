@@ -28,7 +28,7 @@ body::before {
   height: 100vh;
   height: 100dvh;
   z-index: -1;
-  background-image: url("../img/shinju.jpg");
+  background-image: url("../img/shinju-opt.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
