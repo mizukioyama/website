@@ -763,19 +763,19 @@ body.back--anim .card__slide:not(.active) .date {
   transition: transform 1200ms cubic-bezier(0.22, 0.9, 0.24, 1);
 }
 /* The bar travels with the slides (Mizuki 2026-11-24):
-   slide 1 rests 24px left of its base position, slide 2
-   rests 24px right; the transition above animates the
-   move whenever a switch flips .active. */
-.card__slide:nth-child(1).active ~ .content__ping { transform: translateX(calc(-50% - 24px)); }
-.card__slide:nth-child(2).active ~ .content__ping { transform: translateX(calc(-50% + 24px)); }
-.content__ping::before, .content__ping::after {
+   slide 1 rests 72px left of its base position, slide 2
+   rests 72px right (widened, Mizuki 2026-12-01); the
+   transition above animates the move whenever a switch
+   flips .active. */
+.card__slide:nth-child(1).active ~ .content__ping { transform: translateX(calc(-50% - 72px)); }
+.card__slide:nth-child(2).active ~ .content__ping { transform: translateX(calc(-50% + 72px)); }
+/* A single 1px line (Mizuki 2026-12-01): the identical
+   ::after copy is gone, and the travel is wider (72px). */
+.content__ping::before {
   content: ""; display: block; position: absolute;
-  width: 28px; height: 1px; left: 8px; top: 50%;
+  width: 28px; height: 0.5px; left: 8px; top: 50%;
   background: linear-gradient(90deg, rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95), rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95));
   pointer-events: none;
-}
-.content__ping::after {
-  opacity: 0.7;
 }
 
 
