@@ -1086,7 +1086,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
   height: 100%;
   /* I/P initials sit at 11-12px on every width
      (Mizuki 2026-12-01). */
-  font-size: 12px;
+  font-size: clamp(11px, calc(9.75px + 0.15625vw), 12px);
   line-height: 1;
   text-align: center;
   transition: opacity 0.2s ease;
@@ -1293,7 +1293,7 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
 /* Tablet: round the caption token's 11.8px to 12px
    (Mizuki 2026-12-02, integer sizes). */
 @media only screen and (min-width: 600px) and (max-width: 1023px) {
-  .frame-copy { font-size: 12px; }
+  .frame-copy { font-size: clamp(11px, calc(10.1818px + 0.2273vw), 12px); }
 }
 /* PC: a smaller copyright line (Mizuki 2026-11-24). */
 @media only screen and (min-width: 1024px) {

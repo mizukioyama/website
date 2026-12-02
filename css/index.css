@@ -640,7 +640,7 @@ html[lang="ja"] .creator-title {
   opacity: 0.75;
   /* Keeps the designed 0.7 ratio to the strip size
      now that the strip itself shrank (Mizuki 2026-12-01). */
-  font-size: 0.7em;
+  font-size: clamp(8px, calc(6px + 0.5vw), 10px);
   letter-spacing: var(--legacy-px-0_05);
 }
 
@@ -810,7 +810,7 @@ body.back--anim .card__slide:not(.active) .date {
   z-index: 12;
   padding: 0.55em 0.95em;
   font-family: "Shippori Mincho", serif;
-  font-size: clamp(16px, calc(15px + 0.3vw), 20px);
+  font-size: clamp(16px, calc(14px + 0.5vw), 20px);
   letter-spacing: 0.18em;
   color: #f4f4ee;
   /* Frosted glass (Mizuki 2026-11-20): blur 12px, no white
@@ -829,7 +829,7 @@ body.back--anim .card__slide:not(.active) .date {
 /* NEXT size (Mizuki 2026-12-01): one fluid size,
    16px to 20px, on every width. */
 @media screen and (min-width: 1024px) {
-  .card-nav { font-size: clamp(16px, calc(15px + 0.3vw), 20px); }
+  .card-nav { font-size: clamp(16px, calc(14px + 0.5vw), 20px); }
 }
 
 .card-nav::before {
@@ -968,8 +968,8 @@ body.card-liquid-on .card__slide::after {
 }
 
 .content__slide {
-  --points-fs: clamp(6px, calc(6px + 0.2vw), 10px);
-  --head-fs: clamp(8px, calc(8px + 0.3vw), 12px);
+  --points-fs: 8px;
+  --head-fs: clamp(9px, calc(7.5px + 0.3125vw), 12px);
   display: grid;
   justify-content: end;
   justify-items: end;
@@ -1133,7 +1133,7 @@ h2.title span {
 }
 
 .top-page .card-name-zone .title {
-  font-size: clamp(15px, calc(14px + 0.3vw), 20px);
+  font-size: clamp(15px, calc(13.5px + 0.3125vw), 18px);
   font-weight: 600;
 }
 
@@ -1145,7 +1145,7 @@ h2.title span {
    poster's one large word. It sits 10px off the right
    alignment of the lines around it (a deliberate break). */
 .card-bigword {
-  font-size: clamp(18px, calc(17px + 0.35vw), 26px);
+  font-size: clamp(18px, calc(16px + 0.5vw), 22px);
   font-weight: 400;
   letter-spacing: 0.22em;
   color: #f4f6f9;
@@ -1223,7 +1223,7 @@ h2.title span {
   right: 24px;
   writing-mode: vertical-rl;
   font-family: "Shippori Mincho", serif;
-  font-size: clamp(6.5px, calc(6.5px + 0.15vw), 9px);
+  font-size: clamp(7px, calc(6px + 0.25vw), 9px);
   letter-spacing: 0.24rem;
   color: rgba(249, 250, 251, 0.8);
   margin: 0;
@@ -1305,7 +1305,7 @@ h2.title span {
 
 .card-subname {
   font-family: inherit;
-  font-size: clamp(7px, calc(7px + 0.2vw), 10px);
+  font-size: clamp(8px, calc(6px + 0.5vw), 10px);
   letter-spacing: 0.32em;
   color: rgba(249, 250, 251, 0.9);
   margin: 0 -13px 0 0;
@@ -1450,7 +1450,7 @@ html[lang="en"] .content__slide.exit .title__inner {
 .button {
   display: inline-block;
   font-weight: inherit;
-  font-size: var(--type-table-size);
+  font-size: 12px;
   min-height: 44px;
   box-sizing: border-box;
   width: min(100%, 240px);
@@ -1495,7 +1495,7 @@ html[lang="en"] .content__slide.exit .title__inner {
   min-height: 36px;
   margin: 0;
   padding: 10px 40px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.22em;
   background: rgba(244, 246, 249, 0.08);
   border: 1px solid rgba(244, 246, 249, 0.55);
@@ -1909,7 +1909,7 @@ footer,
     min-height: 40px;
   }
   .card-nav {
-    font-size: clamp(16px, calc(15px + 0.3vw), 20px);
+    font-size: clamp(16px, calc(14px + 0.5vw), 20px);
   }
 
   /* The number shares the date strip's 11px on phones
@@ -1939,6 +1939,7 @@ footer,
    noise texture at 0.22, exactly as the transition
    builds them. */
 #home-entry {
+  font-size: clamp(12px, calc(9.2px + 0.6vw), 14px);
   position: fixed; inset: 0; width: 100%; height: 100%; box-sizing: border-box; z-index: 10010; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 0; padding: 24px 24px 204px;
   background: #101919; color: var(--inv); text-align: center;
@@ -2077,39 +2078,6 @@ footer,
   }
 }
 
-/* Integer type sizes (Mizuki 2026-12-02): the fluid clamp
-   formulas produced decimal pixel sizes (15.08px etc.).
-   The TOP text sizes are now fixed integers per breakpoint,
-   rounded from the measured values at 360 / 800 / 1440px. */
-@media (max-width: 599px) {
-  .top-page .card-name-zone .title, .content__slide .title { font-size: 15px; }
-  .card-subname { font-size: 8px; }
-  .card-edge-text { font-size: 7px; }
-  .content__slide { --points-fs: 7px; --head-fs: 9px; }
-  .card-bigword { font-size: 18px; }
-  .card-nav { font-size: 16px; }
-}
-@media (min-width: 600px) and (max-width: 1024px) {
-  :root { --type-home-span-size: 14px; }
-  .top-page .card-name-zone .title, .content__slide .title { font-size: 16px; }
-  .card-subname { font-size: 9px; }
-  .card-edge-text { font-size: 8px; }
-  .content__slide { --points-fs: 8px; --head-fs: 10px; }
-  .card-bigword { font-size: 20px; }
-  .card-nav { font-size: 17px; }
-  .date { font-size: 14px; }
-  .date__time { font-size: 10px; }
-  .card__slide .number { font-size: 14px; }
-  .creator { font-size: 14px; }
-  #home-entry { font-size: 14px; }
-  #langChange button, .lang-btn { font-size: 14px; }
-}
-@media (min-width: 1025px) {
-  .top-page .card-name-zone .title, .content__slide .title { font-size: 18px; }
-  .card-subname { font-size: 10px; }
-  .card-edge-text { font-size: 9px; }
-  .content__slide { --points-fs: 9px; --head-fs: 12px; }
-  .card-bigword { font-size: 22px; }
-  .card-nav { font-size: 19px; }
-  .date__time { font-size: 10px; }
-}
+/* Language switch follows the gate's fluid size on TOP
+   (Mizuki 2026-12-02). */
+#langChange button, .lang-btn { font-size: clamp(12px, calc(9.2px + 0.6vw), 14px); }
