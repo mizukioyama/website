@@ -2149,7 +2149,12 @@ body.is-switching .card-guide-line::before {
   font-family: "ab-yuhitsukaisho", "Noto Serif JP", serif;
   /* Mizuki 2026-12-02: the font has a single weight, so
      the title is lightened to 85% paint instead (the
-     typeface itself is unchanged). The title is painted
-     by this clipped gradient, hence the alpha here. */
+     typeface itself is unchanged). The fill must be
+     transparent: the inherited fill layer otherwise
+     covers the clipped gradient and cancels the
+     lightening (gradient alpha alone measured almost
+     no change). With a transparent fill the glyphs are
+     painted by this 85% gradient alone. */
+  -webkit-text-fill-color: transparent;
   background-image: linear-gradient(to right, rgba(244, 246, 249, 0.85));
 }
