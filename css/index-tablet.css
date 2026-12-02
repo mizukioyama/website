@@ -123,10 +123,11 @@
   }
 
   .home .card-points {
-    /* Heading-to-prose gap unified to 13px (Mizuki
-       2026-12-02): the measured gap was 16.5px, so the
-       prose moves 3.5px left from the base 30px. */
-    left: 26.5px;
+    /* Heading-to-prose glyph gap matched to 8.5px
+       (Mizuki 2026-12-02): the measured glyph gap was
+       16.5px, so the prose moves 8px left from the
+       earlier 26.5px step. */
+    left: 18.5px;
   }
 
   .home .desc {
