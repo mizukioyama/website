@@ -234,7 +234,12 @@ waitForJQuery(function ($) {
             "    vec2 ba = vec2(2.0 * u_notch.y, 0.0);",
             "    float hh = clamp(dot(pa, ba) / max(dot(ba, ba), 1.0), 0.0, 1.0);",
             "    float sdCap = length(pa - ba * hh) - u_notch.z;",
-            "    dOut = smax(dOut, -sdCap, clamp(u_notch.z * 0.6, 8.0, 40.0));",
+            "    // A small smoothing keeps the metal's edge on",
+            "    // the socket boundary: the old k (up to 40px)",
+            "    // let the textured metal bleed ~14px into the",
+            "    // bite, so the grain did not read as scooped",
+            "    // (Mizuki 2026-12-02).",
+            "    dOut = smax(dOut, -sdCap, 3.0);",
             "  }",
             "  return dOut;",
             "}",
@@ -272,7 +277,7 @@ waitForJQuery(function ($) {
             "  float rim = smoothstep(9.0, 0.0, abs(d + 1.0));",
             "  chrome += vec3(1.0) * rim * (0.10 + 0.38 * max(dot(n, normalize(vec2(-0.45, -0.89))), 0.0)) * zone;",
             "  vec3 col = chrome;",
-            "  col += mix(hash(p * 1.71) - 0.5, vnoise(p * 0.35) - 0.5, u_soft * 0.7) * mix(0.14, 0.075, u_soft);",
+            "  col += mix(hash(p * 1.71) - 0.5, vnoise(p * 0.35) - 0.5, u_soft * 0.7) * mix(0.14, 0.075, u_soft) * (1.0 - smoothstep(-6.0, 6.0, d));",
             "  vec3 outC = body >= shadow ? col : vec3(0.0);",
             "  gl_FragColor = vec4(outC, alpha);",
             "}"
@@ -666,45 +671,17 @@ waitForJQuery(function ($) {
                 const lx = cx - r.left;
                 const ly = cyB - r.top;
                 const by = cr.bottom - r.top;
-                if (cyB + capR > cr.bottom && cyB - capR < cr.bottom) {
-                    // The socket crosses the card's bottom
-                    // edge: the veil's boundary runs along
-                    // that line and detours around the dip,
-                    // so no grain sits in the scoop.
-                    const dy = by - ly;
-                    const capL = lx - capA, capRt = lx + capA;
-                    const f = Math.min(16, capR);
-                    const dF = Math.sqrt(Math.max(0, (capR + f) * (capR + f) - (dy - f) * (dy - f)));
-                    const cfR = { x: capRt + dF, y: by - f };
-                    const cfL = { x: capL - dF, y: by - f };
-                    const tR = { x: capRt + capR * (cfR.x - capRt) / (capR + f), y: ly + capR * (cfR.y - ly) / (capR + f) };
-                    const tL = { x: capL + capR * (cfL.x - capL) / (capR + f), y: ly + capR * (cfL.y - ly) / (capR + f) };
-                    const arc = (rr, sw, px, py) => " A " + rr.toFixed(1) + " " + rr.toFixed(1) + " 0 0 " + sw + " " + px.toFixed(1) + " " + py.toFixed(1);
-                    // Full-rect outline plus the dip as a
-                    // counter-wound hole (the crater
-                    // branch's construction). A single
-                    // folded outline cannot close here:
-                    // the plain Z ran diagonally from the
-                    // bottom right corner to the origin,
-                    // and closing up the right edge
-                    // retraced the top and right edges,
-                    // cancelling the top region's winding
-                    // so the grain survived only below the
-                    // card's bottom line (both seen by
-                    // Mizuki, 2026-11-22).
-                    veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z" +
-                        " M " + cfL.x.toFixed(1) + " " + by.toFixed(1) +
-                        " H " + cfR.x.toFixed(1) +
-                        arc(f, 1, tR.x, tR.y) +
-                        arc(capR, 0, capRt, ly - capR) +
-                        " H " + capL.toFixed(1) +
-                        arc(capR, 0, tL.x, tL.y) +
-                        arc(f, 1, cfL.x, by) +
-                        " Z')";
-                } else if (cyB - capR < cr.bottom) {
-                    // The socket is a crater inside the
-                    // card: cut the capsule out of the veil
-                    // as a hole, so no grain sits in it.
+                if (cyB - capR < cr.bottom && cyB + capR > cr.top) {
+                    // The whole socket disc is cut out of
+                    // the veil as a counter-wound hole
+                    // (Mizuki 2026-12-02: the noise must
+                    // scoop around the button too - the
+                    // earlier dip-only hole left grain in
+                    // the round bite of the circular
+                    // button, and the disc's part below the
+                    // card's bottom line now stays clean
+                    // as well, so the grain stops at the
+                    // socket boundary all around).
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z " + capsuleHole(lx, ly, capR) + "')";
                 } else {
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z')";
