@@ -808,7 +808,13 @@ body.back--anim .card__slide:not(.active) .date {
   bottom: calc(50% - var(--card-height) / 2 + var(--card-height) * 0.024);
   transform: translate(50%, 50%);
   z-index: 12;
-  padding: 0.55em 0.95em;
+  /* Circle (Mizuki 2026-12-02; was a pill since 2026-11-20):
+     a 5em disc centred on the same anchor, so the socket
+     the card outline cuts around it (an offset capsule in
+     js/time.js) becomes a plain circle of radius + 6px. */
+  width: 5em;
+  height: 5em;
+  padding: 0;
   font-family: "Shippori Mincho", serif;
   font-size: clamp(16px, calc(14px + 0.5vw), 20px);
   letter-spacing: 0.18em;
@@ -819,8 +825,7 @@ body.back--anim .card__slide:not(.active) .date {
   -webkit-backdrop-filter: blur(12px) saturate(1.25);
   backdrop-filter: blur(12px) saturate(1.25);
   border: 1px solid rgba(255, 255, 255, 0.65);
-  /* Pill shape (Mizuki 2026-11-20). */
-  border-radius: 999px;
+  border-radius: 50%;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 10px rgba(0, 0, 0, 0.28);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
   cursor: pointer;
