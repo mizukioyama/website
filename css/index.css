@@ -869,7 +869,11 @@ body.back--anim .card__slide:not(.active) .date {
 .card-nav::after {
   content: "";
   position: absolute;
-  right: 0;
+  /* Phones: the button's right edge (340px) sits under the
+     frame's right band, so the line would be invisible.
+     On phones it rides the card's right edge instead
+     (13px left of the button's right edge). */
+  right: 13px;
   width: 0.5px;
   bottom: 226px;
   height: 257px;
@@ -877,10 +881,10 @@ body.back--anim .card__slide:not(.active) .date {
   pointer-events: none;
 }
 @media (min-width: 600px) and (max-width: 1024px) {
-  .card-nav::after { bottom: 218px; height: 813px; }
+  .card-nav::after { right: 0; bottom: 218px; height: 813px; }
 }
 @media (min-width: 1025px) {
-  .card-nav::after { bottom: 233px; height: 291px; }
+  .card-nav::after { right: 0; bottom: 233px; height: 291px; }
 }
 
 .card-nav:hover::before {
@@ -2114,7 +2118,7 @@ footer,
 .card-guide-line {
   position: absolute;
   top: 0;
-  right: calc(7% + 3px);
+  right: 0;
   bottom: 227px;
   width: 0.5px;
   background: rgba(244, 246, 249, 0.4);
@@ -2122,8 +2126,8 @@ footer,
   z-index: 2;
 }
 @media (max-width: 599px) {
-  .card-guide-line { right: 40px; bottom: 222px; }
+  .card-guide-line { bottom: 222px; }
 }
 @media (min-width: 600px) and (max-width: 1024px) {
-  .card-guide-line { right: 48px; bottom: 236px; }
+  .card-guide-line { bottom: 236px; }
 }
