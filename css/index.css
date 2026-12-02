@@ -2147,4 +2147,9 @@ body.is-switching .card-guide-line::before {
    Adobe Fonts kit ayw7iuy (see index.html). */
 .content__slide:nth-child(even) .title__inner {
   font-family: "ab-yuhitsukaisho", "Noto Serif JP", serif;
+  /* Mizuki 2026-12-02: the font has a single weight, so
+     the title is lightened to 85% paint instead (the
+     typeface itself is unchanged). The title is painted
+     by this clipped gradient, hence the alpha here. */
+  background-image: linear-gradient(to right, rgba(244, 246, 249, 0.85));
 }
