@@ -234,7 +234,7 @@ waitForJQuery(function ($) {
             "    vec2 ba = vec2(2.0 * u_notch.y, 0.0);",
             "    float hh = clamp(dot(pa, ba) / max(dot(ba, ba), 1.0), 0.0, 1.0);",
             "    float sdCap = length(pa - ba * hh) - u_notch.z;",
-            "    dOut = smax(dOut, -sdCap, clamp(u_notch.z * 0.6, 8.0, 40.0));",
+            "    dOut = -smax(-dOut, -sdCap, clamp(u_notch.z * 0.6, 8.0, 40.0));",
             "  }",
             "  return dOut;",
             "}",
@@ -427,12 +427,14 @@ waitForJQuery(function ($) {
     // shape too instead of staying rectangular.
     const notchShape = { cx: 0, capA: 0, capR: 0, cy: 0 };
 
-    // Card notch (Mizuki 2026-11-20): the card's bottom edge
-    // scoops into a hollow shaped like the NEXT button
-    // itself where it straddles the edge. The same outline
-    // is clipped into every card layer (background frame,
-    // liquid canvas, card body, outline) in each element's
-    // own coordinates, and recomputed whenever the layout
+    // Card notch (Mizuki 2026-11-20): the card's outline
+    // follows the NEXT button where it straddles the edge.
+    // Since 2026-12-02 the corner rounds outward along the
+    // button's circle (a union silhouette) instead of
+    // scooping into a hollow. The same outline is clipped
+    // into every card layer (background frame, liquid
+    // canvas, card body, outline) in each element's own
+    // coordinates, and recomputed whenever the layout
     // may have changed.
     function updateCardNotch() {
         const btn = document.querySelector(".card-nav");
@@ -500,104 +502,68 @@ waitForJQuery(function ($) {
                 " H " + (x + cr).toFixed(1) + arc(cr, 1, x, by - cr) +
                 " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
             if (!crossB && !crossR) {
-                let out = head + " V " + (by - crBR).toFixed(1) + afterBR(crBR);
-                if (ccy - r >= y && ccy + r <= by && capL - r >= x && capRt + r <= rx) {
-                    out += " " + capsuleHole(ccx, ccy, r);
-                }
-                return out;
+                // The circle sits inside the box: the union
+                // silhouette is the plain rounded rect.
+                return head + " V " + (by - crBR).toFixed(1) + afterBR(crBR);
             }
             if (crossB && crossR) {
-                if (mode === "cut") {
-                    // Shadow-only outline (Mizuki 2026-11-25:
-                    // remove the line behind NEXT). Instead of
-                    // wrapping the capsule's bottom, the path
-                    // drops straight down from the socket's
-                    // left end to the bottom edge, so no shadow
-                    // fill runs behind or under the button.
-                    const crBLcut = Math.max(0, Math.min(cr, capL - x));
-                    return head +
-                        " V " + (ccy - r - 12).toFixed(1) +
-                        " H " + capL.toFixed(1) +
-                        " V " + by.toFixed(1) +
-                        " H " + (x + crBLcut).toFixed(1) + arc(crBLcut, 1, x, by - crBLcut) +
-                        " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
-                }
-                // Corner case: the capsule crosses the bottom
-                // and the right edge at once (the button sits
-                // in the card's bottom-right corner). The
-                // socket's top edge leaves through the right
-                // edge and its left cap meets the bottom edge:
-                // a fillet joins the right edge to the top
-                // edge, and the bottom join reuses the dip's
-                // fillet. (The right-edge detour and the dip
-                // constructions both overshoot the box here:
-                // the detour wraps the cap's full circle, the
-                // dip's right fillet lands past the corner.)
-                const fc = Math.min(16, r);
-                const dyC = by - ccy;
-                const dFC = Math.sqrt(Math.max(0, (r + fc) * (r + fc) - (dyC - fc) * (dyC - fc)));
-                const cfLC = { x: capL - dFC, y: by - fc };
-                const tLC = { x: capL + r * (cfLC.x - capL) / (r + fc), y: ccy + r * (cfLC.y - ccy) / (r + fc) };
-                const crBLC = Math.max(0, Math.min(cr, cfLC.x - x));
+                // Union corner (Mizuki 2026-12-02): the
+                // card's corner rounds outward along the
+                // button's circle instead of scooping in
+                // around it. The outline leaves the right
+                // edge where the offset circle crosses it,
+                // follows the circle around the corner
+                // through its rightmost point, and lands on
+                // the bottom edge where the circle crosses
+                // it: the silhouette is the union of the
+                // card box and the circle. The shadow takes
+                // the same outline (mode "cut" included):
+                // the region behind the button is card now.
+                const dxC = rx - ccx, dyC = by - ccy;
+                const s1 = Math.sqrt(Math.max(0, r * r - dxC * dxC));
+                const s2 = Math.sqrt(Math.max(0, r * r - dyC * dyC));
+                const p1 = { x: rx, y: ccy - s1 };
+                const pM = { x: ccx + r, y: ccy };
+                const p2 = { x: ccx - s2, y: by };
+                const crBLu = Math.max(0, Math.min(cr, p2.x - x));
                 return head +
-                    " V " + (ccy - r + fc).toFixed(1) +
-                    arc(fc, 0, rx - fc, ccy - r) +
-                    " H " + capL.toFixed(1) +
-                    arc(r, 0, tLC.x, tLC.y) +
-                    arc(fc, 1, cfLC.x, by) +
-                    " H " + (x + crBLC).toFixed(1) + arc(crBLC, 1, x, by - crBLC) +
+                    " V " + p1.y.toFixed(1) +
+                    arc(r, 1, pM.x, pM.y) +
+                    arc(r, 1, p2.x, p2.y) +
+                    " H " + (x + crBLu).toFixed(1) + arc(crBLu, 1, x, by - crBLu) +
                     " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
             }
             if (crossR) {
-                // The joins where the detour meets the
-                // right edge are rounded with fillet arcs
-                // tangent to both the edge and the cap
-                // circle (like the site frame's corners),
-                // so the socket has no pointed corners.
-                const dR = rx - capRt;
-                const f = Math.min(16, r);
-                const dF = Math.sqrt(Math.max(0, (r + f) * (r + f) - (dR - f) * (dR - f)));
-                const cfU = { x: rx - f, y: ccy - dF };
-                const cfL = { x: rx - f, y: ccy + dF };
-                const tU = { x: capRt + r * (cfU.x - capRt) / (r + f), y: ccy + r * (cfU.y - ccy) / (r + f) };
-                const tL = { x: capRt + r * (cfL.x - capRt) / (r + f), y: ccy + r * (cfL.y - ccy) / (r + f) };
+                // Union detour (Mizuki 2026-12-02): the
+                // right edge bulges out around the button's
+                // circle, through its rightmost point.
+                const dxU = rx - ccx;
+                const sU = Math.sqrt(Math.max(0, r * r - dxU * dxU));
+                const p1 = { x: rx, y: ccy - sU };
+                const pM = { x: ccx + r, y: ccy };
+                const p2 = { x: rx, y: ccy + sU };
+                const crBRu = Math.max(0, Math.min(cr, by - p2.y));
                 return head +
-                    " V " + cfU.y.toFixed(1) +
-                    arc(f, 1, tU.x, tU.y) +
-                    arc(r, 1, capRt, ccy - r) +
-                    " H " + capL.toFixed(1) +
-                    arc(r, 0, capL - r, ccy) +
-                    arc(r, 0, capL, ccy + r) +
-                    " H " + capRt.toFixed(1) +
-                    arc(r, 1, tL.x, tL.y) +
-                    arc(f, 1, rx, cfL.y) +
-                    " V " + (by - crBR).toFixed(1) + afterBR(crBR);
+                    " V " + p1.y.toFixed(1) +
+                    arc(r, 1, pM.x, pM.y) +
+                    arc(r, 1, p2.x, p2.y) +
+                    " V " + (by - crBRu).toFixed(1) + afterBR(crBRu);
             }
-            // Crossing the bottom edge (the dip), including
-            // the corner case where the capsule also
-            // crosses the right edge: the dip's arcs then
-            // overshoot the corner by a sub-pixel amount,
-            // which only the blurred shadow path can hit.
-            // The joins on the bottom edge get the same
-            // tangent fillets as the right-edge detour.
-            const dy = by - ccy;
-            const f = Math.min(16, r);
-            const dF = Math.sqrt(Math.max(0, (r + f) * (r + f) - (dy - f) * (dy - f)));
-            const cfR = { x: capRt + dF, y: by - f };
-            const cfLd = { x: capL - dF, y: by - f };
-            const tR = { x: capRt + r * (cfR.x - capRt) / (r + f), y: ccy + r * (cfR.y - ccy) / (r + f) };
-            const tL = { x: capL + r * (cfLd.x - capL) / (r + f), y: ccy + r * (cfLd.y - ccy) / (r + f) };
-            const crBRd = Math.max(0, Math.min(crBR, rx - cfR.x));
-            const crBLd = Math.max(0, Math.min(cr, cfLd.x - x));
+            // Union dip (Mizuki 2026-12-02): the bottom
+            // edge bulges down around the button's circle
+            // instead of scooping up into the card, landing
+            // back on the edge where the circle crosses it.
+            const dyU = by - ccy;
+            const sU = Math.sqrt(Math.max(0, r * r - dyU * dyU));
+            const q1 = { x: ccx + sU, y: by };
+            const q2 = { x: ccx - sU, y: by };
+            const crBRu = Math.max(0, Math.min(crBR, rx - q1.x));
+            const crBLu = Math.max(0, Math.min(cr, q2.x - x));
             return head +
-                " V " + (by - crBRd).toFixed(1) + arc(crBRd, 1, rx - crBRd, by) +
-                " H " + cfR.x.toFixed(1) +
-                arc(f, 1, tR.x, tR.y) +
-                arc(r, 0, capRt, ccy - r) +
-                " H " + capL.toFixed(1) +
-                arc(r, 0, tL.x, tL.y) +
-                arc(f, 1, cfLd.x, by) +
-                " H " + (x + crBLd).toFixed(1) + arc(crBLd, 1, x, by - crBLd) +
+                " V " + (by - crBRu).toFixed(1) + arc(crBRu, 1, rx - crBRu, by) +
+                " H " + q1.x.toFixed(1) +
+                arc(r, 1, q2.x, q2.y) +
+                " H " + (x + crBLu).toFixed(1) + arc(crBLu, 1, x, by - crBLu) +
                 " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
         };
         const card = document.querySelector(".card");
@@ -667,45 +633,22 @@ waitForJQuery(function ($) {
                 const ly = cyB - r.top;
                 const by = cr.bottom - r.top;
                 if (cyB + capR > cr.bottom && cyB - capR < cr.bottom) {
-                    // The socket crosses the card's bottom
-                    // edge: the veil's boundary runs along
-                    // that line and detours around the dip,
-                    // so no grain sits in the scoop.
+                    // Union (Mizuki 2026-12-02): the card's
+                    // bottom edge bulges down around the
+                    // button, so the veil's hole follows the
+                    // bulge: the region between the card's
+                    // bottom line and the circle is card
+                    // area, kept free of the page grain (the
+                    // same shape as the other layers). The
+                    // hole subpath runs along the circle
+                    // first (counter-wound against the full
+                    // rect), then closes along the line.
                     const dy = by - ly;
-                    const capL = lx - capA, capRt = lx + capA;
-                    const f = Math.min(16, capR);
-                    const dF = Math.sqrt(Math.max(0, (capR + f) * (capR + f) - (dy - f) * (dy - f)));
-                    const cfR = { x: capRt + dF, y: by - f };
-                    const cfL = { x: capL - dF, y: by - f };
-                    const tR = { x: capRt + capR * (cfR.x - capRt) / (capR + f), y: ly + capR * (cfR.y - ly) / (capR + f) };
-                    const tL = { x: capL + capR * (cfL.x - capL) / (capR + f), y: ly + capR * (cfL.y - ly) / (capR + f) };
-                    const arc = (rr, sw, px, py) => " A " + rr.toFixed(1) + " " + rr.toFixed(1) + " 0 0 " + sw + " " + px.toFixed(1) + " " + py.toFixed(1);
-                    // Full-rect outline plus the dip as a
-                    // counter-wound hole (the crater
-                    // branch's construction). A single
-                    // folded outline cannot close here:
-                    // the plain Z ran diagonally from the
-                    // bottom right corner to the origin,
-                    // and closing up the right edge
-                    // retraced the top and right edges,
-                    // cancelling the top region's winding
-                    // so the grain survived only below the
-                    // card's bottom line (both seen by
-                    // Mizuki, 2026-11-22).
+                    const sU = Math.sqrt(Math.max(0, capR * capR - dy * dy));
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z" +
-                        " M " + cfL.x.toFixed(1) + " " + by.toFixed(1) +
-                        " H " + cfR.x.toFixed(1) +
-                        arc(f, 1, tR.x, tR.y) +
-                        arc(capR, 0, capRt, ly - capR) +
-                        " H " + capL.toFixed(1) +
-                        arc(capR, 0, tL.x, tL.y) +
-                        arc(f, 1, cfL.x, by) +
+                        " M " + (lx - sU).toFixed(1) + " " + by.toFixed(1) +
+                        " A " + capR.toFixed(1) + " " + capR.toFixed(1) + " 0 0 0 " + (lx + sU).toFixed(1) + " " + by.toFixed(1) +
                         " Z')";
-                } else if (cyB - capR < cr.bottom) {
-                    // The socket is a crater inside the
-                    // card: cut the capsule out of the veil
-                    // as a hole, so no grain sits in it.
-                    veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z " + capsuleHole(lx, ly, capR) + "')";
                 } else {
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z')";
                 }
