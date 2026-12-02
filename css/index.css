@@ -2097,6 +2097,41 @@ footer,
   background: rgba(244, 246, 249, 0.4);
   pointer-events: none;
   z-index: 2;
+  overflow: hidden;
+}
+/* Motion (Mizuki 2026-12-02): while a card switch runs,
+   the line slides up into place like the other vertical
+   elements. Once the switch is over, a bright segment
+   flows down the line in a loop: the same scrollGuideBar
+   motion as the Yurayura official site's scroll guide
+   (5.8s ease-in-out, top -100% -> 0 at 45% -> 100%). */
+.card-guide-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(244, 246, 249, 0.95);
+  animation: guide-line-flow 5.8s ease-in-out infinite;
+}
+@keyframes guide-line-flow {
+  0% { top: -100%; }
+  45% { top: 0; }
+  100% { top: 100%; }
+}
+body.is-switching .card-guide-line {
+  animation: guide-line-switch 0.94s ease-out both;
+}
+body.is-switching .card-guide-line::before {
+  animation: none;
+}
+@keyframes guide-line-switch {
+  from { translate: 0 20px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-guide-line, .card-guide-line::before { animation: none; }
 }
 @media (max-width: 599px) {
   .card-guide-line { top: calc(100% - 232px); right: 40px; }
