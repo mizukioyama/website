@@ -194,13 +194,9 @@ body.bg-switching .back__slide.active {
   left: 0;
   top: 0;
   /* Explicit size: the all.css reset's width: fit-content
-     would otherwise collapse an inset-only layer. The
-     frame reaches 64px past the card's right and bottom
-     edges so the photo can fill the union bulge around
-     the NEXT circle (Mizuki 2026-12-02); the union clip
-     (js/time.js) trims it back to the outline. */
-  width: calc(100% + 64px);
-  height: calc(100% + 64px);
+     would otherwise collapse an inset-only layer. */
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -210,25 +206,8 @@ body.bg-switching .back__slide.active {
   left: 0;
   width: 100%;
   height: 100%;
-  /* The frame reaches 64px past the card's right and
-     bottom edges so the photo can fill the union bulge
-     around the NEXT circle (Mizuki 2026-12-02). A plain
-     cover would rescale against the larger box, so the
-     rendered size is pinned to the card box (this layer's
-     box minus 64px; the height binds for both landscape
-     sources at every card width, as the card's aspect
-     never exceeds 1.618) and the position keeps the image
-     centred on the card box: in background-position
-     percentages, (100% - 64px) / 2 is exactly the old
-     centring offset against the smaller box. No repeat:
-     below the card the image has no continuation, so the
-     bottom crescent of the bulge stays metal and grain.
-     The 1.08 scale likewise stays centred on the card
-     box via the transform origin. */
-  background-size: auto calc(100% - 64px);
-  background-position: calc((100% - 64px) / 2) 0;
-  background-repeat: no-repeat;
-  transform-origin: calc(50% - 32px) calc(50% - 32px);
+  background-position: center;
+  background-size: cover;
   /* Fainter and blurred (Mizuki 2026-12-01, candidate 3);
      the slight scale keeps the blurred edge outside the
      card's clip. */
