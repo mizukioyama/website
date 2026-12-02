@@ -2120,7 +2120,8 @@ footer,
   45% { top: 0; }
   100% { top: 100%; }
 }
-body.is-switching .card-guide-line {
+body.is-switching .card-guide-line,
+.content:has(.content__slide.exit) .card-guide-line {
   animation: guide-line-switch 0.94s ease-out both;
 }
 body.is-switching .card-guide-line::before {
