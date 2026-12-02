@@ -860,33 +860,6 @@ body.back--anim .card__slide:not(.active) .date {
 }
 
 
-/* Vertical hairline above the NEXT button (Mizuki 2026-12-02):
-   0.5px, aligned to the button's right edge, from the card's
-   top edge down to the top of the "abstract artist" line
-   (.desc--above). The button is the positioning anchor, so
-   right: 0 is exact at every width; bottom/height are the
-   measured distances at 360 / 800 / 1440px. */
-.card-nav::after {
-  content: "";
-  position: absolute;
-  /* Phones: the button's right edge (340px) sits under the
-     frame's right band, so the line would be invisible.
-     On phones it rides the card's right edge instead
-     (13px left of the button's right edge). */
-  right: 13px;
-  width: 0.5px;
-  bottom: 226px;
-  height: 257px;
-  background: linear-gradient(180deg, rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95), rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95));
-  pointer-events: none;
-}
-@media (min-width: 600px) and (max-width: 1024px) {
-  .card-nav::after { right: 0; bottom: 218px; height: 813px; }
-}
-@media (min-width: 1025px) {
-  .card-nav::after { right: 0; bottom: 233px; height: 291px; }
-}
-
 .card-nav:hover::before {
   opacity: 0.55;
  
@@ -2111,23 +2084,23 @@ footer,
 
 /* Vertical guide line inside the card (Mizuki 2026-12-02):
    on the right-hand text cluster's right alignment line,
-   from the card's top edge down to the top of the small
-   line above the big word. A 0.5px hairline. The bottom
+   from the top of the small line above the big word down
+   to the card's bottom edge. A 0.5px hairline. The top
    offsets are the measured distances from the card's
    bottom edge to that small line's top. */
 .card-guide-line {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 227px;
+  top: calc(100% - 227px);
+  right: calc(7% + 3px);
+  bottom: 0;
   width: 0.5px;
   background: rgba(244, 246, 249, 0.4);
   pointer-events: none;
   z-index: 2;
 }
 @media (max-width: 599px) {
-  .card-guide-line { bottom: 222px; }
+  .card-guide-line { top: calc(100% - 222px); right: 40px; }
 }
 @media (min-width: 600px) and (max-width: 1024px) {
-  .card-guide-line { bottom: 236px; }
+  .card-guide-line { top: calc(100% - 236px); right: 48px; }
 }
