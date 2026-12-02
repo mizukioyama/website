@@ -566,6 +566,136 @@ waitForJQuery(function ($) {
                 " H " + (x + crBLu).toFixed(1) + arc(crBLu, 1, x, by - crBLu) +
                 " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
         };
+        // Socket outline (the pre-2026-12-02-union shape):
+        // the card, photo and noise layers scoop in
+        // around the button with this outline, while the
+        // metal and the SVG rim keep the union outline
+        // above (Mizuki 2026-12-02: card and noise are
+        // indented, not bulged).
+        const outlineSocketAt = (x, y, w, h, ccx, ccy, rUse, mode) => {
+            const r = rUse === undefined ? capR : rUse;
+            const by = y + h, rx = x + w;
+            const capL = ccx - capA, capRt = ccx + capA;
+            const arc = (rr, sw, px, py) => " A " + rr.toFixed(1) + " " + rr.toFixed(1) + " 0 0 " + sw + " " + px.toFixed(1) + " " + py.toFixed(1);
+            // Rounded card corners: every layer sharing this
+            // outline rounds together. The bottom-right corner
+            // shares its edge with the socket detour, so it
+            // takes only the edge length the detour leaves.
+            const cr = Math.min(cardR, w / 2, h / 2);
+            let crBR = cr;
+            const crossB = ccy + r > by && ccy - r < by;
+            const crossR = capRt + r > rx && capL - r < rx;
+            if (crossR && !crossB) {
+                const dRx = rx - capRt;
+                const fx = Math.min(16, r);
+                const dFx = Math.sqrt(Math.max(0, (r + fx) * (r + fx) - (dRx - fx) * (dRx - fx)));
+                crBR = Math.max(0, Math.min(cr, by - (ccy + dFx)));
+            }
+            const head = "M " + (x + cr).toFixed(1) + " " + y.toFixed(1) + " H " + (rx - cr).toFixed(1) + arc(cr, 1, rx, y + cr);
+            const afterBR = (radBR) => arc(radBR, 1, rx - radBR, by) +
+                " H " + (x + cr).toFixed(1) + arc(cr, 1, x, by - cr) +
+                " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+            if (!crossB && !crossR) {
+                let out = head + " V " + (by - crBR).toFixed(1) + afterBR(crBR);
+                if (ccy - r >= y && ccy + r <= by && capL - r >= x && capRt + r <= rx) {
+                    out += " " + capsuleHole(ccx, ccy, r);
+                }
+                return out;
+            }
+            if (crossB && crossR) {
+                if (mode === "cut") {
+                    // Shadow-only outline (Mizuki 2026-11-25:
+                    // remove the line behind NEXT). Instead of
+                    // wrapping the capsule's bottom, the path
+                    // drops straight down from the socket's
+                    // left end to the bottom edge, so no shadow
+                    // fill runs behind or under the button.
+                    const crBLcut = Math.max(0, Math.min(cr, capL - x));
+                    return head +
+                        " V " + (ccy - r - 12).toFixed(1) +
+                        " H " + capL.toFixed(1) +
+                        " V " + by.toFixed(1) +
+                        " H " + (x + crBLcut).toFixed(1) + arc(crBLcut, 1, x, by - crBLcut) +
+                        " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+                }
+                // Corner case: the capsule crosses the bottom
+                // and the right edge at once (the button sits
+                // in the card's bottom-right corner). The
+                // socket's top edge leaves through the right
+                // edge and its left cap meets the bottom edge:
+                // a fillet joins the right edge to the top
+                // edge, and the bottom join reuses the dip's
+                // fillet. (The right-edge detour and the dip
+                // constructions both overshoot the box here:
+                // the detour wraps the cap's full circle, the
+                // dip's right fillet lands past the corner.)
+                const fc = Math.min(16, r);
+                const dyC = by - ccy;
+                const dFC = Math.sqrt(Math.max(0, (r + fc) * (r + fc) - (dyC - fc) * (dyC - fc)));
+                const cfLC = { x: capL - dFC, y: by - fc };
+                const tLC = { x: capL + r * (cfLC.x - capL) / (r + fc), y: ccy + r * (cfLC.y - ccy) / (r + fc) };
+                const crBLC = Math.max(0, Math.min(cr, cfLC.x - x));
+                return head +
+                    " V " + (ccy - r + fc).toFixed(1) +
+                    arc(fc, 0, rx - fc, ccy - r) +
+                    " H " + capL.toFixed(1) +
+                    arc(r, 0, tLC.x, tLC.y) +
+                    arc(fc, 1, cfLC.x, by) +
+                    " H " + (x + crBLC).toFixed(1) + arc(crBLC, 1, x, by - crBLC) +
+                    " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+            }
+            if (crossR) {
+                // The joins where the detour meets the
+                // right edge are rounded with fillet arcs
+                // tangent to both the edge and the cap
+                // circle (like the site frame's corners),
+                // so the socket has no pointed corners.
+                const dR = rx - capRt;
+                const f = Math.min(16, r);
+                const dF = Math.sqrt(Math.max(0, (r + f) * (r + f) - (dR - f) * (dR - f)));
+                const cfU = { x: rx - f, y: ccy - dF };
+                const cfL = { x: rx - f, y: ccy + dF };
+                const tU = { x: capRt + r * (cfU.x - capRt) / (r + f), y: ccy + r * (cfU.y - ccy) / (r + f) };
+                const tL = { x: capRt + r * (cfL.x - capRt) / (r + f), y: ccy + r * (cfL.y - ccy) / (r + f) };
+                return head +
+                    " V " + cfU.y.toFixed(1) +
+                    arc(f, 1, tU.x, tU.y) +
+                    arc(r, 1, capRt, ccy - r) +
+                    " H " + capL.toFixed(1) +
+                    arc(r, 0, capL - r, ccy) +
+                    arc(r, 0, capL, ccy + r) +
+                    " H " + capRt.toFixed(1) +
+                    arc(r, 1, tL.x, tL.y) +
+                    arc(f, 1, rx, cfL.y) +
+                    " V " + (by - crBR).toFixed(1) + afterBR(crBR);
+            }
+            // Crossing the bottom edge (the dip), including
+            // the corner case where the capsule also
+            // crosses the right edge: the dip's arcs then
+            // overshoot the corner by a sub-pixel amount,
+            // which only the blurred shadow path can hit.
+            // The joins on the bottom edge get the same
+            // tangent fillets as the right-edge detour.
+            const dy = by - ccy;
+            const f = Math.min(16, r);
+            const dF = Math.sqrt(Math.max(0, (r + f) * (r + f) - (dy - f) * (dy - f)));
+            const cfR = { x: capRt + dF, y: by - f };
+            const cfLd = { x: capL - dF, y: by - f };
+            const tR = { x: capRt + r * (cfR.x - capRt) / (r + f), y: ccy + r * (cfR.y - ccy) / (r + f) };
+            const tL = { x: capL + r * (cfLd.x - capL) / (r + f), y: ccy + r * (cfLd.y - ccy) / (r + f) };
+            const crBRd = Math.max(0, Math.min(crBR, rx - cfR.x));
+            const crBLd = Math.max(0, Math.min(cr, cfLd.x - x));
+            return head +
+                " V " + (by - crBRd).toFixed(1) + arc(crBRd, 1, rx - crBRd, by) +
+                " H " + cfR.x.toFixed(1) +
+                arc(f, 1, tR.x, tR.y) +
+                arc(r, 0, capRt, ccy - r) +
+                " H " + capL.toFixed(1) +
+                arc(r, 0, tL.x, tL.y) +
+                arc(f, 1, cfLd.x, by) +
+                " H " + (x + crBLd).toFixed(1) + arc(crBLd, 1, x, by - crBLd) +
+                " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+        };
         const card = document.querySelector(".card");
         // The outline's source of truth is the transparent
         // SVG overlay (Mizuki 2026-11-20): its path holds the
@@ -618,7 +748,7 @@ waitForJQuery(function ($) {
             if (!r.width || !r.height || !card) return;
             const kr = card.getBoundingClientRect();
             if (!kr.width) return;
-            el.style.clipPath = "path('" + outlineAt(kr.left - r.left, kr.top - r.top, kr.width, kr.height, cx - r.left, cyB - r.top) + "')";
+            el.style.clipPath = "path('" + outlineSocketAt(kr.left - r.left, kr.top - r.top, kr.width, kr.height, cx - r.left, cyB - r.top) + "')";
         });
         // The page-wide noise veil keeps covering the page,
         // but the scoop is cut out of it at the card's
@@ -633,22 +763,45 @@ waitForJQuery(function ($) {
                 const ly = cyB - r.top;
                 const by = cr.bottom - r.top;
                 if (cyB + capR > cr.bottom && cyB - capR < cr.bottom) {
-                    // Union (Mizuki 2026-12-02): the card's
-                    // bottom edge bulges down around the
-                    // button, so the veil's hole follows the
-                    // bulge: the region between the card's
-                    // bottom line and the circle is card
-                    // area, kept free of the page grain (the
-                    // same shape as the other layers). The
-                    // hole subpath runs along the circle
-                    // first (counter-wound against the full
-                    // rect), then closes along the line.
+                    // The socket crosses the card's bottom
+                    // edge: the veil's boundary runs along
+                    // that line and detours around the dip,
+                    // so no grain sits in the scoop.
                     const dy = by - ly;
-                    const sU = Math.sqrt(Math.max(0, capR * capR - dy * dy));
+                    const capL = lx - capA, capRt = lx + capA;
+                    const f = Math.min(16, capR);
+                    const dF = Math.sqrt(Math.max(0, (capR + f) * (capR + f) - (dy - f) * (dy - f)));
+                    const cfR = { x: capRt + dF, y: by - f };
+                    const cfL = { x: capL - dF, y: by - f };
+                    const tR = { x: capRt + capR * (cfR.x - capRt) / (capR + f), y: ly + capR * (cfR.y - ly) / (capR + f) };
+                    const tL = { x: capL + capR * (cfL.x - capL) / (capR + f), y: ly + capR * (cfL.y - ly) / (capR + f) };
+                    const arc = (rr, sw, px, py) => " A " + rr.toFixed(1) + " " + rr.toFixed(1) + " 0 0 " + sw + " " + px.toFixed(1) + " " + py.toFixed(1);
+                    // Full-rect outline plus the dip as a
+                    // counter-wound hole (the crater
+                    // branch's construction). A single
+                    // folded outline cannot close here:
+                    // the plain Z ran diagonally from the
+                    // bottom right corner to the origin,
+                    // and closing up the right edge
+                    // retraced the top and right edges,
+                    // cancelling the top region's winding
+                    // so the grain survived only below the
+                    // card's bottom line (both seen by
+                    // Mizuki, 2026-11-22).
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z" +
-                        " M " + (lx - sU).toFixed(1) + " " + by.toFixed(1) +
-                        " A " + capR.toFixed(1) + " " + capR.toFixed(1) + " 0 0 0 " + (lx + sU).toFixed(1) + " " + by.toFixed(1) +
+                        " M " + cfL.x.toFixed(1) + " " + by.toFixed(1) +
+                        " H " + cfR.x.toFixed(1) +
+                        arc(f, 1, tR.x, tR.y) +
+                        arc(capR, 0, capRt, ly - capR) +
+                        " H " + capL.toFixed(1) +
+                        arc(capR, 0, tL.x, tL.y) +
+                        arc(f, 1, cfL.x, by) +
                         " Z')";
+                } else if (cyB - capR < cr.bottom) {
+                    // The socket is a crater inside the
+                    // card: cut the capsule out of the veil
+                    // as a hole, so no grain sits in it.
+                    veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z " + capsuleHole(lx, ly, capR) + "')";
                 } else {
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z')";
                 }
