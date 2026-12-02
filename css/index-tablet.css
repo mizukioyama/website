@@ -38,7 +38,9 @@
     /* Portrait card: height is width times the golden
        ratio. The centre stays the same fraction (3.48%)
        above the bottom edge as on wide screens. */
-    bottom: calc(50% - (var(--card-width) * 1.61803398875) / 2 + (var(--card-width) * 1.61803398875) * 0.0348);
+    /* + 6px: the same upward nudge as the base rule
+       (Mizuki 2026-12-02). */
+    bottom: calc(50% - (var(--card-width) * 1.61803398875) / 2 + (var(--card-width) * 1.61803398875) * 0.0348 + 6px);
   }
 
   .home .card-liquid-gl {
