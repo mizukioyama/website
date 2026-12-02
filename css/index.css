@@ -860,6 +860,29 @@ body.back--anim .card__slide:not(.active) .date {
 }
 
 
+/* Vertical hairline above the NEXT button (Mizuki 2026-12-02):
+   0.5px, aligned to the button's right edge, from the card's
+   top edge down to the top of the "abstract artist" line
+   (.desc--above). The button is the positioning anchor, so
+   right: 0 is exact at every width; bottom/height are the
+   measured distances at 360 / 800 / 1440px. */
+.card-nav::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 0.5px;
+  bottom: 226px;
+  height: 257px;
+  background: linear-gradient(180deg, rgba(121, 174, 187, 0.95), rgba(249, 250, 251, 0.95), rgba(84, 100, 143, 0.95), rgba(16, 25, 24, 0.95));
+  pointer-events: none;
+}
+@media (min-width: 600px) and (max-width: 1024px) {
+  .card-nav::after { bottom: 218px; height: 813px; }
+}
+@media (min-width: 1025px) {
+  .card-nav::after { bottom: 233px; height: 291px; }
+}
+
 .card-nav:hover::before {
   opacity: 0.55;
  
@@ -2081,3 +2104,26 @@ footer,
 /* Language switch follows the gate's fluid size on TOP
    (Mizuki 2026-12-02). */
 #langChange button, .lang-btn { font-size: clamp(12px, calc(9.2px + 0.6vw), 14px); }
+
+/* Vertical guide line inside the card (Mizuki 2026-12-02):
+   on the right-hand text cluster's right alignment line,
+   from the card's top edge down to the top of the small
+   line above the big word. A 0.5px hairline. The bottom
+   offsets are the measured distances from the card's
+   bottom edge to that small line's top. */
+.card-guide-line {
+  position: absolute;
+  top: 0;
+  right: calc(7% + 3px);
+  bottom: 227px;
+  width: 0.5px;
+  background: rgba(244, 246, 249, 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+@media (max-width: 599px) {
+  .card-guide-line { right: 40px; bottom: 222px; }
+}
+@media (min-width: 600px) and (max-width: 1024px) {
+  .card-guide-line { right: 48px; bottom: 236px; }
+}
