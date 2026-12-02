@@ -1795,13 +1795,17 @@ footer,
     bottom: 4px;
   }
 
-  /* Heading-to-prose gap unified with the name/edge-text
-     offset of 13px (Mizuki 2026-12-02): the prose moves
-     left, the heading keeps its place. The base left is
-     30px and the measured gap was 19.5px, so 23.5px
-     lands the gap on 13px. */
+  /* Heading-to-prose gap matched to the horizontal
+     glyph gap between the name and the small edge text
+     (8.5px between the glyphs themselves, Mizuki
+     2026-12-02): the prose moves left, the heading keeps
+     its place. The box gap that yields 8.5px between
+     glyphs is 5.5px, hence left 16px from the base 30px
+     minus the earlier 6.5px step and a further 7.5px.
+     A final 0.5px nudge (15.5px) centres the measured
+     glyph gap on 8.5px. */
   .card-points {
-    left: 23.5px;
+    left: 15.5px;
   }
 
   .card-subname {
@@ -2025,11 +2029,11 @@ footer,
     bottom: 4px;
   }
 
-  /* Same 13px heading-to-prose gap as the other widths
-     (Mizuki 2026-12-02): the measured gap was 13.8px, so
-     the prose moves 0.8px left from the base 30px. */
+  /* Same 8.5px glyph gap as the other widths (Mizuki
+     2026-12-02): the measured glyph gap was 17px, so the
+     prose moves 8.5px left from the base 30px. */
   .card-points {
-    left: 29.2px;
+    left: 20.7px;
   }
 
   .card-edge-text {
