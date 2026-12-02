@@ -130,6 +130,18 @@
     left: 18.5px;
   }
 
+  .home .card-bigword {
+    /* Glyph gap to the artist line unified to 8.5px
+       (Mizuki 2026-12-02): measured 27.5px at margin 0. */
+    margin-top: -19px;
+  }
+
+  .home .content__slide:nth-child(even) .card-bigword {
+    /* Slide 2's Japanese word starts 2px lower in its
+       line box: 2px looser for the same 8.5px gap. */
+    margin-top: -17px;
+  }
+
   .home .desc {
     margin: 0;
   }
