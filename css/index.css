@@ -1859,11 +1859,12 @@ footer,
 
 .card__slide:first-child .number,
 .card__slide:nth-child(even) .number {
-    left: 2rem;
-    /* Aligned with the small vertical text beside the name
-       (its glyph top is 43px from the card top; the number's
-       glyphs sit 1px below its box top). Mizuki 2026-12-01. */
-    top: 42px;
+    left: 28px;
+    /* Phone-only inset of 28px on both axes (Mizuki
+       2026-12-02); before, the number sat 42px from the
+       top and 32px from the left. The date strip keeps
+       its 42px bottom offset. */
+    top: 28px;
 }
 
   .number:before {
@@ -1935,10 +1936,11 @@ footer,
     font-size: clamp(16px, calc(14px + 0.5vw), 20px);
   }
 
-  /* The number shares the date strip's 11px on phones
-     (Mizuki 2026-12-01): unified at the smaller size. */
+  /* The number was unified with the date strip's 11px
+     on phones on 2026-12-01; Mizuki set the number alone
+     to 10px on 2026-12-02 (the strip stays 11px). */
   .card__slide .number {
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 
