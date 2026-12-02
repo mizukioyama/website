@@ -804,8 +804,11 @@ body.back--anim .card__slide:not(.active) .date {
      the centre sits 9.3% of the card width left of the
      right edge and 2.4% of the card height above the
      bottom edge; the card's socket follows it. */
-  right: calc(50% - var(--card-width) / 2 + var(--card-width) * 0.093);
-  bottom: calc(50% - var(--card-height) / 2 + var(--card-height) * 0.024);
+  /* Nudged 2px right and 6px up (Mizuki 2026-12-02);
+     the socket and the metal bulge follow on their own
+     because js/time.js measures the button's real rect. */
+  right: calc(50% - var(--card-width) / 2 + var(--card-width) * 0.093 - 2px);
+  bottom: calc(50% - var(--card-height) / 2 + var(--card-height) * 0.024 + 6px);
   transform: translate(50%, 50%);
   z-index: 12;
   /* Circle (Mizuki 2026-12-02; was a pill since 2026-11-20):
@@ -1853,7 +1856,9 @@ footer,
        golden ratio, not the shared --card-height. The
        centre stays the same fraction (3.48%) above the
        bottom edge as on wide screens. */
-    bottom: calc(50% - (var(--card-width) * 1.61803398875) / 2 + (var(--card-width) * 1.61803398875) * 0.024);
+    /* + 6px: the same upward nudge as the base rule
+       (Mizuki 2026-12-02). */
+    bottom: calc(50% - (var(--card-width) * 1.61803398875) / 2 + (var(--card-width) * 1.61803398875) * 0.024 + 6px);
   }
 
   .card-liquid-gl {
