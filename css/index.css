@@ -1795,6 +1795,15 @@ footer,
     bottom: 4px;
   }
 
+  /* Heading-to-prose gap unified with the name/edge-text
+     offset of 13px (Mizuki 2026-12-02): the prose moves
+     left, the heading keeps its place. The base left is
+     30px and the measured gap was 19.5px, so 23.5px
+     lands the gap on 13px. */
+  .card-points {
+    left: 23.5px;
+  }
+
   .card-subname {
     margin-right: -11px;
   }
@@ -2014,6 +2023,13 @@ footer,
   .card-points,
   .card-points-head {
     bottom: 4px;
+  }
+
+  /* Same 13px heading-to-prose gap as the other widths
+     (Mizuki 2026-12-02): the measured gap was 13.8px, so
+     the prose moves 0.8px left from the base 30px. */
+  .card-points {
+    left: 29.2px;
   }
 
   .card-edge-text {
