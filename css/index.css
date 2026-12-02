@@ -1655,6 +1655,7 @@ footer,
     right: 40px;
   }
 
+
   .top-page h2.title {
     /* Phones only (Mizuki 2026-11-30): at the shared title
        size the slide-2 heading wraps to two lines inside
@@ -1709,7 +1710,10 @@ footer,
     top: 0;
     left: 0;
     width: 264px;
-    text-align: right;
+    /* Packed to the corner in both languages: a short arm
+       otherwise starts in from the left edge, leaving a gap
+       at the L's bend (Mizuki 2026-12-01). */
+    text-align: left;
   }
 
   /* Japanese top arm starts from the right (Mizuki
@@ -1718,11 +1722,6 @@ footer,
   .creator-l .creator-l-top[lang="ja"] {
     direction: rtl;
     unicode-bidi: bidi-override;
-    /* Pack the glyphs to the corner: a short arm otherwise
-       starts in from the left edge, leaving a gap at the
-       L's bend (Mizuki 2026-12-01). Full-width arms are
-       unaffected. */
-    text-align: left;
   }
 
   .creator-l .creator-l-side {
@@ -1952,7 +1951,7 @@ footer,
 #home-entry[hidden], #loading-bg[hidden] { display: none; }
 .home-entry-brand { font-size: 13px; font-weight: 300; letter-spacing: 0.22em; opacity: 0.78; margin-bottom: 14px; }
 #home-entry h2 { font-size: 32px; font-weight: 100; }
-.home-entry-label { font-size: 11.5px; font-weight: 300; letter-spacing: 0.26em; opacity: 0.62; margin-top: 120px; }
+.home-entry-label { font-size: 12px; font-weight: 300; letter-spacing: 0.26em; opacity: 0.62; margin-top: 120px; }
 .home-entry-languages { display: flex; gap: 12px; width: min(100%, 420px); margin-top: 16px; }
 .home-entry-languages button { flex: 1 1 0; }
 #home-entry button { position: relative; min-width: 88px; min-height: 44px; padding: 12px 20px; color: inherit; cursor: pointer; border-radius: 999px; background: rgba(255, 255, 255, 0);   -webkit-backdrop-filter: blur(12px) saturate(1.25);   backdrop-filter: blur(12px) saturate(1.25);   border: 1px solid rgba(255, 255, 255, 0.65);   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 20px rgba(0, 0, 0, 0.18); transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease; }
@@ -2076,4 +2075,41 @@ footer,
   .button {
     color: rgba(244, 244, 238, 0.85);
   }
+}
+
+/* Integer type sizes (Mizuki 2026-12-02): the fluid clamp
+   formulas produced decimal pixel sizes (15.08px etc.).
+   The TOP text sizes are now fixed integers per breakpoint,
+   rounded from the measured values at 360 / 800 / 1440px. */
+@media (max-width: 599px) {
+  .top-page .card-name-zone .title, .content__slide .title { font-size: 15px; }
+  .card-subname { font-size: 8px; }
+  .card-edge-text { font-size: 7px; }
+  .content__slide { --points-fs: 7px; --head-fs: 9px; }
+  .card-bigword { font-size: 18px; }
+  .card-nav { font-size: 16px; }
+}
+@media (min-width: 600px) and (max-width: 1024px) {
+  :root { --type-home-span-size: 14px; }
+  .top-page .card-name-zone .title, .content__slide .title { font-size: 16px; }
+  .card-subname { font-size: 9px; }
+  .card-edge-text { font-size: 8px; }
+  .content__slide { --points-fs: 8px; --head-fs: 10px; }
+  .card-bigword { font-size: 20px; }
+  .card-nav { font-size: 17px; }
+  .date { font-size: 14px; }
+  .date__time { font-size: 10px; }
+  .card__slide .number { font-size: 14px; }
+  .creator { font-size: 14px; }
+  #home-entry { font-size: 14px; }
+  #langChange button, .lang-btn { font-size: 14px; }
+}
+@media (min-width: 1025px) {
+  .top-page .card-name-zone .title, .content__slide .title { font-size: 18px; }
+  .card-subname { font-size: 10px; }
+  .card-edge-text { font-size: 9px; }
+  .content__slide { --points-fs: 9px; --head-fs: 12px; }
+  .card-bigword { font-size: 22px; }
+  .card-nav { font-size: 19px; }
+  .date__time { font-size: 10px; }
 }
