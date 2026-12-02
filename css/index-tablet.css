@@ -153,7 +153,26 @@
   }
 
   .home .button-wrap {
-    margin-top: -4px;
+    /* Proximity unified with the phone layout (Mizuki
+       2026-12-02): the View pill's glyph gap under the
+       big word is 21px on phones; it measured 16px here,
+       so the wrap moves 5px down (-4px -> 1px). */
+    margin-top: 1px;
+  }
+
+  .home .card-edge-text {
+    /* Next to the name like on phones (8.5px glyph
+       gap); it measured 28.5px here, so the edge text
+       moves 20px left (base right 24px -> 44px). */
+    right: 44px;
+  }
+
+  .card-guide-line {
+    /* The artist line moved 5px up with the button-wrap
+       change above; the guide line's head keeps its 10px
+       offset above it (246px -> 251px). Portrait only,
+       matching this file's scope. */
+    top: calc(100% - 251px);
   }
 
   .home .button {

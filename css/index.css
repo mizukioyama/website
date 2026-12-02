@@ -2104,6 +2104,23 @@ footer,
     margin-top: -10px;
   }
 
+  /* Proximity unified with the phone layout (Mizuki
+     2026-12-02): the View pill's glyph gap under the big
+     word is 21px on phones; it measured 12.5px here, so
+     the wrap moves 9px down (base margin -4px -> 5px).
+     The stack is bottom-anchored, so the rows above shift
+     up together and their own gaps do not change. */
+  .top-page .button-wrap {
+    margin-top: 5px;
+  }
+
+  /* The small edge text sits next to the name on phones
+     (8.5px glyph gap); here it measured 41px, so it moves
+     32px left toward the name (base right 24px -> 56px). */
+  .card-edge-text {
+    right: 56px;
+  }
+
   .desc--above {
     color: rgba(249, 250, 251, 0.72);
   }
@@ -2142,7 +2159,10 @@ footer,
    bottom edge to that small line's top. */
 .card-guide-line {
   position: absolute;
-  top: calc(100% - 237px);
+  /* 237px + 9px: the artist line moved 9px up with the
+     proximity unification, and the line's head keeps its
+     10px offset above it (Mizuki 2026-12-02). */
+  top: calc(100% - 246px);
   right: calc(7% + 3px);
   bottom: 0;
   width: 0.5px;
