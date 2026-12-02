@@ -234,12 +234,7 @@ waitForJQuery(function ($) {
             "    vec2 ba = vec2(2.0 * u_notch.y, 0.0);",
             "    float hh = clamp(dot(pa, ba) / max(dot(ba, ba), 1.0), 0.0, 1.0);",
             "    float sdCap = length(pa - ba * hh) - u_notch.z;",
-            "    // A small smoothing keeps the metal's edge on",
-            "    // the socket boundary: the old k (up to 40px)",
-            "    // let the textured metal bleed ~14px into the",
-            "    // bite, so the grain did not read as scooped",
-            "    // (Mizuki 2026-12-02).",
-            "    dOut = smax(dOut, -sdCap, 3.0);",
+            "    dOut = -smax(-dOut, -sdCap, clamp(u_notch.z * 0.6, 8.0, 40.0));",
             "  }",
             "  return dOut;",
             "}",
@@ -277,7 +272,7 @@ waitForJQuery(function ($) {
             "  float rim = smoothstep(9.0, 0.0, abs(d + 1.0));",
             "  chrome += vec3(1.0) * rim * (0.10 + 0.38 * max(dot(n, normalize(vec2(-0.45, -0.89))), 0.0)) * zone;",
             "  vec3 col = chrome;",
-            "  col += mix(hash(p * 1.71) - 0.5, vnoise(p * 0.35) - 0.5, u_soft * 0.7) * mix(0.14, 0.075, u_soft) * (1.0 - smoothstep(-6.0, 6.0, d));",
+            "  col += mix(hash(p * 1.71) - 0.5, vnoise(p * 0.35) - 0.5, u_soft * 0.7) * mix(0.14, 0.075, u_soft);",
             "  vec3 outC = body >= shadow ? col : vec3(0.0);",
             "  gl_FragColor = vec4(outC, alpha);",
             "}"
@@ -432,12 +427,14 @@ waitForJQuery(function ($) {
     // shape too instead of staying rectangular.
     const notchShape = { cx: 0, capA: 0, capR: 0, cy: 0 };
 
-    // Card notch (Mizuki 2026-11-20): the card's bottom edge
-    // scoops into a hollow shaped like the NEXT button
-    // itself where it straddles the edge. The same outline
-    // is clipped into every card layer (background frame,
-    // liquid canvas, card body, outline) in each element's
-    // own coordinates, and recomputed whenever the layout
+    // Card notch (Mizuki 2026-11-20): the card's outline
+    // follows the NEXT button where it straddles the edge.
+    // Since 2026-12-02 the corner rounds outward along the
+    // button's circle (a union silhouette) instead of
+    // scooping into a hollow. The same outline is clipped
+    // into every card layer (background frame, liquid
+    // canvas, card body, outline) in each element's own
+    // coordinates, and recomputed whenever the layout
     // may have changed.
     function updateCardNotch() {
         const btn = document.querySelector(".card-nav");
@@ -482,6 +479,100 @@ waitForJQuery(function ($) {
             " H " + (ccx - capA).toFixed(1) +
             " A " + r.toFixed(1) + " " + r.toFixed(1) + " 0 0 0 " + (ccx - capA - r).toFixed(1) + " " + ccy.toFixed(1) + " Z";
         const outlineAt = (x, y, w, h, ccx, ccy, rUse, mode) => {
+            const r = rUse === undefined ? capR : rUse;
+            const by = y + h, rx = x + w;
+            const capL = ccx - capA, capRt = ccx + capA;
+            const arc = (rr, sw, px, py) => " A " + rr.toFixed(1) + " " + rr.toFixed(1) + " 0 0 " + sw + " " + px.toFixed(1) + " " + py.toFixed(1);
+            // Rounded card corners: every layer sharing this
+            // outline rounds together. The bottom-right corner
+            // shares its edge with the socket detour, so it
+            // takes only the edge length the detour leaves.
+            const cr = Math.min(cardR, w / 2, h / 2);
+            let crBR = cr;
+            const crossB = ccy + r > by && ccy - r < by;
+            const crossR = capRt + r > rx && capL - r < rx;
+            if (crossR && !crossB) {
+                const dRx = rx - capRt;
+                const fx = Math.min(16, r);
+                const dFx = Math.sqrt(Math.max(0, (r + fx) * (r + fx) - (dRx - fx) * (dRx - fx)));
+                crBR = Math.max(0, Math.min(cr, by - (ccy + dFx)));
+            }
+            const head = "M " + (x + cr).toFixed(1) + " " + y.toFixed(1) + " H " + (rx - cr).toFixed(1) + arc(cr, 1, rx, y + cr);
+            const afterBR = (radBR) => arc(radBR, 1, rx - radBR, by) +
+                " H " + (x + cr).toFixed(1) + arc(cr, 1, x, by - cr) +
+                " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+            if (!crossB && !crossR) {
+                // The circle sits inside the box: the union
+                // silhouette is the plain rounded rect.
+                return head + " V " + (by - crBR).toFixed(1) + afterBR(crBR);
+            }
+            if (crossB && crossR) {
+                // Union corner (Mizuki 2026-12-02): the
+                // card's corner rounds outward along the
+                // button's circle instead of scooping in
+                // around it. The outline leaves the right
+                // edge where the offset circle crosses it,
+                // follows the circle around the corner
+                // through its rightmost point, and lands on
+                // the bottom edge where the circle crosses
+                // it: the silhouette is the union of the
+                // card box and the circle. The shadow takes
+                // the same outline (mode "cut" included):
+                // the region behind the button is card now.
+                const dxC = rx - ccx, dyC = by - ccy;
+                const s1 = Math.sqrt(Math.max(0, r * r - dxC * dxC));
+                const s2 = Math.sqrt(Math.max(0, r * r - dyC * dyC));
+                const p1 = { x: rx, y: ccy - s1 };
+                const pM = { x: ccx + r, y: ccy };
+                const p2 = { x: ccx - s2, y: by };
+                const crBLu = Math.max(0, Math.min(cr, p2.x - x));
+                return head +
+                    " V " + p1.y.toFixed(1) +
+                    arc(r, 1, pM.x, pM.y) +
+                    arc(r, 1, p2.x, p2.y) +
+                    " H " + (x + crBLu).toFixed(1) + arc(crBLu, 1, x, by - crBLu) +
+                    " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+            }
+            if (crossR) {
+                // Union detour (Mizuki 2026-12-02): the
+                // right edge bulges out around the button's
+                // circle, through its rightmost point.
+                const dxU = rx - ccx;
+                const sU = Math.sqrt(Math.max(0, r * r - dxU * dxU));
+                const p1 = { x: rx, y: ccy - sU };
+                const pM = { x: ccx + r, y: ccy };
+                const p2 = { x: rx, y: ccy + sU };
+                const crBRu = Math.max(0, Math.min(cr, by - p2.y));
+                return head +
+                    " V " + p1.y.toFixed(1) +
+                    arc(r, 1, pM.x, pM.y) +
+                    arc(r, 1, p2.x, p2.y) +
+                    " V " + (by - crBRu).toFixed(1) + afterBR(crBRu);
+            }
+            // Union dip (Mizuki 2026-12-02): the bottom
+            // edge bulges down around the button's circle
+            // instead of scooping up into the card, landing
+            // back on the edge where the circle crosses it.
+            const dyU = by - ccy;
+            const sU = Math.sqrt(Math.max(0, r * r - dyU * dyU));
+            const q1 = { x: ccx + sU, y: by };
+            const q2 = { x: ccx - sU, y: by };
+            const crBRu = Math.max(0, Math.min(crBR, rx - q1.x));
+            const crBLu = Math.max(0, Math.min(cr, q2.x - x));
+            return head +
+                " V " + (by - crBRu).toFixed(1) + arc(crBRu, 1, rx - crBRu, by) +
+                " H " + q1.x.toFixed(1) +
+                arc(r, 1, q2.x, q2.y) +
+                " H " + (x + crBLu).toFixed(1) + arc(crBLu, 1, x, by - crBLu) +
+                " V " + (y + cr).toFixed(1) + arc(cr, 1, x + cr, y) + " Z";
+        };
+        // Socket outline (the pre-2026-12-02-union shape):
+        // the card, photo and noise layers scoop in
+        // around the button with this outline, while the
+        // metal and the SVG rim keep the union outline
+        // above (Mizuki 2026-12-02: card and noise are
+        // indented, not bulged).
+        const outlineSocketAt = (x, y, w, h, ccx, ccy, rUse, mode) => {
             const r = rUse === undefined ? capR : rUse;
             const by = y + h, rx = x + w;
             const capL = ccx - capA, capRt = ccx + capA;
@@ -657,7 +748,7 @@ waitForJQuery(function ($) {
             if (!r.width || !r.height || !card) return;
             const kr = card.getBoundingClientRect();
             if (!kr.width) return;
-            el.style.clipPath = "path('" + outlineAt(kr.left - r.left, kr.top - r.top, kr.width, kr.height, cx - r.left, cyB - r.top) + "')";
+            el.style.clipPath = "path('" + outlineSocketAt(kr.left - r.left, kr.top - r.top, kr.width, kr.height, cx - r.left, cyB - r.top) + "')";
         });
         // The page-wide noise veil keeps covering the page,
         // but the scoop is cut out of it at the card's
@@ -674,14 +765,11 @@ waitForJQuery(function ($) {
                 if (cyB - capR < cr.bottom && cyB + capR > cr.top) {
                     // The whole socket disc is cut out of
                     // the veil as a counter-wound hole
-                    // (Mizuki 2026-12-02: the noise must
-                    // scoop around the button too - the
-                    // earlier dip-only hole left grain in
-                    // the round bite of the circular
-                    // button, and the disc's part below the
-                    // card's bottom line now stays clean
-                    // as well, so the grain stops at the
-                    // socket boundary all around).
+                    // (Mizuki 2026-12-02: the noise scoops
+                    // around the button; the disc's part
+                    // below the card's bottom line stays
+                    // clean as well, so the grain stops at
+                    // the socket boundary all around).
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z " + capsuleHole(lx, ly, capR) + "')";
                 } else {
                     veil.style.clipPath = "path('M 0 0 H " + r.width.toFixed(1) + " V " + r.height.toFixed(1) + " H 0 Z')";
