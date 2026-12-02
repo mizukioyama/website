@@ -30,6 +30,19 @@
 
     <!-- Font -->
     <link rel="stylesheet" href="https://use.typekit.net/meg7mel.css">
+    <!-- Adobe Fonts kit ayw7iuy: the same kit the Yurayura
+         official site loads (its font.js). It provides
+         ab-yuhitsukaisho for the slide-2 "ゆらゆら" title. -->
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'ayw7iuy',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s);
+      })(document);
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;300;400;500;700&display=swap" rel="stylesheet">
 
     <!-- ✅ SEO強化 -->
@@ -106,7 +119,7 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
-    script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com;
+    script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com https://use.typekit.net;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://p.typekit.net;
     font-src 'self' https://fonts.gstatic.com https://use.typekit.net;
     img-src 'self' data:;

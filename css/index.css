@@ -2090,7 +2090,7 @@ footer,
    bottom edge to that small line's top. */
 .card-guide-line {
   position: absolute;
-  top: calc(100% - 227px);
+  top: calc(100% - 237px);
   right: calc(7% + 3px);
   bottom: 0;
   width: 0.5px;
@@ -2099,8 +2099,16 @@ footer,
   z-index: 2;
 }
 @media (max-width: 599px) {
-  .card-guide-line { top: calc(100% - 222px); right: 40px; }
+  .card-guide-line { top: calc(100% - 232px); right: 40px; }
 }
 @media (min-width: 600px) and (max-width: 1024px) {
-  .card-guide-line { top: calc(100% - 236px); right: 48px; }
+  .card-guide-line { top: calc(100% - 246px); right: 48px; }
+}
+
+/* Slide 2 title "ゆらゆら" uses the Yurayura official
+   site's display font (Mizuki 2026-12-02): the official
+   site's --font-jp stack, ab-yuhitsukaisho loaded via
+   Adobe Fonts kit ayw7iuy (see index.html). */
+.content__slide:nth-child(even) .title__inner {
+  font-family: "ab-yuhitsukaisho", "Noto Serif JP", serif;
 }
