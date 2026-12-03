@@ -2127,6 +2127,79 @@ footer,
     right: 56px;
   }
 
+  /* Switch bar at the phone height (Mizuki 2026-12-03):
+     the base bottom of 24px puts its centre 46px above
+     the card's bottom edge; phones set bottom 0, which
+     centres it at 22px. Same here. */
+  .content__ping {
+    bottom: 0;
+  }
+
+  /* L-shaped corner label on PC too (Mizuki 2026-12-03):
+     the same form as on phones - the container becomes
+     the card (top-left corner anchored), the rotated
+     single title outside the card is hidden and the two
+     .creator-l arms carry the text. The card is landscape
+     here, so the corner math uses --card-height. */
+  .creator {
+    top: calc(50% - var(--card-height) / 2);
+    left: calc(50% - var(--card-width) / 2);
+    width: var(--card-width);
+    height: var(--card-height);
+    transform: none;
+    white-space: normal;
+    z-index: 3;
+    color: var(--inv);
+  }
+
+  html[lang="ja"] .creator {
+    transform: none;
+  }
+
+  .creator-title {
+    position: absolute;
+    visibility: hidden;
+  }
+
+  .creator-l {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .creator-l .creator-l-top,
+  .creator-l .creator-l-side {
+    position: absolute;
+    font-size: 44px;
+    line-height: 1;
+    color: rgba(244, 246, 249, 0.15);
+  }
+
+  .creator-l .creator-l-top {
+    top: 0;
+    left: 0;
+    width: 264px;
+    text-align: left;
+  }
+
+  .creator-l .creator-l-top[lang="ja"] {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+  }
+
+  .creator-l .creator-l-side {
+    top: 44px;
+    left: 0;
+    writing-mode: vertical-rl;
+  }
+
+  .creator-l .creator-l-side[lang="en"] {
+    text-orientation: sideways;
+  }
+
   .desc--above {
     color: rgba(249, 250, 251, 0.72);
   }
