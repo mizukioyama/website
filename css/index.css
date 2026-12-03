@@ -1228,7 +1228,16 @@ h2.title span {
 .card-edge-text {
   position: absolute;
   top: -13px;
-  right: 24px;
+  /* The glyph right edge tracks the subname's last
+     glyph at every width (Mizuki 2026-12-03): the
+     subname rides the slide's 7%-of-card-width margin,
+     so the edge text uses the same percentage (see the
+     PC block for the full note). This base value covers
+     the widths no other block claims (landscape
+     600-1024px), where a fixed 24px left it more than
+     20px right of the subname. The phone, tablet and
+     PC blocks override it with their own values. */
+  right: calc(7% + 2px);
   writing-mode: vertical-rl;
   font-family: "Shippori Mincho", serif;
   font-size: clamp(7px, calc(6px + 0.25vw), 9px);
