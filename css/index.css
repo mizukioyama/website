@@ -2220,9 +2220,16 @@ footer,
      (base 76px + 3px), which puts the View's bottom
      edge 135px above the card's bottom edge. This
      supersedes the same day's earlier "16px lower"
-     variant, which the margin list replaced. */
+     variant, which the margin list replaced.
+     Later the same day Mizuki set the View's bottom
+     margin to 150px: the cluster rises 15px (padding
+     79px -> 94px); the prose block is anchored
+     separately and does not move. (An in-between
+     variant put the button 44px above the NEXT top
+     edge; the 150px margin superseded it before it
+     shipped.) */
   .content__slide {
-    padding-bottom: 79px;
+    padding-bottom: 94px;
   }
 
   /* L-shaped corner label on PC too (Mizuki 2026-12-03):
@@ -2387,8 +2394,12 @@ body.is-switching .card-guide-line::before {
      word margin +3.5px, button wrap margin +3px), so
      the line's head follows it up: 246px -> 255.5px,
      keeping the 10px offset. Placed after the base
-     rule so it wins at equal specificity. */
-  .card-guide-line { top: calc(100% - 255.5px); }
+     rule so it wins at equal specificity.
+     The View's 150px bottom margin (Mizuki 2026-12-03)
+     then raised the cluster 15px, so the head follows
+     it up: 255.5px -> 270.5px, keeping the 10px glyph
+     offset above the artist line. */
+  .card-guide-line { top: calc(100% - 270.5px); }
 }
 
 /* Slide 2 title "ゆらゆら" uses the Yurayura official
