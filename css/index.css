@@ -2160,11 +2160,14 @@ footer,
     margin-top: 8px;
   }
 
-  /* The small edge text's right margin is 62px (Mizuki
-     2026-12-03 margin list; base right was 24px, moved
-     to 56px on 2026-12-02 for the name proximity). */
+  /* The small edge text sits at top 62px (margin list
+     above) and its glyph gap to the name is 10px
+     (Mizuki 2026-12-03): at a 62px right margin the gap
+     measured about 6px, so it moves 4px right, to 58px.
+     (Base right was 24px; 56px on 2026-12-02 for the
+     name proximity, 62px in the first margin list.) */
   .card-edge-text {
-    right: 62px;
+    right: 58px;
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
