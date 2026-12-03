@@ -2054,17 +2054,28 @@ footer,
    top and bottom text margins unify at 60px, and the
    number and the date strip share the 42px line. */
 @media (min-width: 1025px) {
+  /* Fluid PC values (Mizuki 2026-12-03): the main PC
+     margins and the View label's fixed 12px size are
+     clamp() expressions keyed to the card width, so
+     they scale smoothly on smaller laptops and cap at
+     the values decided at 1440px (card 837px wide).
+     --pc-right is the right cluster's margin (61.6px
+     at the reference width); --pc-pad is the slide's
+     bottom padding under the cluster (56px). */
+  .card {
+    --pc-right: clamp(48.6px, calc(var(--card-width) * 0.0736), 61.6px);
+    --pc-pad: clamp(44.2px, calc(var(--card-width) * 0.0669), 56px);
+  }
+
   .content__slide {
-    /* The right margin is pinned to a fixed 61.6px on
-       PC (Mizuki 2026-12-03): the base 7% + 3px margin
-       grew with the card (55.1px at 1280px wide, 75.4px
-       at 1710px), while the margin list was decided at
-       1440px where 7% + 3px happens to be 61.6px. The
-       width leaves the slide's left inset at exactly
-       40px; the right cluster keeps its positions at
-       any card width. */
-    width: calc(100% - 101.6px);
-    margin-right: 61.6px;
+    /* The right margin follows --pc-right: the base
+       7% + 3px margin grew with the card (55.1px at
+       1280px wide, 75.4px at 1710px), while the margin
+       list was decided at 1440px where it is 61.6px.
+       The width leaves the slide's left inset at
+       exactly 40px at any card width. */
+    width: calc(100% - 40px - var(--pc-right));
+    margin-right: var(--pc-right);
     height: calc(100% - 17px);
     top: 17px;
   }
@@ -2106,20 +2117,23 @@ footer,
 
   .date {
     /* Bottom margin 38px (Mizuki 2026-12-03 margin
-       list; 42px elsewhere). */
-    bottom: 38px;
+       list; 42px elsewhere). Fluid on PC: 38px at the
+       1440px reference width, scaling down with the
+       card on smaller laptops. */
+    bottom: clamp(30px, calc(var(--card-width) * 0.0454), 38px);
   }
 
   /* Number margins 42px/42px (Mizuki 2026-12-03 margin
      list): slide 1's number moves from left 3% (25px) to
      42px; slide 2's number is right-anchored and moves
-     the same way. The top stays on the 42px line. */
+     the same way. The top stays on the 42px line.
+     Fluid on PC: 42px at the reference width. */
   .card__slide:first-child .number {
-    left: 42px;
+    left: clamp(33.1px, calc(var(--card-width) * 0.0502), 42px);
   }
 
   .card__slide:nth-child(even) .number {
-    right: 42px;
+    right: clamp(33.1px, calc(var(--card-width) * 0.0502), 42px);
   }
 
   /* Name zone (Mizuki 2026-12-03 margin list): the name
@@ -2193,6 +2207,17 @@ footer,
     margin-top: 8px;
   }
 
+  /* The View label's fixed 12px is fluid on PC
+     (Mizuki 2026-12-03): 12px at the 1440px reference
+     width, scaling down with the card on smaller
+     laptops, floored at 10px. The prose and the small
+     line above the big word stay at --points-fs (8px):
+     they share that size by design (2026-12-01) and
+     8px is their floor. */
+  .top-page .button {
+    font-size: clamp(10px, calc(var(--card-width) * 0.01434), 12px);
+  }
+
   /* The small edge text sits at top 62px (margin list
      above), and its glyph right edge aligns with the
      subname's glyph right edge (Mizuki 2026-12-03).
@@ -2209,12 +2234,13 @@ footer,
      7px as a side effect. (Base right was 24px; 56px
      on 2026-12-02, then 62px, 58px and 60.5px earlier
      on 2026-12-03.)
-     The slide's right margin is pinned to 61.6px now
-     (see the slide rule above), so this is the fixed
-     60.5px the percentage produced at 1440px: the
-     glyph edges stay together at any width. */
+     The slide's right margin is the fluid --pc-right
+     now (see the slide rule above); this sits 1.1px
+     inside it, the offset the percentage produced at
+     1440px, so the glyph edges stay together at any
+     width. */
   .card-edge-text {
-    right: 60.5px;
+    right: calc(var(--pc-right) - 1.1px);
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
@@ -2238,9 +2264,12 @@ footer,
      23px (padding 79px -> 56px); the prose block is
      anchored separately and does not move. (A 150px
      bottom-margin variant shipped briefly in PR #473
-     but was a mis-tap; this 44px gap is the intent.) */
+     but was a mis-tap; this 44px gap is the intent.)
+     The padding is now the fluid --pc-pad (56px at
+     the 1440px reference width), so the View and the
+     prose scale together on smaller laptops. */
   .content__slide {
-    padding-bottom: 56px;
+    padding-bottom: var(--pc-pad);
   }
 
   /* L-shaped corner label on PC too (Mizuki 2026-12-03):
@@ -2410,10 +2439,14 @@ body.is-switching .card-guide-line::before {
      lowered the cluster 23px, so the head follows it
      down: 255.5px -> 232.5px, keeping the 10px glyph
      offset above the artist line.
-     The right edge is pinned to 61.6px with the rest
+     The right edge follows --pc-right with the rest
      of the right cluster (Mizuki 2026-12-03): the base
-     calc(7% + 3px) grew with the card width. */
-  .card-guide-line { top: calc(100% - 232.5px); right: 61.6px; }
+     calc(7% + 3px) grew with the card width. The head
+     follows the cluster's fluid bottom padding: the
+     232.5px above is 176.5px + the 56px reference
+     padding, so the padding term is swapped for
+     --pc-pad. */
+  .card-guide-line { top: calc(100% - 176.5px - var(--pc-pad)); right: var(--pc-right); }
 }
 
 /* Slide 2 title "ゆらゆら" uses the Yurayura official
