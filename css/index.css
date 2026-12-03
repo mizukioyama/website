@@ -2052,24 +2052,64 @@ footer,
      line sits about 24px above the date band instead of
      nearly touching it. The block's bottom edge is then
      84px above the card's bottom edge (60px elsewhere). */
+  /* Bottom margin 80px (Mizuki 2026-12-03 margin list;
+     the block sat at 84px since the wider-spacing
+     change earlier that day). */
   .card-points,
   .card-points-head {
-    bottom: 28px;
+    bottom: 24px;
   }
 
   /* Same decision: the prose moves 12px right, widening
      the glyph gap to the vertical heading from 8.5px to
-     about 20.5px on PC. */
+     about 20.5px on PC. The prose box also widens from
+     144px to 168px (Mizuki 2026-12-03), so the sentence
+     breaks at its comma; slide 2's prose keeps its own
+     wider rule. */
   .card-points {
     left: 32.7px;
+    width: 168px;
   }
 
   .card-edge-text {
-    top: 4px;
+    /* Top margin 62px (Mizuki 2026-12-03 margin list):
+       2px lower than the 60px of the other widths. */
+    top: 6px;
   }
 
   .date {
-    bottom: 42px;
+    /* Bottom margin 38px (Mizuki 2026-12-03 margin
+       list; 42px elsewhere). */
+    bottom: 38px;
+  }
+
+  /* Number margins 42px/42px (Mizuki 2026-12-03 margin
+     list): slide 1's number moves from left 3% (25px) to
+     42px; slide 2's number is right-anchored and moves
+     the same way. The top stays on the 42px line. */
+  .card__slide:first-child .number {
+    left: 42px;
+  }
+
+  .card__slide:nth-child(even) .number {
+    right: 42px;
+  }
+
+  /* Name zone (Mizuki 2026-12-03 margin list): the name
+     sits at top 78px / right 78px (was 73/75), so the
+     zone drops 5px and shifts 3.4px left; the gap to
+     the subname widens from 16px to 20px. The subname
+     keeps its own right margin at 62px: the zone shift
+     would carry it 3.4px left, so its base -13px right
+     margin deepens to -16.4px. */
+  .card-name-zone {
+    top: 5px;
+    right: 16.4px;
+    gap: 20px;
+  }
+
+  .card-subname {
+    margin-right: -16.4px;
   }
 
   /* The number's glyphs sit 56px below the card top
@@ -2098,33 +2138,33 @@ footer,
   .card-bigword {
     color: rgba(244, 246, 249, 0.85);
     -webkit-text-fill-color: rgba(244, 246, 249, 0.85);
-    /* Glyph gap to the artist line unified to 8.5px
-       (Mizuki 2026-12-02): measured 21.5px at margin 0. */
-    margin-top: -13px;
+    /* Glyph gap to the artist line is 12px on PC
+       (Mizuki 2026-12-03 margin list; 8.5px elsewhere):
+       3.5px looser than the -13px that measured 8.5px. */
+    margin-top: -9.5px;
   }
 
   /* Slide 2's Japanese word starts 3px lower in its line
      box at this width, so its offset is 3px looser for
-     the same 8.5px glyph gap (Mizuki 2026-12-02). */
+     the same 12px glyph gap. */
   .content__slide:nth-child(even) .card-bigword {
-    margin-top: -10px;
+    margin-top: -6.5px;
   }
 
-  /* Proximity unified with the phone layout (Mizuki
-     2026-12-02): the View pill's glyph gap under the big
-     word is 21px on phones; it measured 12.5px here, so
-     the wrap moves 9px down (base margin -4px -> 5px).
-     The stack is bottom-anchored, so the rows above shift
-     up together and their own gaps do not change. */
+  /* View margins on PC (Mizuki 2026-12-03 margin list):
+     its bottom edge sits 135px above the card's bottom
+     edge (the cluster padding below raises it 3px), and
+     the glyph gap under the big word is 24px (3px more
+     than the 21px measured at a 5px margin). */
   .top-page .button-wrap {
-    margin-top: 5px;
+    margin-top: 8px;
   }
 
-  /* The small edge text sits next to the name on phones
-     (8.5px glyph gap); here it measured 41px, so it moves
-     32px left toward the name (base right 24px -> 56px). */
+  /* The small edge text's right margin is 62px (Mizuki
+     2026-12-03 margin list; base right was 24px, moved
+     to 56px on 2026-12-02 for the name proximity). */
   .card-edge-text {
-    right: 56px;
+    right: 62px;
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
@@ -2133,6 +2173,16 @@ footer,
      centres it at 22px. Same here. */
   .content__ping {
     bottom: 0;
+  }
+
+  /* Cluster base height on PC (Mizuki 2026-12-03
+     margin list): the slide's bottom padding is 79px
+     (base 76px + 3px), which puts the View's bottom
+     edge 135px above the card's bottom edge. This
+     supersedes the same day's earlier "16px lower"
+     variant, which the margin list replaced. */
+  .content__slide {
+    padding-bottom: 79px;
   }
 
   /* L-shaped corner label on PC too (Mizuki 2026-12-03):
@@ -2290,6 +2340,15 @@ body.is-switching .card-guide-line::before {
 }
 @media (min-width: 600px) and (max-width: 1024px) {
   .card-guide-line { top: calc(100% - 246px); right: 48px; }
+}
+@media (min-width: 1025px) {
+  /* The artist line sits 9.5px higher on PC (Mizuki
+     2026-12-03 margin list: cluster padding +3px, big
+     word margin +3.5px, button wrap margin +3px), so
+     the line's head follows it up: 246px -> 255.5px,
+     keeping the 10px offset. Placed after the base
+     rule so it wins at equal specificity. */
+  .card-guide-line { top: calc(100% - 255.5px); }
 }
 
 /* Slide 2 title "ゆらゆら" uses the Yurayura official
