@@ -2527,7 +2527,7 @@ body.is-switching .card-guide-line::before {
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
   }
 
-  /* White field: the right panel (35%) plus the artwork
+  /* The field: the right panel (35%) plus the artwork
      window's margins. --field-t is the margin thickness,
      12px at the 1440px reference width. The size is
      explicit: the all.css reset's width: fit-content
@@ -2544,14 +2544,28 @@ body.is-switching .card-guide-line::before {
     width: 100%;
     height: 100%;
     pointer-events: none;
+    /* The field is the artwork 202344-2 under an ecru
+       gradient wash (Mizuki 2026-12-03): the wash is
+       nearly opaque where the panel meets the artwork
+       window and opens toward the right edge, so the
+       work's texture emerges on the panel. The wash and
+       the image are full-card layers; the mask below
+       clips them to the field's four shapes (the same
+       mask the grain layer uses). */
     background-image:
-      linear-gradient(#efe9dc, #efe9dc),
-      linear-gradient(#efe9dc, #efe9dc),
-      linear-gradient(#efe9dc, #efe9dc),
-      linear-gradient(#efe9dc, #efe9dc);
-    background-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
-    background-position: 0 0, 0 100%, 0 0, 100% 0;
+      linear-gradient(to right, rgba(239, 233, 220, 0.97) 58%, rgba(239, 233, 220, 0.80) 85%, rgba(239, 233, 220, 0.87) 100%),
+      url("../img/202344-2.jpg");
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 50% 50%;
     background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
+    mask-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
+    -webkit-mask-position: 0 0, 0 100%, 0 0, 100% 0;
+    mask-position: 0 0, 0 100%, 0 0, 100% 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 
   /* The grain rides on the white field (the shader's
