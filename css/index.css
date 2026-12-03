@@ -460,7 +460,7 @@ body.auto-speed .content__slide.active .button-wrap {
 
 /* 背景画像 */
 .back__slide:nth-child(1) .back__img {
-  background-image: linear-gradient(rgba(180, 180, 180, 0.62), rgba(180, 180, 180, 0.62)), url("../img/couryoku-opt.jpg");
+  background-image: linear-gradient(rgba(180, 180, 180, 0.62), rgba(180, 180, 180, 0.62)), url("../img/202501.jpg");
 }
 
 .back__slide:nth-child(even) .back__img {
