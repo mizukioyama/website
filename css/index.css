@@ -2161,13 +2161,18 @@ footer,
   }
 
   /* The small edge text sits at top 62px (margin list
-     above) and its glyph gap to the name is 10px
-     (Mizuki 2026-12-03): at a 62px right margin the gap
-     measured about 6px, so it moves 4px right, to 58px.
-     (Base right was 24px; 56px on 2026-12-02 for the
-     name proximity, 62px in the first margin list.) */
+     above), and its glyph right edge aligns with the
+     subname's glyph right edge (Mizuki 2026-12-03):
+     the subname's glyphs end 65.5px from the card's
+     right edge (its box sits at 61.6px, minus the
+     trailing letter-spacing), and the edge text's
+     glyphs end 5px inside their box, so a 60.5px right
+     margin lines them up. The glyph gap to the name
+     becomes about 12.5px as a side effect. (Base right
+     was 24px; 56px on 2026-12-02, then 62px and 58px
+     earlier on 2026-12-03.) */
   .card-edge-text {
-    right: 58px;
+    right: 60.5px;
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
