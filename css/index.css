@@ -2101,15 +2101,21 @@ footer,
      the subname widens from 16px to 20px. The subname
      keeps its own right margin at 62px: the zone shift
      would carry it 3.4px left, so its base -13px right
-     margin deepens to -16.4px. */
+     margin deepens to -16.4px.
+     Later the same day Mizuki moved the name 3px
+     further left (zone right 19.4px, so the name's
+     right margin is 81px) to restore a 10px glyph gap
+     to the edge text after the edge text aligned to
+     the subname; the subname's margin deepens to
+     -19.4px so it stays on its line. */
   .card-name-zone {
     top: 5px;
-    right: 16.4px;
+    right: 19.4px;
     gap: 20px;
   }
 
   .card-subname {
-    margin-right: -16.4px;
+    margin-right: -19.4px;
   }
 
   /* The number's glyphs sit 56px below the card top
