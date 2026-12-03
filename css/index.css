@@ -464,7 +464,7 @@ body.auto-speed .content__slide.active .button-wrap {
 }
 
 .back__slide:nth-child(even) .back__img {
-  background-image: linear-gradient(rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.2)), url("../img/202501.jpg");
+  background-image: linear-gradient(rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.2)), url("../img/202402.jpg");
 }
 
 /* ========== Header / Creator / Time ========== */
@@ -2693,6 +2693,16 @@ body.is-switching .card-guide-line::before {
     letter-spacing: 0.03em;
     white-space: nowrap;
     background: none;
+  }
+
+  /* Slide 2's big word renders about 6.5px taller
+     than slide 1's, so after the byline moved down
+     (PR #487) its glyphs touched the byline's by
+     about 1.6px. Slide 2's word drops by the same
+     6px step (0.0072 of the card width); slide 1
+     keeps its position (Mizuki 2026-12-04). */
+  .content__slide:nth-child(even) .card-bigword {
+    top: calc(max(37.1%, 143px) + var(--card-width) * 0.0359);
   }
 
   .content__slide .card-points-head {
