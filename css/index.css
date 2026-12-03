@@ -2055,10 +2055,16 @@ footer,
    number and the date strip share the 42px line. */
 @media (min-width: 1025px) {
   .content__slide {
-    /* margin-right is 7% + 3px, so this width leaves the
-       slide's left inset at exactly 40px at any card
-       width; the right cluster keeps its positions. */
-    width: calc(93% - 43px);
+    /* The right margin is pinned to a fixed 61.6px on
+       PC (Mizuki 2026-12-03): the base 7% + 3px margin
+       grew with the card (55.1px at 1280px wide, 75.4px
+       at 1710px), while the margin list was decided at
+       1440px where 7% + 3px happens to be 61.6px. The
+       width leaves the slide's left inset at exactly
+       40px; the right cluster keeps its positions at
+       any card width. */
+    width: calc(100% - 101.6px);
+    margin-right: 61.6px;
     height: calc(100% - 17px);
     top: 17px;
   }
@@ -2202,9 +2208,13 @@ footer,
      at 1440px). The glyph gap to the name is about
      7px as a side effect. (Base right was 24px; 56px
      on 2026-12-02, then 62px, 58px and 60.5px earlier
-     on 2026-12-03.) */
+     on 2026-12-03.)
+     The slide's right margin is pinned to 61.6px now
+     (see the slide rule above), so this is the fixed
+     60.5px the percentage produced at 1440px: the
+     glyph edges stay together at any width. */
   .card-edge-text {
-    right: calc(7% + 2px);
+    right: 60.5px;
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
@@ -2399,8 +2409,11 @@ body.is-switching .card-guide-line::before {
      The 44px gap above NEXT (Mizuki 2026-12-03) then
      lowered the cluster 23px, so the head follows it
      down: 255.5px -> 232.5px, keeping the 10px glyph
-     offset above the artist line. */
-  .card-guide-line { top: calc(100% - 232.5px); }
+     offset above the artist line.
+     The right edge is pinned to 61.6px with the rest
+     of the right cluster (Mizuki 2026-12-03): the base
+     calc(7% + 3px) grew with the card width. */
+  .card-guide-line { top: calc(100% - 232.5px); right: 61.6px; }
 }
 
 /* Slide 2 title "ゆらゆら" uses the Yurayura official
