@@ -2162,17 +2162,22 @@ footer,
 
   /* The small edge text sits at top 62px (margin list
      above), and its glyph right edge aligns with the
-     subname's glyph right edge (Mizuki 2026-12-03):
-     the subname's glyphs end 65.5px from the card's
-     right edge (its box sits at 61.6px, minus the
-     trailing letter-spacing), and the edge text's
-     glyphs end 5px inside their box, so a 60.5px right
-     margin lines them up. The glyph gap to the name
-     becomes about 12.5px as a side effect. (Base right
-     was 24px; 56px on 2026-12-02, then 62px and 58px
-     earlier on 2026-12-03.) */
+     subname's glyph right edge (Mizuki 2026-12-03).
+     The subname rides the slide's percentage margin
+     (7% of the card width + 3px), so a fixed pixel
+     value only lines up at one width: at 1710px wide
+     the edge text stuck out 13.8px past the subname's
+     last letter. The edge text therefore uses the
+     same percentage: its glyphs end 5px inside their
+     box and the subname's end 3.9px inside its own, so
+     7% + 2px keeps the two glyph edges together at
+     any width (both 65.5px from the card's right edge
+     at 1440px). The glyph gap to the name is about
+     7px as a side effect. (Base right was 24px; 56px
+     on 2026-12-02, then 62px, 58px and 60.5px earlier
+     on 2026-12-03.) */
   .card-edge-text {
-    right: 60.5px;
+    right: calc(7% + 2px);
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
