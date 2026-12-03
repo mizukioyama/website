@@ -1755,7 +1755,15 @@ footer,
      text and the name shift 5px right; the subname keeps
      its place on the line via its margin. */
   .card-edge-text {
-    right: 35px;
+    /* Aligned to the subname's last glyph (Mizuki
+       2026-12-03, as on PC): the edge text's glyphs end
+       4.5px inside their box and the subname's end 3.9px
+       inside its own at the 40px line, so the box moves
+       to 39.4px and both glyph edges meet 43.9px from
+       the card's right edge. The name zone shifts the
+       same 4.4px (below) so the 8.5px glyph gap to the
+       name is kept. */
+    right: 39.4px;
     /* Unified text margins (Mizuki 2026-12-01): the small
        edge text starts 60px below the card's top edge.
        It sits 13px above the name, a tuned relationship
@@ -1765,7 +1773,7 @@ footer,
   }
 
   .card-name-zone {
-    right: 11px;
+    right: 15.4px;
   }
 
   /* Unified text margins (Mizuki 2026-12-01): the slide's
@@ -1817,7 +1825,11 @@ footer,
   }
 
   .card-subname {
-    margin-right: -11px;
+    /* -11px while the zone sat at 11px; the zone moved
+       to 15.4px for the subname alignment above, so the
+       margin deepens with it and the subname stays on
+       the 40px line. */
+    margin-right: -15.4px;
   }
 
   /* NatureInspire spacing (Mizuki 2026-12-01): 8px above
