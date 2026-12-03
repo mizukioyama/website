@@ -2046,16 +2046,22 @@ footer,
     top: calc(-100% + 34px);
   }
 
+  /* Wider spacing inside the left block on PC (Mizuki
+     2026-12-03, variant B of three shown): the block
+     lifts 24px (bottom 4px -> 28px), so the prose's last
+     line sits about 24px above the date band instead of
+     nearly touching it. The block's bottom edge is then
+     84px above the card's bottom edge (60px elsewhere). */
   .card-points,
   .card-points-head {
-    bottom: 4px;
+    bottom: 28px;
   }
 
-  /* Same 8.5px glyph gap as the other widths (Mizuki
-     2026-12-02): the measured glyph gap was 17px, so the
-     prose moves 8.5px left from the base 30px. */
+  /* Same decision: the prose moves 12px right, widening
+     the glyph gap to the vertical heading from 8.5px to
+     about 20.5px on PC. */
   .card-points {
-    left: 20.7px;
+    left: 32.7px;
   }
 
   .card-edge-text {
