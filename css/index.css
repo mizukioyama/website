@@ -463,7 +463,7 @@ body.auto-speed .content__slide.active .button-wrap {
 }
 
 .back__slide:nth-child(even) .back__img {
-  background-image: linear-gradient(rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.2)), url("../img/shinju-opt.jpg");
+  background-image: linear-gradient(rgba(20, 20, 20, 0.2), rgba(20, 20, 20, 0.2)), url("../img/202402.jpg");
 }
 
 /* ========== Header / Creator / Time ========== */
