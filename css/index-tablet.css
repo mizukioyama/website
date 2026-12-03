@@ -163,8 +163,28 @@
   .home .card-edge-text {
     /* Next to the name like on phones (8.5px glyph
        gap); it measured 28.5px here, so the edge text
-       moves 20px left (base right 24px -> 44px). */
-    right: 44px;
+       moves 20px left (base right 24px -> 44px).
+       Aligned to the subname's last glyph (Mizuki
+       2026-12-03, as on PC): the edge text's glyphs end
+       3.8px inside their box and the subname's end
+       3.9px inside its own at the 48px line, so the box
+       moves to 47.5px and both glyph edges meet 51.3px
+       from the card's right edge. The name zone shifts
+       the same 3.5px (below) so the 8.5px glyph gap to
+       the name is kept. */
+    right: 47.5px;
+  }
+
+  .home .card-name-zone {
+    /* Base 13px -> 16.5px, following the edge text's
+       3.5px shift above. */
+    right: 16.5px;
+  }
+
+  .home .card-subname {
+    /* Keeps the subname on the 48px line while the
+       zone shifts above. */
+    margin-right: -16.5px;
   }
 
   .card-guide-line {
