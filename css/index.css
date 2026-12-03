@@ -210,8 +210,9 @@ body.bg-switching .back__slide.active {
   background-size: cover;
   /* Fainter and blurred (Mizuki 2026-12-01, candidate 3);
      the slight scale keeps the blurred edge outside the
-     card's clip. */
-  filter: grayscale(30%) opacity(0.35) blur(5px);
+     card's clip. Opacity raised to 0.75 (Mizuki
+     2026-12-03, from a 0.20-0.65 tuner). */
+  filter: grayscale(30%) opacity(0.75) blur(5px);
   scale: 1.08;
   transform: translate3d(-100%, 0, 0);
   opacity: 0;
@@ -2510,7 +2511,8 @@ body.is-switching .card-guide-line::before {
    width) and protrudes over the artwork, every protruding
    text inverting at the edge via mix-blend-mode:
    difference (white base: dark on the field, light on the
-   artwork). The big word is one line of Mincho. Corners
+   artwork). The big word is one line, in the inherited
+   body face. Corners
    are square: --card-radius 0, which the liquid shader
    and the outline path also read. PC only; the type here
    is Home display text (a distinct component role), sized
@@ -2671,7 +2673,11 @@ body.is-switching .card-guide-line::before {
 
   .content__slide .card-bigword {
     top: calc(max(37.1%, 143px) + var(--card-width) * 0.02867);
-    font-family: "Shippori Mincho", serif;
+    /* No font-family here: the big word keeps the
+       inherited body stack, as it was before the
+       redesign at every width. The redesign briefly
+       set Shippori Mincho; Mizuki asked for the
+       original face back (2026-12-03). */
     font-size: clamp(30px, calc(var(--card-width) * 0.04421), 37px);
     line-height: 1.14;
     letter-spacing: 0.03em;
