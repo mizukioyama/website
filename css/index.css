@@ -2640,10 +2640,19 @@ body.is-switching .card-guide-line::before {
     display: block;
     top: calc(max(30.9%, 118px) + var(--card-width) * 0.0203);
     font-family: Jost, sans-serif;
-    font-size: clamp(8px, calc(var(--card-width) * 0.01195), 10px);
-    letter-spacing: 0.3em;
+    font-size: clamp(9px, calc(var(--card-width) * 0.01195), 10px);
+    letter-spacing: 0.32em;
     line-height: 1.4;
     white-space: nowrap;
+  }
+
+  /* The name zone's roman line moves under the small
+     line on PC (Mizuki 2026-12-03): the zone keeps only
+     the vertical name, and the column's byline carries
+     the same MIZUKI OYAMA line in the same type. Slide 2
+     keeps its subname. SP/TAB keep the zone as before. */
+  .content__slide:first-child .card-name-zone .card-subname {
+    display: none;
   }
 
   .content__slide .card-bigword {
