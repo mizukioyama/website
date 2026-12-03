@@ -2238,9 +2238,17 @@ footer,
      now (see the slide rule above); this sits 1.1px
      inside it, the offset the percentage produced at
      1440px, so the glyph edges stay together at any
-     width. */
+     width.
+     Font size 8px on PC (Mizuki 2026-12-03, design
+     principles pass): the base clamp caps at 9px, the
+     only odd size in the card's scale; 8px puts the
+     edge text on the prose tier. The smaller glyphs
+     sit 0.5px deeper in the box (ink-verified A/B),
+     so the offset narrows from 1.1px to 0.6px to keep
+     the glyph right edge on the subname's line. */
   .card-edge-text {
-    right: calc(var(--pc-right) - 1.1px);
+    right: calc(var(--pc-right) - 0.6px);
+    font-size: 8px;
   }
 
   /* Switch bar at the phone height (Mizuki 2026-12-03):
