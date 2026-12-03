@@ -2474,3 +2474,257 @@ body.is-switching .card-guide-line::before {
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(to right, rgba(244, 246, 249, 0.85));
 }
+
+/* The white field of the PC composition below is the
+   card's ::before (a real child element would shift the
+   .card__slide :nth-child counting the switch system
+   relies on), and its grain is the ::after. */
+
+/* ============================================================
+   PC TOP redesign (Mizuki 2026-12-03, after the Pinterest
+   "Creamy Coastline" slide): a white field fills the whole
+   card; the artwork shows through a window on the left
+   with a thin white margin (top/bottom/left); the text
+   column stands on the field's left edge (65% of the card
+   width) and protrudes over the artwork, every protruding
+   text inverting at the edge via mix-blend-mode:
+   difference (white base: dark on the field, light on the
+   artwork). The big word is one line of Mincho. Corners
+   are square: --card-radius 0, which the liquid shader
+   and the outline path also read. PC only; the type here
+   is Home display text (a distinct component role), sized
+   by the established card-width clamps with px terms.
+   ============================================================ */
+@media (min-width: 1025px) {
+  :root {
+    --card-radius: 0px;
+  }
+
+  .card {
+    box-sizing: border-box;
+    border: 1px solid rgba(244, 246, 249, 0.45);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  /* White field: the right panel (35%) plus the artwork
+     window's margins. --field-t is the margin thickness,
+     12px at the 1440px reference width. The size is
+     explicit: the all.css reset's width: fit-content
+     collapses inset-only layers. */
+  .card {
+    --field-t: calc(var(--card-width) * 0.01434);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(#f4f6f9, #f4f6f9),
+      linear-gradient(#f4f6f9, #f4f6f9),
+      linear-gradient(#f4f6f9, #f4f6f9),
+      linear-gradient(#f4f6f9, #f4f6f9);
+    background-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+    background-repeat: no-repeat;
+  }
+
+  /* The grain rides on the white field (the shader's
+     noise stays below the field): the same four shapes
+     reused as a mask over a noise layer. */
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNDAnIGhlaWdodD0nMjQwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScyNDAnIGhlaWdodD0nMjQwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzAuNTUnLz48L3N2Zz4=");
+    background-size: 240px 240px;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
+    mask-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
+    -webkit-mask-position: 0 0, 0 100%, 0 0, 100% 0;
+    mask-position: 0 0, 0 100%, 0 0, 100% 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* The blend needs the texts and the field in one
+     stacking context: .content's centering transform
+     would isolate the texts from the field, so on PC it
+     is replaced by the equivalent fixed offset (the
+     content box is the card height minus 112px, so
+     centering puts its top at exactly 56px; the rendered
+     box is unchanged). */
+  .top-page .content {
+    transform: none;
+    top: 56px;
+  }
+
+  /* The text row sits at the slide's lower edge by
+     design; the card itself clips at its own bounds. */
+  .content__slide {
+    overflow: visible;
+  }
+
+  /* The prose and the small line above the big word
+     share --points-fs by design; both follow the mock's
+     10px at the reference width. */
+  .content__slide {
+    --points-fs: clamp(8px, calc(var(--card-width) * 0.01195), 10px);
+  }
+
+  /* --- the text column, aligned to the title's N --- */
+  .content__slide .desc--above,
+  .content__slide .card-bigword,
+  .content__slide .card-points-head,
+  .content__slide .card-points,
+  .content__slide .button-wrap {
+    position: absolute;
+    left: calc(var(--card-width) * 0.51374);
+    margin: 0;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  /* The tops are fractions of the slide height, with px
+     floors: the name zone is fixed-px, so at smaller
+     widths the purely proportional title would rise into
+     the subname's line. The floors hold the block's
+     minimum rhythm (they only bite below ~1300px). */
+  .content__slide .desc--above {
+    top: max(30.9%, 118px);
+    letter-spacing: 0.32em;
+    text-align: left;
+  }
+
+  .content__slide .card-bigword {
+    top: max(37.1%, 143px);
+    font-family: "Shippori Mincho", serif;
+    font-size: clamp(30px, calc(var(--card-width) * 0.04421), 37px);
+    line-height: 1.14;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    background: none;
+  }
+
+  .content__slide .card-points-head {
+    top: max(60.8%, 190px);
+    bottom: auto;
+    writing-mode: horizontal-tb;
+    font-size: clamp(10px, calc(var(--card-width) * 0.01434), 12px);
+    letter-spacing: 0.14em;
+  }
+
+  .content__slide .card-points {
+    top: max(68.6%, 220px);
+    bottom: auto;
+    width: min(calc(var(--card-width) * 0.2819), 236px);
+    line-height: 1.9;
+  }
+
+  /* View becomes a text link with a rule, as in the
+     reference slide. The blend sits on the wrap so the
+     rule and the label invert together. */
+  .content__slide .button-wrap {
+    top: max(86.1%, 262px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .content__slide .button-wrap::before {
+    content: "";
+    width: calc(var(--card-width) * 0.05257);
+    height: 1px;
+    background: #fff;
+    margin-right: calc(var(--card-width) * 0.01911);
+    flex: none;
+  }
+
+  .top-page .button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    letter-spacing: 0.38em;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+
+  .top-page .button::before,
+  .top-page .button::after {
+    display: none;
+  }
+
+  /* The number joins the column's axis and the blend. */
+  .card__slide:first-child .number,
+  .card__slide:nth-child(even) .number {
+    left: calc(var(--card-width) * 0.5615);
+    right: auto;
+    top: clamp(30px, calc(var(--card-width) * 0.0454), 38px);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  /* The switch hides the inactive number by sliding it
+     above the card's clipped edge; at this lower top the
+     slide no longer clears the edge, so the inactive
+     number also fades out (its transition already
+     carries opacity). */
+  .card__slide:not(.active) .number {
+    opacity: 0;
+  }
+
+  /* The date strip and the name zone sit on the field:
+     dark text, no gradient paint. */
+  .card__slide .date {
+    color: #2e2e2e;
+  }
+
+  .top-page h1.title,
+  .top-page h2.title,
+  .top-page .title {
+    color: #2e2e2e;
+    -webkit-text-fill-color: #2e2e2e;
+    background: none;
+    background-image: none;
+  }
+
+  .content__slide:nth-child(even) .title__inner {
+    -webkit-text-fill-color: #2e2e2e;
+    background-image: none;
+  }
+
+  .card-subname {
+    color: #2e2e2e;
+    /* Fluid like the title, so its left edge keeps the
+       same fraction of the card at smaller widths (at a
+       fixed 10px it drifted left into the big word). */
+    font-size: clamp(9px, calc(var(--card-width) * 0.01195), 10px);
+  }
+
+  .card-edge-text {
+    color: #2e2e2e;
+  }
+
+  /* The guide line and the switch bar belonged to the
+     old right-cluster composition. */
+  .card-guide-line,
+  .content__ping {
+    display: none;
+  }
+}
