@@ -2523,7 +2523,7 @@ body.is-switching .card-guide-line::before {
 
   .card {
     box-sizing: border-box;
-    border: 1px solid rgba(244, 246, 249, 0.45);
+    border: 1px solid rgba(239, 233, 220, 0.45);
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
   }
 
@@ -2545,10 +2545,10 @@ body.is-switching .card-guide-line::before {
     height: 100%;
     pointer-events: none;
     background-image:
-      linear-gradient(#f4f6f9, #f4f6f9),
-      linear-gradient(#f4f6f9, #f4f6f9),
-      linear-gradient(#f4f6f9, #f4f6f9),
-      linear-gradient(#f4f6f9, #f4f6f9);
+      linear-gradient(#efe9dc, #efe9dc),
+      linear-gradient(#efe9dc, #efe9dc),
+      linear-gradient(#efe9dc, #efe9dc),
+      linear-gradient(#efe9dc, #efe9dc);
     background-size: 65% var(--field-t), 65% var(--field-t), var(--field-t) 100%, 35% 100%;
     background-position: 0 0, 0 100%, 0 0, 100% 0;
     background-repeat: no-repeat;
@@ -2649,9 +2649,9 @@ body.is-switching .card-guide-line::before {
   /* The name zone's roman line moves under the small
      line on PC (Mizuki 2026-12-03): the zone keeps only
      the vertical name, and the column's byline carries
-     the same MIZUKI OYAMA line in the same type. Slide 2
-     keeps its subname. SP/TAB keep the zone as before. */
-  .content__slide:first-child .card-name-zone .card-subname {
+     the same line (MIZUKI OYAMA / YURAYURA) in the same
+     type. SP/TAB keep the zone as before. */
+  .content__slide .card-name-zone .card-subname {
     display: none;
   }
 
