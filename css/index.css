@@ -2654,7 +2654,11 @@ body.is-switching .card-guide-line::before {
      reference width, keyed to the card like the rest). */
   .content__slide .card-byline {
     display: block;
-    top: calc(max(30.9%, 118px) + var(--card-width) * 0.0203);
+    /* The offset from the small line was raised by
+       0.0072 of the card width (6px at the reference
+       width): the two line boxes overlapped by about
+       1px (Mizuki 2026-12-04, post-redesign audit). */
+    top: calc(max(30.9%, 118px) + var(--card-width) * 0.0275);
     font-family: Jost, sans-serif;
     font-size: clamp(9px, calc(var(--card-width) * 0.01195), 10px);
     letter-spacing: 0.32em;
