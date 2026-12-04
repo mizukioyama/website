@@ -40,68 +40,40 @@
        above the bottom edge as on wide screens. */
     /* + 6px: the same upward nudge as the base rule
        (Mizuki 2026-12-02). */
-    bottom: calc(50% - var(--card-height) / 2 + var(--card-height) * 0.0348 + 6px);
+    bottom: calc(50% - (var(--card-width) * 1.61803398875) / 2 + (var(--card-width) * 1.61803398875) * 0.0348 + 6px);
   }
 
   .home .card-liquid-gl {
-    height: calc(var(--card-height) + 60px);
+    height: calc(var(--card-width) * 1.61803398875 + 60px);
   }
 
   .home .card {
-    /* Full-screen card on portrait tablets (Mizuki
-       2026-12-04), square corners like the phone. */
-    width: 100%;
-    height: 100svh;
-    aspect-ratio: auto;
-    max-width: none;
+    width: calc(100% - 48px);
+    height: auto;
+    aspect-ratio: 1 / 1.618;
+    /* Height capped at 82svh (was 90svh): at 90 the
+       card's bottom edge crowded the frame's PREV link
+       in the bottom-left (Mizuki 2026-11-22). */
+    max-width: calc(82svh / 1.618);
   }
 
 
 
   .home .back__shadow {
-    height: var(--card-height);
+    height: calc(var(--card-width) * 1.61803398875);
   }
 
   .home .content__slide {
-    /* The bottom-anchored cluster keeps the old card's
-       proportions (Mizuki 2026-12-04): its distance from
-       the slide's bottom grows with the card. */
-    padding-bottom: calc(var(--card-height) * 0.0805);
     width: calc(100% - 48px);
     gap: 16px;
   }
 
   :root {
-    /* Full-screen card (Mizuki 2026-12-04): the vars carry
-       the size so the side labels and derived placements
-       track it. */
-    --card-width: 100vw;
-    --card-height: 100svh;
-    --card-radius: 0;
-  }
-
-  .home .creator {
-    /* The base rule parks the label 1.75rem left of the
-       card's left edge; with a full-screen card that is
-       off-screen, so it anchors the same distance inside
-       the edge instead (Mizuki 2026-12-04). */
-    left: calc(50% - var(--card-width) / 2 + 1.75rem);
-  }
-
-  .home .content {
-    /* Proportional composition (Mizuki 2026-12-04): the
-       content box keeps the old card's fraction of the
-       height (938/1050), so the bottom-anchored cluster
-       sits at the same relative height on the full-screen
-       card. */
-    height: calc(var(--card-height) * 0.893);
-  }
-
-  .home .card-guide-line {
-    /* Same treatment: the old fraction of the card
-       (251/1050 tall, 48/649 from the right). */
-    top: calc(100% - var(--card-height) * 0.239);
-    right: calc(var(--card-width) * 0.074);
+    /* Match the tablet card's actual width (the .card rule
+       below), so the rotated side labels track it. The
+       labels themselves keep the base card-side placement
+       from index.css. */
+    --card-width: min(calc(100vw - 48px), calc(82svh / 1.61803398875));
   }
 
   .home .card__slide:first-child .number,
