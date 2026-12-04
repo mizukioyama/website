@@ -1,14 +1,24 @@
 /* Background ripple for the TOP page (Mizuki 2026-12-04).
    The card's background artwork (.back__img, which lives in a
    card-sized frame and is never visible outside the card) is
-   re-rendered on a WebGL canvas placed in that same frame,
-   with a water-ripple distortion and a tilt that follows the
-   pointer (desktop) or the device orientation (mobile). Only
-   the image inside the card moves; the field, the text and
-   everything outside the card are untouched. Ripple strength
-   is the STRONG step Mizuki chose from the three-way
-   comparison. If WebGL is unavailable, or the user prefers
-   reduced motion, the DOM background stays exactly as before. */
+   re-rendered on a WebGL canvas with a water-ripple
+   distortion and a tilt that follows the pointer (desktop)
+   or the device orientation (mobile). Only the image inside
+   the card moves; the field, the text and everything outside
+   the card are untouched. Ripple strength is the STRONG step
+   Mizuki chose from the three-way comparison. If WebGL is
+   unavailable, or the user prefers reduced motion, the DOM
+   background stays exactly as before.
+   Performance (Mizuki reported heaviness the same day): the
+   canvas carries NO CSS filter — the img's blur and both
+   grayscale steps (img 30% + slide 40% = 58% composed) are
+   baked into the shader, because a CSS blur on an animated
+   canvas forces a full-layer repaint every frame. The
+   canvas also renders at 0.75x and caps at ~30fps, which
+   the slow ripple does not visibly need more of. It sits in
+   .back at the card's geometry (mirroring .back__shadow),
+   below the slides, so the slides' labels still paint above
+   it and the slides' own filter no longer applies to it. */
 (function () {
   "use strict";
   /* The script tag sits in <head>, so wait for the body markup. */
@@ -20,13 +30,12 @@
   function init() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var back = document.querySelector(".back");
-  var frame = back ? back.querySelector(".back__slide .back__frame") : null;
-  if (!back || !frame) return;
+  if (!back) return;
 
   var canvas = document.createElement("canvas");
   canvas.className = "back-ripple-gl";
   canvas.setAttribute("aria-hidden", "true");
-  frame.appendChild(canvas);
+  back.appendChild(canvas);
   var gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
   if (!gl) { canvas.remove(); return; }
 
@@ -52,6 +61,19 @@
     "  vec2 s = rs > ri ? vec2(1.0, ri/rs) : vec2(rs/ri, 1.0);",
     "  return (uv - 0.5) * s + 0.5;",
     "}",
+    /* 3x3 binomial blur, standing in for .back__img's blur(5px). */
+    "vec3 sampleBlur(sampler2D tex, vec2 uv, vec2 img, vec2 step){",
+    "  vec3 acc = texture2D(tex, cover(uv, uRes, img)).rgb * 0.25;",
+    "  acc += texture2D(tex, cover(uv + vec2(step.x, 0.0), uRes, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv - vec2(step.x, 0.0), uRes, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv + vec2(0.0, step.y), uRes, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv - vec2(0.0, step.y), uRes, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv + step, uRes, img)).rgb * 0.0625;",
+    "  acc += texture2D(tex, cover(uv - step, uRes, img)).rgb * 0.0625;",
+    "  acc += texture2D(tex, cover(uv + vec2(step.x, -step.y), uRes, img)).rgb * 0.0625;",
+    "  acc += texture2D(tex, cover(uv + vec2(-step.x, step.y), uRes, img)).rgb * 0.0625;",
+    "  return acc;",
+    "}",
     "void main(){",
     "  vec2 uv = vUv;",
     "  vec2 c = uv - 0.5;",
@@ -62,11 +84,17 @@
     "  o.y += cos(uv.x*13.0 + uTime*0.55)*0.0032 + cos(uv.x*5.0 - uTime*0.38)*0.0026;",
     "  uv += o * 2.0;",
     "  uv = (uv - 0.5) / 1.08 + 0.5;",
-    "  vec3 c1 = texture2D(t1, cover(uv, uRes, i1)).rgb;",
+    "  vec2 step = vec2(4.0) / uRes;",
+    "  vec3 c1 = sampleBlur(t1, uv, i1, step);",
     "  c1 = mix(c1, vec3(180.0/255.0), 0.62);",
-    "  vec3 c2 = texture2D(t2, cover(uv, uRes, i2)).rgb;",
+    "  vec3 c2 = sampleBlur(t2, uv, i2, step);",
     "  c2 = mix(c2, vec3(20.0/255.0), 0.20);",
-    "  gl_FragColor = vec4(mix(c1, c2, uMix), 1.0);",
+    "  vec3 col = mix(c1, c2, uMix);",
+    /* grayscale(30%) on the img composed with grayscale(40%) */
+    /* on the slide: saturation x0.42, i.e. a 58% gray mix.   */
+    "  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));",
+    "  col = mix(col, vec3(lum), 0.58);",
+    "  gl_FragColor = vec4(col, 1.0);",
     "}"
   ].join("\n");
 
@@ -139,6 +167,7 @@
   }
 
   var slides = back.querySelectorAll(".back__slide");
+  var lastDraw = 0;
   /* A var-held function expression with a distinctive name:
      the production minifier once renamed a `function frame`
      declaration and its loop variable to the same identifier,
@@ -146,25 +175,29 @@
   var rippleFrame = function (now) {
     requestAnimationFrame(rippleFrame);
     if (document.hidden || window.__PORTFOLIO_FOG_ACTIVE__) return;
-    var w = canvas.clientWidth;
-    var h = canvas.clientHeight;
-    if (!w || !h) return;
+    if (now - lastDraw < 30) return; /* ~30fps is enough */
+    lastDraw = now;
+    var cw = canvas.clientWidth;
+    var ch = canvas.clientHeight;
+    if (!cw || !ch) return;
+    var w = Math.max(2, Math.round(cw * 0.75));
+    var h = Math.max(2, Math.round(ch * 0.75));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
-    tiltX += (targetX - tiltX) * 0.045;
-    tiltY += (targetY - tiltY) * 0.045;
+    tiltX += (targetX - tiltX) * 0.09;
+    tiltY += (targetY - tiltY) * 0.09;
     var activeIndex = 0;
     for (var slideIdx = 0; slideIdx < slides.length; slideIdx++) {
       if (slides[slideIdx].classList.contains("active")) activeIndex = slideIdx;
     }
-    mix += ((activeIndex === 1 ? 1 : 0) - mix) * 0.03;
+    mix += ((activeIndex === 1 ? 1 : 0) - mix) * 0.06;
     gl.uniform1f(U.uTime, now / 1000);
     gl.uniform1f(U.uMix, mix);
     gl.uniform2f(U.uTilt, tiltX, -tiltY);
-    gl.uniform2f(U.uRes, w, h);
+    gl.uniform2f(U.uRes, cw, ch);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (!started) {
       started = true;
