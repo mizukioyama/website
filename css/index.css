@@ -2936,12 +2936,28 @@ body.is-switching .card-guide-line::before {
     width: calc(100vw - 64px);
     height: calc((100vw - 64px) * 1.61803398875);
     translate: -50% -50%;
-    border-radius: 12px;
+    border-radius: 0;
     background-image: linear-gradient(rgba(233, 233, 231, 0.94), rgba(233, 233, 231, 0.94)), url("../img/202501.jpg");
     background-size: cover;
     background-position: center;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     pointer-events: none;
+    /* A rectangular opening on the field's left, as
+       on PC (Mizuki 2026-12-04): the mask cuts the
+       window out of the membrane, so the card's face
+       shows through. The window's right edge sits at
+       65% of the field width, with 10px margins at the
+       top, bottom and left. */
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-size: 100% 100%, 61.6% 95.8%;
+    -webkit-mask-position: 0 0, 10px 10px;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-size: 100% 100%, 61.6% 95.8%;
+    mask-position: 0 0, 10px 10px;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
   }
 
   .card::after {
@@ -2952,11 +2968,21 @@ body.is-switching .card-guide-line::before {
     width: calc(100vw - 64px);
     height: calc((100vw - 64px) * 1.61803398875);
     translate: -50% -50%;
-    border-radius: 12px;
+    border-radius: 0;
     background-image: url("../img/washi-texture.svg");
     background-size: 700px 700px;
     opacity: 0.5;
     pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-size: 100% 100%, 61.6% 95.8%;
+    -webkit-mask-position: 0 0, 10px 10px;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-size: 100% 100%, 61.6% 95.8%;
+    mask-position: 0 0, 10px 10px;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
   }
 
   .creator {
@@ -2978,17 +3004,25 @@ body.is-switching .card-guide-line::before {
   }
 
   /* On the field the composition reads in dark text,
-     as on PC. */
+     as on PC. Elements that touch the window invert
+     against what is beneath, like PC's protruding
+     text (over the off-white field they render dark,
+     so the reading is the same). */
   .top-page .card-name-zone .title,
+  .card-edge-text {
+    color: #2e2e2e;
+    -webkit-text-fill-color: #2e2e2e;
+  }
+
   .card-subname,
-  .card-edge-text,
   .content__slide .desc,
   .card-bigword,
   .card-points-head,
   .card-points,
   .date {
-    color: #2e2e2e;
-    -webkit-text-fill-color: #2e2e2e;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    mix-blend-mode: difference;
   }
 
   .top-page .card-name-zone .title {
@@ -3001,22 +3035,30 @@ body.is-switching .card-guide-line::before {
   }
 
   .content__slide:nth-child(even) .card-prose p {
-    color: #2e2e2e;
-    -webkit-text-fill-color: #2e2e2e;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
   }
 
+  /* The label and the number stand over the window:
+     like PC's protruding text they invert against
+     whatever is beneath (dark on the field, light on
+     the photo). */
   .creator {
-    color: rgba(46, 46, 46, 0.55);
+    color: rgba(255, 255, 255, 0.85);
+    mix-blend-mode: difference;
   }
 
   .card__slide .number {
-    color: #2e2e2e;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    mix-blend-mode: difference;
   }
 
   .content__slide .button {
-    color: #2e2e2e;
-    -webkit-text-fill-color: #2e2e2e;
-    border-color: rgba(46, 46, 46, 0.55);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
     background: transparent;
+    mix-blend-mode: difference;
   }
 }
