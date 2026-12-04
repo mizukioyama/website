@@ -211,6 +211,30 @@ body.bg-switching .back__slide.active {
   overflow: hidden;
 }
 
+/* WebGL ripple rendering of the same background artwork
+   (js/bg-ripple.js, Mizuki 2026-12-04). The canvas lives
+   inside the first slide's card-sized .back__frame, exactly
+   where .back__img sits, and takes over from the DOM images
+   only once it is actually drawing (body.bg-ripple-on);
+   without WebGL, or with reduced motion, nothing changes.
+   Its opacity/filter mirror .back__img so the swap is
+   seamless (the slide's own grayscale(40%) still applies
+   to the whole slide, canvas included). */
+.back-ripple-gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+  filter: grayscale(30%) blur(5px);
+}
+
+body.bg-ripple-on .back__img {
+  visibility: hidden;
+}
+
 .back__img {
   position: absolute;
   top: 0;

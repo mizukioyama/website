@@ -1,0 +1,176 @@
+/* Background ripple for the TOP page (Mizuki 2026-12-04).
+   The card's background artwork (.back__img, which lives in a
+   card-sized frame and is never visible outside the card) is
+   re-rendered on a WebGL canvas placed in that same frame,
+   with a water-ripple distortion and a tilt that follows the
+   pointer (desktop) or the device orientation (mobile). Only
+   the image inside the card moves; the field, the text and
+   everything outside the card are untouched. Ripple strength
+   is the STRONG step Mizuki chose from the three-way
+   comparison. If WebGL is unavailable, or the user prefers
+   reduced motion, the DOM background stays exactly as before. */
+(function () {
+  "use strict";
+  /* The script tag sits in <head>, so wait for the body markup. */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+  function init() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var back = document.querySelector(".back");
+  var frame = back ? back.querySelector(".back__slide .back__frame") : null;
+  if (!back || !frame) return;
+
+  var canvas = document.createElement("canvas");
+  canvas.className = "back-ripple-gl";
+  canvas.setAttribute("aria-hidden", "true");
+  frame.appendChild(canvas);
+  var gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+  if (!gl) { canvas.remove(); return; }
+
+  var VS = [
+    "attribute vec2 p;",
+    "varying vec2 vUv;",
+    "void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }"
+  ].join("\n");
+  var FS = [
+    "precision mediump float;",
+    "varying vec2 vUv;",
+    "uniform sampler2D t1;",
+    "uniform sampler2D t2;",
+    "uniform float uTime;",
+    "uniform float uMix;",
+    "uniform vec2 uTilt;",
+    "uniform vec2 uRes;",
+    "uniform vec2 i1;",
+    "uniform vec2 i2;",
+    "vec2 cover(vec2 uv, vec2 res, vec2 img){",
+    "  float rs = res.x/res.y;",
+    "  float ri = img.x/img.y;",
+    "  vec2 s = rs > ri ? vec2(1.0, ri/rs) : vec2(rs/ri, 1.0);",
+    "  return (uv - 0.5) * s + 0.5;",
+    "}",
+    "void main(){",
+    "  vec2 uv = vUv;",
+    "  vec2 c = uv - 0.5;",
+    "  uv += uTilt * 0.016;",
+    "  uv += c * (uTilt.x * c.x + uTilt.y * c.y) * -0.10;",
+    "  vec2 o = vec2(0.0);",
+    "  o.x += sin(uv.y*16.0 + uTime*0.70)*0.0032 + sin(uv.y*6.0 - uTime*0.45)*0.0026;",
+    "  o.y += cos(uv.x*13.0 + uTime*0.55)*0.0032 + cos(uv.x*5.0 - uTime*0.38)*0.0026;",
+    "  uv += o * 2.0;",
+    "  uv = (uv - 0.5) / 1.08 + 0.5;",
+    "  vec3 c1 = texture2D(t1, cover(uv, uRes, i1)).rgb;",
+    "  c1 = mix(c1, vec3(180.0/255.0), 0.62);",
+    "  vec3 c2 = texture2D(t2, cover(uv, uRes, i2)).rgb;",
+    "  c2 = mix(c2, vec3(20.0/255.0), 0.20);",
+    "  gl_FragColor = vec4(mix(c1, c2, uMix), 1.0);",
+    "}"
+  ].join("\n");
+
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  var program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(program);
+  var buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var pLoc = gl.getAttribLocation(program, "p");
+  gl.enableVertexAttribArray(pLoc);
+  gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
+  var U = {};
+  ["uTime", "uMix", "uTilt", "uRes", "i1", "i2", "t1", "t2"].forEach(function (n) {
+    U[n] = gl.getUniformLocation(program, n);
+  });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  function loadTexture(unit, url, imgLoc) {
+    var texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([200, 200, 200]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    var img = new Image();
+    img.onload = function () {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.uniform2f(imgLoc, img.naturalWidth, img.naturalHeight);
+    };
+    img.src = url;
+  }
+  loadTexture(0, "img/202501.jpg", U.i1);
+  loadTexture(1, "img/202402.jpg", U.i2);
+  gl.uniform1i(U.t1, 0);
+  gl.uniform1i(U.t2, 1);
+  gl.uniform2f(U.i1, 4, 3);
+  gl.uniform2f(U.i2, 4, 3);
+
+  var tiltX = 0, tiltY = 0, targetX = 0, targetY = 0, mix = 0, started = false;
+  window.addEventListener("mousemove", function (e) {
+    targetX = (e.clientX / window.innerWidth) * 2 - 1;
+    targetY = (e.clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
+  window.addEventListener("deviceorientation", function (e) {
+    if (e.gamma == null) return;
+    targetX = Math.max(-1, Math.min(1, e.gamma / 30));
+    targetY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+  }, { passive: true });
+  /* iOS asks for orientation permission from a user gesture;
+     the gate's START tap is that gesture. */
+  var startButton = document.getElementById("home-start");
+  if (startButton && typeof window.DeviceOrientationEvent !== "undefined" &&
+      typeof window.DeviceOrientationEvent.requestPermission === "function") {
+    startButton.addEventListener("click", function () {
+      try { window.DeviceOrientationEvent.requestPermission(); } catch (err) { /* ignored */ }
+    });
+  }
+
+  var slides = back.querySelectorAll(".back__slide");
+  /* A var-held function expression with a distinctive name:
+     the production minifier once renamed a `function frame`
+     declaration and its loop variable to the same identifier,
+     which broke the recursive requestAnimationFrame call. */
+  var rippleFrame = function (now) {
+    requestAnimationFrame(rippleFrame);
+    if (document.hidden || window.__PORTFOLIO_FOG_ACTIVE__) return;
+    var w = canvas.clientWidth;
+    var h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    tiltX += (targetX - tiltX) * 0.045;
+    tiltY += (targetY - tiltY) * 0.045;
+    var activeIndex = 0;
+    for (var slideIdx = 0; slideIdx < slides.length; slideIdx++) {
+      if (slides[slideIdx].classList.contains("active")) activeIndex = slideIdx;
+    }
+    mix += ((activeIndex === 1 ? 1 : 0) - mix) * 0.03;
+    gl.uniform1f(U.uTime, now / 1000);
+    gl.uniform1f(U.uMix, mix);
+    gl.uniform2f(U.uTilt, tiltX, -tiltY);
+    gl.uniform2f(U.uRes, w, h);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!started) {
+      started = true;
+      document.body.classList.add("bg-ripple-on");
+    }
+  };
+  requestAnimationFrame(rippleFrame);
+  }
+})();
