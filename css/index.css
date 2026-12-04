@@ -3054,6 +3054,17 @@ body.is-switching .card-guide-line::before {
     mix-blend-mode: difference;
   }
 
+  /* The number's dash ends at the field's left edge.
+     Its base span reaches 28px past the number toward
+     the old card edge; on the field that overshoot
+     would run out of the field toward the screen
+     edge, so the dash is shortened to end exactly at
+     the field's edge (Mizuki 2026-12-04). */
+  .card__slide .number:before {
+    width: 20px;
+    transform: translatex(-140%);
+  }
+
   .content__slide .button {
     color: #fff;
     -webkit-text-fill-color: #fff;
