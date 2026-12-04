@@ -17,6 +17,17 @@ body,
   background-color: var(--inv);
 }
 
+/* The page base under the frame and card: Mizuki asked
+   for the frame zone to share the card field's tone
+   (2026-12-04). The old base was --inv (a pale blue-grey),
+   which read as white-blue next to the field. The base is
+   now a neutral off-white whose rendered composite with
+   the photo layer and the noise veil lands on the field's
+   tone; the deepening stays neutral, never ecru. */
+body {
+  background-color: rgb(231, 231, 229);
+}
+
 #vanta-bg {
     width: 100%;
     height: 100vh;
@@ -2525,7 +2536,7 @@ body.is-switching .card-guide-line::before {
 
   .card {
     box-sizing: border-box;
-    border: 1px solid rgba(246, 244, 239, 0.45);
+    border: 1px solid rgba(233, 233, 231, 0.45);
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
   }
 
@@ -2554,13 +2565,15 @@ body.is-switching .card-guide-line::before {
        the field now reads as a single flat surface and
        the work's texture emerges evenly. The wash colour
        started as ecru rgba(239, 233, 220, 0.88); Mizuki
-       found that too yellow (2026-12-04) and chose an
-       off-white instead: rgba(246, 244, 239, 0.93). The
+       found that too yellow (2026-12-04), chose an
+       off-white rgba(246, 244, 239, 0.93), then asked for
+       one step deeper without any ecru: the wash is now
+       the neutral rgba(233, 233, 231, 0.94). The
        wash and the image are full-card layers; the mask
        below clips them to the field's four shapes (the
        same mask the grain layer uses). */
     background-image:
-      linear-gradient(rgba(246, 244, 239, 0.93), rgba(246, 244, 239, 0.93)),
+      linear-gradient(rgba(233, 233, 231, 0.94), rgba(233, 233, 231, 0.94)),
       url("../img/202344-2.jpg");
     background-size: 100% 100%, cover;
     background-position: 0 0, 50% 50%;
