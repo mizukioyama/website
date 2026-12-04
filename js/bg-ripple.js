@@ -8,7 +8,9 @@
    the card are untouched. Ripple strength is the STRONG step
    Mizuki chose from the three-way comparison. If WebGL is
    unavailable, or the user prefers reduced motion, the DOM
-   background stays exactly as before.
+   background stays exactly as before. Smartphones (viewport
+   under 600px) are excluded entirely — static background,
+   no extra GPU loop (Mizuki 2026-12-04).
    Performance (Mizuki reported heaviness the same day): the
    canvas carries NO CSS filter — the img's blur and both
    grayscale steps (img 30% + slide 40% = 58% composed) are
@@ -29,6 +31,14 @@
   }
   function init() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* Smartphones keep the original static background (Mizuki
+     2026-12-04): the ripple changed how the artwork reads on
+     the phone and the extra WebGL loop made the page feel
+     heavy on a low-end device, so below the SP breakpoint
+     (600px) the DOM background stays exactly as it was
+     before the ripple existed. The frame loop also stops
+     itself if the viewport shrinks into that range. */
+  if (window.matchMedia("(max-width: 599px)").matches) return;
   var back = document.querySelector(".back");
   if (!back) return;
 
@@ -173,6 +183,14 @@
      declaration and its loop variable to the same identifier,
      which broke the recursive requestAnimationFrame call. */
   var rippleFrame = function (now) {
+    /* If the viewport has shrunk into the smartphone range
+       (rotation / resize), stop for good and hand the card
+       back to the static DOM background. */
+    if (window.matchMedia("(max-width: 599px)").matches) {
+      document.body.classList.remove("bg-ripple-on");
+      canvas.remove();
+      return;
+    }
     requestAnimationFrame(rippleFrame);
     if (document.hidden || window.__PORTFOLIO_FOG_ACTIVE__) return;
     if (now - lastDraw < 30) return; /* ~30fps is enough */
