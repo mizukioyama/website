@@ -1347,6 +1347,18 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   .frame-copy { right: calc(1.667vw + 6px); bottom: 6px; }
   .frame-instagram { right: calc(1.667vw + 6px); bottom: 26px; width: 44px; height: 44px; }
   .frame-instagram svg { width: 30px; height: 30px; }
+  /* Home only: the full-screen card puts NEXT in the
+     bottom-right corner where this icon sits; the icon
+     moves left of the button so both stay tappable
+     (Mizuki 2026-12-04 full-screen card). */
+  .home .frame-instagram { right: 99px; }
+}
+
+/* Portrait tablets, home only: same NEXT/Instagram
+   corner conflict as phones; the icon moves left of the
+   button (Mizuki 2026-12-04 full-screen card). */
+@media only screen and (min-width: 601px) and (max-width: 1199px) and (orientation: portrait) {
+  .home .frame-instagram { right: 124px; }
 }
 
 /* Portrait tablets (2026-11-23): the frame is drawn in a
