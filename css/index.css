@@ -2547,15 +2547,17 @@ body.is-switching .card-guide-line::before {
     height: 100%;
     pointer-events: none;
     /* The field is the artwork 202344-2 under an ecru
-       gradient wash (Mizuki 2026-12-03): the wash is
-       nearly opaque where the panel meets the artwork
-       window and opens toward the right edge, so the
-       work's texture emerges on the panel. The wash and
+       wash (Mizuki 2026-12-03). The wash is one uniform
+       alpha across the whole card (Mizuki 2026-12-04):
+       the earlier three-stop gradient (0.97 / 0.80 /
+       0.87) left a visible tonal step on the panel, so
+       the field now reads as a single flat surface and
+       the work's texture emerges evenly. The wash and
        the image are full-card layers; the mask below
        clips them to the field's four shapes (the same
        mask the grain layer uses). */
     background-image:
-      linear-gradient(to right, rgba(239, 233, 220, 0.97) 58%, rgba(239, 233, 220, 0.80) 85%, rgba(239, 233, 220, 0.87) 100%),
+      linear-gradient(rgba(239, 233, 220, 0.88), rgba(239, 233, 220, 0.88)),
       url("../img/202344-2.jpg");
     background-size: 100% 100%, cover;
     background-position: 0 0, 50% 50%;
