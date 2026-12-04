@@ -1745,9 +1745,15 @@ footer,
        anchored), the single vertical title is hidden and
        the two .creator-l arms carry the text: one along
        the top edge, read from the right for Japanese, and
-       one down the left edge. 44px at 80% strength. */
-    top: calc(50% - var(--card-height) / 2);
-    left: calc(50% - var(--card-width) / 2);
+       one down the left edge. 44px at 80% strength.
+       Anchored to the corner directly since the card
+       fills the screen (2026-12-04): the old centring
+       formula assumed the parent matched the card, and
+       on a real phone the fixed background layer sits a
+       few dozen px shorter than 100svh, which pushed
+       the label up and clipped its top arm. */
+    top: 0;
+    left: 0;
     width: var(--card-width);
     height: var(--card-height);
     transform: none;
