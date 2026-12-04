@@ -1660,7 +1660,9 @@ footer,
   :root {
     /* Match the card's actual width in this range (the
        .card rule below), so the side labels track it. */
-    --card-width: min(calc(100vw - 64px), calc(90svh / 1.61803398875));
+    --card-width: 100vw;
+    --card-height: 100svh;
+    --card-radius: 0px;
   }
 
     #vanta-bg {
@@ -2874,5 +2876,147 @@ body.is-switching .card-guide-line::before {
   .card-guide-line,
   .content__ping {
     display: none;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  /* The card alone enlarges to the full screen; the
+     white field and the text keep the card's original
+     size (Mizuki 2026-12-04). The content boxes are
+     held at the field's size, centred, so every anchor
+     inside them keeps its original place. */
+  .card {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .back__shadow {
+    height: var(--card-height);
+  }
+
+  .card-liquid-gl {
+    height: calc(var(--card-height) + 80px);
+  }
+
+  /* NEXT stays at the field's corner, where it has
+     always sat; only the card grew. */
+  .card-nav {
+    right: calc(50% - (100vw - 64px) / 2 + (100vw - 64px) * 0.093 - 2px);
+    bottom: calc(50% - (100vw - 64px) * 1.61803398875 / 2 + (100vw - 64px) * 1.61803398875 * 0.024 + 6px);
+  }
+
+  .card__slide {
+    left: 50%;
+    top: 50%;
+    width: calc(100vw - 64px);
+    height: calc((100vw - 64px) * 1.61803398875);
+    translate: -50% -50%;
+    z-index: 1;
+  }
+
+  /* The content box keeps its original relationship
+     to the card (112px shorter, centred), now measured
+     against the field instead of the enlarged card. */
+  .top-page .content {
+    left: 50%;
+    top: calc(50% - (100vw - 64px) * 1.61803398875 / 2 + 56px);
+    width: calc(100vw - 64px);
+    height: calc((100vw - 64px) * 1.61803398875 - 112px);
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(100vw - 64px);
+    height: calc((100vw - 64px) * 1.61803398875);
+    translate: -50% -50%;
+    border-radius: 12px;
+    background-image: linear-gradient(rgba(233, 233, 231, 0.94), rgba(233, 233, 231, 0.94)), url("../img/202501.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(100vw - 64px);
+    height: calc((100vw - 64px) * 1.61803398875);
+    translate: -50% -50%;
+    border-radius: 12px;
+    background-image: url("../img/washi-texture.svg");
+    background-size: 700px 700px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .creator {
+    top: calc(50% - (100vw - 64px) * 1.61803398875 / 2);
+    left: calc(50% - (100vw - 64px) / 2);
+    width: calc(100vw - 64px);
+    height: calc((100vw - 64px) * 1.61803398875);
+  }
+
+  .card-guide-line {
+    top: calc(50% + (100vw - 64px) * 1.61803398875 / 2 - 232px);
+    right: calc(50% - (100vw - 64px) / 2 + 40px);
+    height: 232px;
+    background: rgba(46, 46, 46, 0.35);
+  }
+
+  .content__ping {
+    bottom: calc((100svh - (100vw - 64px) * 1.61803398875) / 2);
+  }
+
+  /* On the field the composition reads in dark text,
+     as on PC. */
+  .top-page .card-name-zone .title,
+  .card-subname,
+  .card-edge-text,
+  .content__slide .desc,
+  .card-bigword,
+  .card-points-head,
+  .card-points,
+  .date {
+    color: #2e2e2e;
+    -webkit-text-fill-color: #2e2e2e;
+  }
+
+  .top-page .card-name-zone .title {
+    background-image: none;
+  }
+
+  .content__slide:nth-child(even) .title__inner {
+    -webkit-text-fill-color: #2e2e2e;
+    background-image: none;
+  }
+
+  .content__slide:nth-child(even) .card-prose p {
+    color: #2e2e2e;
+    -webkit-text-fill-color: #2e2e2e;
+  }
+
+  .creator {
+    color: rgba(46, 46, 46, 0.55);
+  }
+
+  .card__slide .number {
+    color: #2e2e2e;
+  }
+
+  .content__slide .button {
+    color: #2e2e2e;
+    -webkit-text-fill-color: #2e2e2e;
+    border-color: rgba(46, 46, 46, 0.55);
+    background: transparent;
   }
 }
