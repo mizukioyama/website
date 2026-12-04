@@ -212,23 +212,26 @@ body.bg-switching .back__slide.active {
 }
 
 /* WebGL ripple rendering of the same background artwork
-   (js/bg-ripple.js, Mizuki 2026-12-04). The canvas lives
-   inside the first slide's card-sized .back__frame, exactly
-   where .back__img sits, and takes over from the DOM images
-   only once it is actually drawing (body.bg-ripple-on);
-   without WebGL, or with reduced motion, nothing changes.
-   Its opacity/filter mirror .back__img so the swap is
-   seamless (the slide's own grayscale(40%) still applies
-   to the whole slide, canvas included). */
+   (js/bg-ripple.js, Mizuki 2026-12-04). The canvas mirrors
+   .back__shadow's card-sized geometry in the .back layer,
+   below the slides (their labels still paint above it),
+   and takes over from the DOM images only once it is
+   actually drawing (body.bg-ripple-on); without WebGL, or
+   with reduced motion, nothing changes. It carries NO CSS
+   filter: a blur on an animated canvas forces a full-layer
+   repaint every frame, so the blur and both grayscale
+   steps are baked into the shader instead. Opacity mirrors
+   .back__img's 0.75. */
 .back-ripple-gl {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--card-width);
+  height: var(--card-height);
+  z-index: -2;
   pointer-events: none;
   opacity: 0.75;
-  filter: grayscale(30%) blur(5px);
 }
 
 body.bg-ripple-on .back__img {
@@ -2802,12 +2805,15 @@ body.is-switching .card-guide-line::before {
     display: none;
   }
 
-  /* The number joins the column's axis and the blend. */
+  /* The number joins the column's axis and the blend.
+     Its dash now touches the card's top edge (Mizuki
+     2026-12-04: move the number and its line up to the
+     card's top edge), so the box starts at top: 0. */
   .card__slide:first-child .number,
   .card__slide:nth-child(even) .number {
     left: calc(var(--card-width) * 0.4898);
     right: auto;
-    top: clamp(30px, calc(var(--card-width) * 0.0454), 38px);
+    top: 0;
     color: #fff;
     -webkit-text-fill-color: #fff;
     mix-blend-mode: difference;
