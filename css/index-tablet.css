@@ -66,7 +66,7 @@
     /* The bottom-anchored cluster keeps the old card's
        proportions (Mizuki 2026-12-04): its distance from
        the slide's bottom grows with the card. */
-    padding-bottom: calc(var(--card-height) * 0.0727);
+    padding-bottom: calc(var(--card-height) * 0.0805);
     width: calc(100% - 48px);
     gap: 16px;
   }
