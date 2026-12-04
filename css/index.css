@@ -2673,7 +2673,7 @@ body.is-switching .card-guide-line::before {
      share --points-fs by design; both follow the mock's
      10px at the reference width. */
   .content__slide {
-    --points-fs: clamp(8px, calc(var(--card-width) * 0.01195), 10px);
+    --points-fs: clamp(6px, calc(var(--card-width) * 0.01195), 10px);
   }
 
   /* --- the text column, aligned to the title's N --- */
@@ -2691,13 +2691,22 @@ body.is-switching .card-guide-line::before {
     mix-blend-mode: difference;
   }
 
-  /* The tops are fractions of the slide height, with px
-     floors: the name zone is fixed-px, so at smaller
-     widths the purely proportional title would rise into
-     the subname's line. The floors hold the block's
-     minimum rhythm (they only bite below ~1300px). */
+  /* The tops are fractions of the slide height, with
+     floors keyed to the card width: the name zone is
+     fixed-px, so at smaller widths the purely
+     proportional title would rise into the subname's
+     line. The floors hold the block's minimum rhythm.
+     They were fixed px until 2026-12-04, when a short
+     viewport (1272x632, card 588px) froze the whole
+     column at the reference size and pushed View below
+     the card's edge; keyed to the card width they now
+     scale with the card and equal the old px floors at
+     the reference width (837px). The font clamps' minima
+     dropped the same day (title 30->26, points 8->6,
+     byline 9->7, head 10->8) so the type keeps tracking
+     the card width at small card sizes too. */
   .content__slide .desc--above {
-    top: max(30.9%, 118px);
+    top: max(30.9%, calc(var(--card-width) * 0.141));
     letter-spacing: 0.32em;
     text-align: left;
   }
@@ -2711,9 +2720,9 @@ body.is-switching .card-guide-line::before {
        0.0072 of the card width (6px at the reference
        width): the two line boxes overlapped by about
        1px (Mizuki 2026-12-04, post-redesign audit). */
-    top: calc(max(30.9%, 118px) + var(--card-width) * 0.0275);
+    top: calc(max(30.9%, calc(var(--card-width) * 0.141)) + var(--card-width) * 0.0275);
     font-family: Jost, sans-serif;
-    font-size: clamp(9px, calc(var(--card-width) * 0.01195), 10px);
+    font-size: clamp(7px, calc(var(--card-width) * 0.01195), 10px);
     letter-spacing: 0.32em;
     line-height: 1.4;
     white-space: nowrap;
@@ -2729,13 +2738,13 @@ body.is-switching .card-guide-line::before {
   }
 
   .content__slide .card-bigword {
-    top: calc(max(37.1%, 143px) + var(--card-width) * 0.02867);
+    top: calc(max(37.1%, calc(var(--card-width) * 0.1708)) + var(--card-width) * 0.02867);
     /* No font-family here: the big word keeps the
        inherited body stack, as it was before the
        redesign at every width. The redesign briefly
        set Shippori Mincho; Mizuki asked for the
        original face back (2026-12-03). */
-    font-size: clamp(30px, calc(var(--card-width) * 0.04421), 37px);
+    font-size: clamp(26px, calc(var(--card-width) * 0.04421), 37px);
     line-height: 1.14;
     letter-spacing: 0.03em;
     white-space: nowrap;
@@ -2749,19 +2758,19 @@ body.is-switching .card-guide-line::before {
      6px step (0.0072 of the card width); slide 1
      keeps its position (Mizuki 2026-12-04). */
   .content__slide:nth-child(even) .card-bigword {
-    top: calc(max(37.1%, 143px) + var(--card-width) * 0.0359);
+    top: calc(max(37.1%, calc(var(--card-width) * 0.1708)) + var(--card-width) * 0.0359);
   }
 
   .content__slide .card-points-head {
-    top: calc(max(60.8%, 190px) + var(--card-width) * 0.02867);
+    top: calc(max(60.8%, calc(var(--card-width) * 0.227)) + var(--card-width) * 0.02867);
     bottom: auto;
     writing-mode: horizontal-tb;
-    font-size: clamp(10px, calc(var(--card-width) * 0.01434), 12px);
+    font-size: clamp(8px, calc(var(--card-width) * 0.01434), 12px);
     letter-spacing: 0.14em;
   }
 
   .content__slide .card-points {
-    top: calc(max(68.6%, 220px) + var(--card-width) * 0.02867);
+    top: calc(max(68.6%, calc(var(--card-width) * 0.2628)) + var(--card-width) * 0.02867);
     bottom: auto;
     width: min(calc(var(--card-width) * 0.2819), 236px);
     line-height: 1.9;
@@ -2771,7 +2780,7 @@ body.is-switching .card-guide-line::before {
      reference slide. The blend sits on the wrap so the
      rule and the label invert together. */
   .content__slide .button-wrap {
-    top: calc(max(86.1%, 262px) + var(--card-width) * 0.02867);
+    top: calc(max(86.1%, calc(var(--card-width) * 0.313)) + var(--card-width) * 0.02867);
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -2853,7 +2862,7 @@ body.is-switching .card-guide-line::before {
     /* Fluid like the title, so its left edge keeps the
        same fraction of the card at smaller widths (at a
        fixed 10px it drifted left into the big word). */
-    font-size: clamp(9px, calc(var(--card-width) * 0.01195), 10px);
+    font-size: clamp(7px, calc(var(--card-width) * 0.01195), 10px);
   }
 
   .card-edge-text {
