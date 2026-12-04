@@ -432,7 +432,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
     text-shadow: none;
   }
   .home #header-container header a.noise { color: var(--text); }
-  .home #header-container header #navArea .inner a.noise { color: var(--inv); }
+  .home #header-container header #navArea .inner a.noise { color: var(--text); }
   #header-container header .head a::after { display: none; }
 
   #header-container header .head { display: block; grid-area: brand; }
@@ -618,6 +618,24 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
    are retired: menu.js treats every width as the desktop
    (permanent) navigation. */
 .site-frame, .site-frame-sp, .site-frame-tp { display: none; }
+/* Home only: the frame wears the same ecru washi as the
+   TOP card's white field (Mizuki 2026-12-04), so the
+   header ships a .frame-washi group next to .frame-dark
+   in each frame SVG. It is hidden everywhere else, and
+   the frame's text (band initials, I/P tabs, copyright)
+   turns dark with it. While the liquid frame is live the
+   open label's tab is the frame itself, so the dark text
+   stays; only the no-liquid fallback keeps the dark tab,
+   and there the label text stays light. */
+.site-frame .frame-washi, .site-frame-sp .frame-washi, .site-frame-tp .frame-washi { display: none; }
+.home .site-frame .frame-dark, .home .site-frame-sp .frame-dark, .home .site-frame-tp .frame-dark { display: none; }
+.home .site-frame .frame-washi, .home .site-frame-sp .frame-washi, .home .site-frame-tp .frame-washi { display: inline; }
+.home #navArea .inner a.noise { color: var(--text); }
+.home .frame-initials, .home .frame-copy { color: var(--text); }
+html:not(.frame-liquid-on) .home #navArea .inner li a:hover .nav-label,
+html:not(.frame-liquid-on) .home #navArea .inner li a:focus-visible .nav-label,
+html:not(.frame-liquid-on) .home .frame-initials a:hover .frame-label,
+html:not(.frame-liquid-on) .home .frame-initials a:focus-visible .frame-label { color: var(--inv); }
 @media screen {
   .header-bar { display: none; }
   .site-frame {
