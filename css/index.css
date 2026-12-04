@@ -1718,8 +1718,8 @@ footer,
     /* Side insets of 40px on phones (Mizuki 2026-12-01):
        the right cluster and the bottom-left block both sit
        40px inside the card edges. */
-    width: calc(100% - 80px);
-    margin-right: 40px;
+    width: calc(100% - var(--card-width) * 0.2703);
+    margin-right: calc(var(--card-width) * 0.1351);
     /* Proximity follows the PC value (Mizuki 2026-12-01):
        the right cluster's internal spacing is 10px on
        every width. */
@@ -1728,7 +1728,7 @@ footer,
 
 
   .card-edge-text {
-    right: 40px;
+    right: calc(var(--card-width) * 0.1351);
   }
 
 
@@ -1852,17 +1852,28 @@ footer,
      its first glyph against the slide's top edge, so the
      slide box moves instead. The slide's bottom edge stays
      where it was; the prose pair is lifted separately. */
+  .top-page .content {
+    /* Proportional composition (Mizuki 2026-12-04): only
+       the card's size changed, so the content box keeps
+       the old card's fraction of the height (367/479). */
+    height: calc(var(--card-height) * 0.766);
+  }
+
   .content__slide {
-    height: calc(100% - 17px);
-    top: 17px;
+    height: calc(100% - var(--card-height) * 0.035);
+    top: calc(var(--card-height) * 0.035);
+    /* The bottom-anchored cluster keeps the old card's
+       proportions: its distance from the slide's bottom
+       was 76px on the 479px card. */
+    padding-bottom: calc(var(--card-height) * 0.1587);
   }
 
   /* The second slide overlays the first through the base
      top: -100% rule, which outranks the rule above; it
-     needs the 17px shift plus 17px for the height shrink
-     so its top edge lands on the same 73px line. */
+     needs the shift twice (shift plus height shrink) so
+     its top edge lands on the same line. */
   .content__slide:nth-child(even) {
-    top: calc(-100% + 34px);
+    top: calc(-100% + var(--card-height) * 0.07);
   }
 
   /* The switch bar sits 24px lower on phones (Mizuki
@@ -1914,18 +1925,18 @@ footer,
        exactly 8.5px: bracketing measurements (9.0px read
        at -11.75px, 8.0px at -12px) centre the true gap
        on 8.5px at this offset. */
-    margin-top: -11.75px;
+    margin-top: calc(var(--card-height) * 0.004);
   }
 
   /* Slide 2's word is Japanese type, whose glyphs start
      lower in the line box: the same 8.5px glyph gap
      needs a 2px looser offset there (Mizuki 2026-12-02). */
   .content__slide:nth-child(even) .card-bigword {
-    margin-top: -9.75px;
+    margin-top: calc(var(--card-height) * 0.0064);
   }
 
   .top-page .button-wrap {
-    margin-top: 7px;
+    margin-top: calc(var(--card-height) * 0.0549);
     /* View sits 16px further right than the shared line
        (Mizuki 2026-12-01). */
     margin-right: -16px;
@@ -1938,13 +1949,7 @@ footer,
        bottom edge as on wide screens. */
     /* + 6px: the same upward nudge as the base rule
        (Mizuki 2026-12-02). */
-    bottom: calc(50% - var(--card-height) / 2 + var(--card-height) * 0.024 + 24px);
-    /* With the card at the screen's edge, the base right
-       offset let the button spill 9px off the right edge
-       and 14px off the bottom; it now sits fully inside,
-       still nested in the corner notch (the notch follows
-       the button's rect). */
-    right: calc(50% - var(--card-width) / 2 + var(--card-width) * 0.093 + 12px);
+    bottom: calc(50% - var(--card-height) / 2 + var(--card-height) * 0.024 + 6px);
   }
 
   .card-liquid-gl {
@@ -1955,12 +1960,12 @@ footer,
 
 .card__slide:first-child .number,
 .card__slide:nth-child(even) .number {
-    left: 28px;
-    /* Phone-only inset of 28px on both axes (Mizuki
-       2026-12-02); before, the number sat 42px from the
-       top and 32px from the left. The date strip keeps
-       its 42px bottom offset. */
-    top: 28px;
+    left: calc(var(--card-width) * 0.0946);
+    /* Phone-only insets (Mizuki 2026-12-02), as fractions
+       of the card since 2026-12-04 (28px on the old
+       296x479 card). The date strip keeps its own
+       fractional bottom offset. */
+    top: calc(var(--card-height) * 0.0585);
 }
 
   .number:before {
@@ -1993,7 +1998,7 @@ footer,
        card height left only ~6px under the strip.
        Raised to 18px by Mizuki on 2026-12-01, then unified
        with the number's 42px top margin the same day. */
-    bottom: 42px;
+    bottom: calc(var(--card-height) * 0.0877);
     /* Smaller type so the label and the elapsed time share
        one line down to a 320px viewport (Mizuki 2026-12-01). */
     font-size: 11px;
@@ -2496,7 +2501,7 @@ body.is-switching .card-guide-line::before {
   .card-guide-line, .card-guide-line::before { animation: none; }
 }
 @media (max-width: 599px) {
-  .card-guide-line { top: calc(100% - 232px); right: 40px; }
+  .card-guide-line { top: calc(100% - var(--card-height) * 0.4843); right: calc(var(--card-width) * 0.1351); }
 }
 @media (min-width: 600px) and (max-width: 1024px) {
   .card-guide-line { top: calc(100% - 246px); right: 48px; }
