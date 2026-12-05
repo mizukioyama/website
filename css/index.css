@@ -3118,6 +3118,13 @@ body.is-switching .card-guide-line::before {
     left: 29px;
   }
 
+  /* Slide 2's number (02) shifts 1px right as well
+     (Mizuki 2026-12-05). Its SP base position is also
+     left: 28px. */
+  .card__slide:nth-child(even) .number {
+    left: 29px;
+  }
+
   /* The date strip (Abstract Artist / Look forward to
      it) shifts 1px right (Mizuki 2026-12-05). */
   .card__slide .date,
