@@ -2728,7 +2728,7 @@ body.is-switching .card-guide-line::before {
        0.0072 of the card width (6px at the reference
        width): the two line boxes overlapped by about
        1px (Mizuki 2026-12-04, post-redesign audit). */
-    top: calc(max(30.9%, calc(var(--card-width) * 0.141)) + var(--card-width) * 0.0275);
+    top: calc(max(30.9%, calc(var(--card-width) * 0.141)) + var(--card-width) * 0.0323);
     font-family: Jost, sans-serif;
     font-size: clamp(7px, calc(var(--card-width) * 0.01195), 10px);
     letter-spacing: 0.32em;
@@ -2746,7 +2746,7 @@ body.is-switching .card-guide-line::before {
   }
 
   .content__slide .card-bigword {
-    top: calc(max(37.1%, calc(var(--card-width) * 0.1708)) + var(--card-width) * 0.02867);
+    top: calc(max(37.1%, calc(var(--card-width) * 0.1708)) + var(--card-width) * 0.03345);
     /* No font-family here: the big word keeps the
        inherited body stack, as it was before the
        redesign at every width. The redesign briefly
@@ -2766,7 +2766,7 @@ body.is-switching .card-guide-line::before {
      6px step (0.0072 of the card width); slide 1
      keeps its position (Mizuki 2026-12-04). */
   .content__slide:nth-child(even) .card-bigword {
-    top: calc(max(37.1%, calc(var(--card-width) * 0.1708)) + var(--card-width) * 0.0359);
+    top: calc(max(37.1%, calc(var(--card-width) * 0.1708)) + var(--card-width) * 0.04068);
   }
 
   .content__slide .card-points-head {
@@ -2808,9 +2808,11 @@ body.is-switching .card-guide-line::before {
 
   .content__slide:nth-child(even) .card-prose p {
     font-size: clamp(8px, calc(var(--card-width) * 0.01434), 12px);
-    /* A touch tighter than slide 1's, so the three
-       paragraphs keep a clear gap above the View link. */
-    line-height: 1.65;
+    /* Tighter than slide 1's, so the three paragraphs
+       keep a clear gap above the View link: widened to
+       about 12px at the reference width (Mizuki
+       2026-12-06). */
+    line-height: 1.55;
   }
 
   /* View becomes a text link with a rule, as in the
