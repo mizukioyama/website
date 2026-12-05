@@ -2917,17 +2917,17 @@ body.is-switching .card-guide-line::before {
      to the card (112px shorter, centred), now measured
      against the field instead of the enlarged card. */
   .top-page .content {
-    left: 50%;
+    left: calc(50% - (100vw - 64px) / 2);
     top: calc(50% - (100vw - 64px) * 1.61803398875 / 2 + 56px);
     width: calc(100vw - 64px);
     height: calc((100vw - 64px) * 1.61803398875 - 112px);
-    transform: translateX(-50%);
-    z-index: 1;
+    transform: none;
   }
 
   .card::before {
     content: "";
     position: absolute;
+    z-index: -1;
     left: 50%;
     top: 50%;
     width: calc(100vw - 64px);
@@ -2960,6 +2960,7 @@ body.is-switching .card-guide-line::before {
   .card::after {
     content: "";
     position: absolute;
+    z-index: -1;
     left: 50%;
     top: 50%;
     width: calc(100vw - 64px);
@@ -3062,12 +3063,15 @@ body.is-switching .card-guide-line::before {
     transform: translatex(-140%);
   }
 
+  .content__slide .button-wrap {
+    mix-blend-mode: difference;
+  }
+
   .content__slide .button {
     color: #fff;
     -webkit-text-fill-color: #fff;
     border-color: rgba(255, 255, 255, 0.6);
     background: transparent;
-    mix-blend-mode: difference;
   }
 }
 
