@@ -2866,6 +2866,11 @@ body.is-switching .card-guide-line::before {
 
   .card-edge-text {
     color: #2e2e2e;
+    /* Card-keyed like the rest of the PC text (it was a
+       fixed 8px and fell behind the card-keyed sizes):
+       the small tier's 10px at the reference width
+       (proposal, Mizuki 2026-12-06). */
+    font-size: clamp(8px, calc(var(--card-width) * 0.01195), 10px);
   }
 
   /* The guide line and the switch bar belonged to the
