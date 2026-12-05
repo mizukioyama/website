@@ -3094,8 +3094,16 @@ body.is-switching .card-guide-line::before {
     font-size: 10px;
   }
 
-  .content__slide .card-edge-text {
-    font-size: 10px;
+  /* The edge text is a direct child of .content, not of
+     a slide, so the older .content__slide rule never
+     matched and the base clamp (7px on phones) applied.
+     Mizuki 2026-12-05: 2px larger, so 9px here. */
+  .card-edge-text {
+    font-size: 9px;
+    /* The wider column would close the gap to the name
+       to 1px; shifting the text 3px right restores the
+       previous 4px glyph gap (Mizuki 2026-12-05). */
+    right: 36.4px;
   }
 
   .content__slide .desc {
