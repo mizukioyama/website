@@ -3073,6 +3073,14 @@ body.is-switching .card-guide-line::before {
      window), expressed for a full-screen element. The
      animated grain outside the field was a full-screen
      repaint on phones (Mizuki 2026-12-05). */
+  /* The grain mask animation (noise.css liner) is off
+     on phones: its remaining consumers are tiny, and a
+     running custom-property animation still costs style
+     work every frame (Mizuki 2026-12-05). */
+  .noise {
+    animation: none;
+  }
+
   #mainContent > .noise,
   main > .noise {
     -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
