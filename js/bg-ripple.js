@@ -157,10 +157,14 @@
   gl.uniform2f(U.i2, 4, 3);
 
   var tiltX = 0, tiltY = 0, targetX = 0, targetY = 0, mix = 0, started = false;
+  var lastActivity = performance.now(), lastActiveIndex = -1, rippleRunning = true;
+  var wakeRipple = function () { lastActivity = performance.now(); if (!rippleRunning) { rippleRunning = true; requestAnimationFrame(rippleFrame); } };
   window.addEventListener("mousemove", function (e) {
     targetX = (e.clientX / window.innerWidth) * 2 - 1;
     targetY = (e.clientY / window.innerHeight) * 2 - 1;
+    wakeRipple();
   }, { passive: true });
+  window.addEventListener("pointerdown", wakeRipple, { passive: true });
   window.addEventListener("deviceorientation", function (e) {
     if (e.gamma == null) return;
     targetX = Math.max(-1, Math.min(1, e.gamma / 30));
@@ -191,8 +195,13 @@
       canvas.remove();
       return;
     }
+    if (document.hidden || window.__PORTFOLIO_FOG_ACTIVE__) { requestAnimationFrame(rippleFrame); return; }
+    var earlyIndex = 0;
+    for (var ei = 0; ei < slides.length; ei++) { if (slides[ei].classList.contains("active")) earlyIndex = ei; }
+    if (lastActiveIndex === -1) { lastActiveIndex = earlyIndex; lastActivity = now; }
+    if (earlyIndex !== lastActiveIndex) { lastActiveIndex = earlyIndex; lastActivity = now; }
+    if (now - lastActivity > 3000 && Math.abs(mix - (earlyIndex === 1 ? 1 : 0)) < 0.02) { rippleRunning = false; return; }
     requestAnimationFrame(rippleFrame);
-    if (document.hidden || window.__PORTFOLIO_FOG_ACTIVE__) return;
     if (now - lastDraw < 30) return; /* ~30fps is enough */
     lastDraw = now;
     var cw = canvas.clientWidth;
@@ -223,5 +232,9 @@
     }
   };
   requestAnimationFrame(rippleFrame);
+  if (window.MutationObserver) {
+    var slideObserver = new MutationObserver(function () { wakeRipple(); });
+    for (var si = 0; si < slides.length; si++) slideObserver.observe(slides[si], { attributes: true, attributeFilter: ["class"] });
+  }
   }
 })();

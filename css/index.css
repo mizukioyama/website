@@ -907,7 +907,6 @@ body.back--anim .card__slide:not(.active) .date {
   opacity: 0.3;
   pointer-events: none;
   transition: opacity 250ms ease;
-  animation: ring-spin 14s linear infinite;
 }
 
 
@@ -1611,7 +1610,6 @@ html[lang="en"] .content__slide.exit .title__inner {
   opacity: 0.3;
   pointer-events: none;
   transition: opacity 250ms ease;
-  animation: ring-spin 14s linear infinite;
 }
 
 .button:hover::before {
@@ -2092,7 +2090,6 @@ footer,
   opacity: 0.3;
   pointer-events: none;
   transition: opacity 250ms ease;
-  animation: ring-spin 14s linear infinite;
 }
 #home-entry button:hover { border-color: rgba(255, 255, 255, 0.9); }
 #home-entry button:hover::before { opacity: 0.55; }
@@ -3073,3 +3070,6 @@ body.is-switching .card-guide-line::before {
     mix-blend-mode: difference;
   }
 }
+
+/* CALM: gradient rings rotate on hover only. */
+.card-nav:hover::before, .button:hover::before, #home-entry button:hover::before { animation: ring-spin 14s linear infinite; }
