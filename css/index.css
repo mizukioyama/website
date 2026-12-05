@@ -2946,12 +2946,12 @@ body.is-switching .card-guide-line::before {
        65% of the field width, with 10px margins at the
        top, bottom and left. */
     -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-    -webkit-mask-size: 100% 100%, 61.6% 95.8%;
+    -webkit-mask-size: 100% 100%, 61.6% calc(100% - 20px);
     -webkit-mask-position: 0 0, 10px 10px;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-composite: xor;
     mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-    mask-size: 100% 100%, 61.6% 95.8%;
+    mask-size: 100% 100%, 61.6% calc(100% - 20px);
     mask-position: 0 0, 10px 10px;
     mask-repeat: no-repeat;
     mask-composite: exclude;
@@ -2972,12 +2972,12 @@ body.is-switching .card-guide-line::before {
     opacity: 0.5;
     pointer-events: none;
     -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-    -webkit-mask-size: 100% 100%, 61.6% 95.8%;
+    -webkit-mask-size: 100% 100%, 61.6% calc(100% - 20px);
     -webkit-mask-position: 0 0, 10px 10px;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-composite: xor;
     mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-    mask-size: 100% 100%, 61.6% 95.8%;
+    mask-size: 100% 100%, 61.6% calc(100% - 20px);
     mask-position: 0 0, 10px 10px;
     mask-repeat: no-repeat;
     mask-composite: exclude;
@@ -3113,12 +3113,12 @@ body.is-switching .card-guide-line::before {
 
   .content__slide .card-points-head {
     font-size: 11px;
-    /* The headline's glyphs sit about 2px inside their
-       column, so the column shifts 2px left to put the
-       glyphs' left edge on the same line as the "A" of
-       "Abstract" below (Mizuki 2026-12-05). The SP base
-       value is -1.6px. */
-    left: -3.6px;
+    /* The headline column is centred on the "A" of
+       "Abstract" below: the A's glyph centre measures
+       74.97px and the headline glyph centre 74.25px at
+       left:-3.6px, so the column moves 0.7px right
+       (Mizuki 2026-12-05). The SP base value is -1.6px. */
+    left: -2.9px;
   }
 
   /* Move only the vertical headline 2px to the left
@@ -3164,12 +3164,12 @@ body.is-switching .card-guide-line::before {
   #mainContent > .noise,
   main > .noise {
     -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-    -webkit-mask-size: calc(100vw - 64px) calc((100vw - 64px) * 1.61803398875), calc((100vw - 64px) * 0.616) calc((100vw - 64px) * 1.61803398875 * 0.958);
+    -webkit-mask-size: calc(100vw - 64px) calc((100vw - 64px) * 1.61803398875), calc((100vw - 64px) * 0.616) calc((100vw - 64px) * 1.61803398875 - 20px);
     -webkit-mask-position: center, 42px calc((100svh - (100vw - 64px) * 1.61803398875) / 2 + 10px);
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-composite: xor;
     mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-    mask-size: calc(100vw - 64px) calc((100vw - 64px) * 1.61803398875), calc((100vw - 64px) * 0.616) calc((100vw - 64px) * 1.61803398875 * 0.958);
+    mask-size: calc(100vw - 64px) calc((100vw - 64px) * 1.61803398875), calc((100vw - 64px) * 0.616) calc((100vw - 64px) * 1.61803398875 - 20px);
     mask-position: center, 42px calc((100svh - (100vw - 64px) * 1.61803398875) / 2 + 10px);
     mask-repeat: no-repeat;
     mask-composite: exclude;
