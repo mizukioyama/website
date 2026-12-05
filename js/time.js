@@ -348,8 +348,12 @@ waitForJQuery(function ($) {
         };
         readRadius();
         window.addEventListener("resize", readRadius);
+        let liteLastSig = "";
+        let liteLastDrawT = 0;
+        let liteStartT = 0;
         const frame = (t) => {
             requestAnimationFrame(frame);
+            if (!liteStartT) liteStartT = t;
             const dt = Math.min(50, t - lastT || 16);
             lastT = t;
             const k = 1 - Math.exp(-dt / TAU);
@@ -382,7 +386,16 @@ waitForJQuery(function ($) {
             const speed = Math.hypot(pvx, pvy);
             wob = Math.min(1, Math.max(wob * Math.pow(0.95, dt / 16.7), Math.abs(ampV) * 2.4, (ampS > 0.4 ? speed * 0.012 : 0), on * 0.25));
             phase += dt * 0.020;
-            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            if (document.hidden) return;
+            const liteSP = window.matchMedia("(max-width: 599px)").matches;
+            if (liteSP) {
+                if (t - liteLastDrawT < 33) return; /* ~30fps cap on phones */
+                const sig = [Math.round(qx * 2), Math.round(qy * 2), Math.round(ampS * 200), Math.round(wob * 200), Math.round(on * 200), Math.round(crd.left * 2), Math.round(crd.top * 2), Math.round(crd.width), Math.round(crd.height), radiusCss].join(",");
+                if (t - liteStartT > 2500 && sig === liteLastSig && liteLastDrawT > 0) return; /* settled: nothing visual can change */
+                liteLastSig = sig;
+                liteLastDrawT = t;
+            }
+            const dpr = Math.min(liteSP ? 1 : 2, window.devicePixelRatio || 1);
             const w = Math.round(canvas.clientWidth * dpr);
             const h = Math.round(canvas.clientHeight * dpr);
             if (canvas.width !== w || canvas.height !== h) {
