@@ -3137,6 +3137,17 @@ body.is-switching .card-guide-line::before {
     left: 1px;
   }
 
+  /* Slide 2's date strip bar matches slide 1: the even
+     rule keeps the strip and its bar dark (var(--text))
+     while slide 1 is white (Mizuki 2026-12-05). */
+  .card__slide:nth-child(even) .date {
+    color: #fff;
+  }
+
+  .card__slide:nth-child(even) .date:before {
+    border-color: #fff;
+  }
+
   /* The L label's arms sit on the field's corner, but
      the photo window starts 10px inside it. The arms are
      15% white, so the parts over the white strip are
