@@ -632,10 +632,10 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
 .home .site-frame .frame-washi, .home .site-frame-sp .frame-washi, .home .site-frame-tp .frame-washi { display: inline; }
 .home #navArea .inner a.noise { color: var(--text); }
 .home .frame-initials, .home .frame-copy { color: var(--text); }
-html:not(.frame-liquid-on) .home #navArea .inner li a:hover .nav-label,
-html:not(.frame-liquid-on) .home #navArea .inner li a:focus-visible .nav-label,
-html:not(.frame-liquid-on) .home .frame-initials a:hover .frame-label,
-html:not(.frame-liquid-on) .home .frame-initials a:focus-visible .frame-label { color: var(--inv); }
+/* The hover labels keep the link colour at every width
+   (Mizuki 2026-12-05): their background no longer turns
+   dark on hover, so the light-text override the dark tab
+   needed on the home page is gone. */
 @media screen {
   .header-bar { display: none; }
   .site-frame {
@@ -840,7 +840,6 @@ html:not(.frame-liquid-on) .home .frame-initials a:focus-visible .frame-label { 
        text position (7.19vw from the left edge). */
     width: calc(8.86vw + 118px);
     color: inherit;
-    background-color: #222527;
     box-shadow: none;
     pointer-events: auto;
   }
@@ -865,7 +864,9 @@ html:not(.frame-liquid-on) .home .frame-initials a:focus-visible .frame-label { 
     pointer-events: none;
   }
   #navArea .inner li a:is(:hover, :focus-visible)::after {
-    opacity: 1;
+    /* The fillets patched the solid tab's corners; with no
+       tab background they stay hidden (Mizuki 2026-12-05). */
+    opacity: 0;
   }
 
   /* The label's underline sits on the tab's bottom edge
@@ -1156,7 +1157,11 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   left: calc(12px - 3.125vw);
   top: 50%;
   transform: translateY(-50%);
-  width: calc(24px + 3.125vw);
+  /* The label keeps its final width and is clipped to the
+     tab's width; on hover the clip opens so the label is
+     uncovered from left to right (Mizuki 2026-12-05). */
+  width: calc(156px + 3.125vw);
+  clip-path: inset(0 calc(100% - 24px - 3.125vw) 0 0);
   max-width: none;
   overflow: hidden;
   padding: 24px 12px;
@@ -1174,7 +1179,7 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
     inset 0 -10px 12px -10px rgba(0, 0, 0, 0);
   pointer-events: none;
   transition:
-    width 0.13s ease,
+    clip-path 0.13s ease,
     background-color 0.05s ease,
     box-shadow 0.3s ease,
     color 0.25s ease;
@@ -1191,6 +1196,7 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   background-color: var(--inv);
   transition: all 0.5s ease;
 }
+.home .frame-label::before { background-color: var(--text); }
 .frame-initials a:is(:hover, :focus-visible) > .frame-label::before { width: 100%; }
 .frame-initials a::before { content: none; }
 /* Fillet shoulders where the expanded label crosses the tab's
@@ -1224,7 +1230,7 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   background-size: 1.59dvh 1.59dvh;
   background-position: right top;
 }
-.frame-initials a:is(:hover, :focus-visible)::after { opacity: 1; }
+.frame-initials a:is(:hover, :focus-visible)::after { opacity: 0; }
 .frame-initials .frame-initial::after {
   content: "";
   position: absolute;
@@ -1245,15 +1251,16 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   top: calc(50% + 26px);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 50 0 L 28.9 0 A 55.6 55.6 0 0 1 18.5 11.2 A 50 50 0 0 1 50 0 Z' fill='%23222527'/%3E%3C/svg%3E");
 }
-.frame-initials a:is(:hover, :focus-visible) .frame-initial::after { opacity: 1; }
+.frame-initials a:is(:hover, :focus-visible) .frame-initial::after { opacity: 0; }
 
 .frame-initials a:hover .frame-initial,
 .frame-initials a:focus-visible .frame-initial { opacity: 0; }
 .frame-initials a:hover .frame-label,
 .frame-initials a:focus-visible .frame-label {
-  width: calc(156px + 3.125vw);
+  /* The clip opens left to right; the background stays
+     transparent, the same as at rest (Mizuki 2026-12-05). */
+  clip-path: inset(0 0 0 0);
   color: inherit;
-  background-color: #222527;
   box-shadow: none;
   pointer-events: auto;
 }
