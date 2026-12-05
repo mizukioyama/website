@@ -3123,6 +3123,11 @@ body.is-switching .card-guide-line::before {
      left: 28px. */
   .card__slide:nth-child(even) .number {
     left: 29px;
+    /* The dash beside the number takes the element's
+       colour; slide 2 kept the dark base colour while
+       slide 1 is white. Match slide 1 (Mizuki
+       2026-12-05). */
+    color: #fff;
   }
 
   /* The date strip (Abstract Artist / Look forward to
