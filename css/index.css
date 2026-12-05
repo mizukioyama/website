@@ -3073,6 +3073,65 @@ body.is-switching .card-guide-line::before {
      window), expressed for a full-screen element. The
      animated grain outside the field was a full-screen
      repaint on phones (Mizuki 2026-12-05). */
+  /* All text inside the field one step larger on
+     phones (Mizuki 2026-12-05 chose "overall slightly
+     bigger"). Steps are +2px (+1 for the date strip);
+     body and button sizes stay even, per her rule. */
+  .card__slide .number {
+    font-size: 12px;
+  }
+
+  .top-page .card-name-zone .title {
+    font-size: 17px;
+  }
+
+  .top-page .card-name-zone .title span {
+    font-size: inherit;
+  }
+
+  .content__slide .card-subname,
+  .content__slide .card-subname span {
+    font-size: 10px;
+  }
+
+  .content__slide .card-edge-text {
+    font-size: 10px;
+  }
+
+  .content__slide .desc {
+    font-size: 10px;
+  }
+
+  .content__slide .card-byline {
+    font-size: 14px;
+  }
+
+  .content__slide .card-bigword,
+  .content__slide .card-bigword span {
+    font-size: 20px;
+  }
+
+  .content__slide .card-points-head {
+    font-size: 11px;
+  }
+
+  .content__slide .card-points,
+  .content__slide .card-points p {
+    font-size: 10px;
+  }
+
+  .content__slide .button {
+    font-size: 14px;
+  }
+
+  .card__slide .date {
+    font-size: 12px;
+  }
+
+  .creator {
+    font-size: 14px;
+  }
+
   /* The grain mask animation (noise.css liner) is off
      on phones: its remaining consumers are tiny, and a
      running custom-property animation still costs style
