@@ -1034,7 +1034,6 @@ html:not(.frame-liquid-on) .home .frame-initials a:focus-visible .frame-label { 
   opacity: 0.3;
   pointer-events: none;
   transition: opacity 250ms ease;
-  animation: ring-spin 14s linear infinite;
 }
 
 .lang-button:hover {
@@ -1368,3 +1367,6 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   .site-frame-tp .frame-light { display: none; }
   .home .site-frame-tp { filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5)); }
 }
+
+/* CALM: gradient rings rotate on hover only. */
+.lang-button:hover::before { animation: ring-spin 14s linear infinite; }

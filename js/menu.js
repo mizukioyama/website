@@ -851,6 +851,7 @@ function initializeDesktopNavigation(desktop, panel, setOpen) {
 }
 
 function initializeFrameLiquid() {
+  return; /* CALM: frame stays static (no per-frame path rewrite). */
   /* Liquid droplet frame: the frame's inner contour swells
      toward the pointer (the whole bump is pulled in one
      direction, toward the pointer, so concave corners keep
@@ -1165,7 +1166,10 @@ function initializeInstagramWhirl() {
   let last = performance.now();
   let countdown = nextCountdown();
   let whirlStart = null;
+  let hovering = false;
+  let rafId = 0;
   function frame(now) {
+    if (!hovering) { rafId = 0; return; }
     let dt = (now - last) / 1000;
     last = now;
     if (dt > 0.1) dt = 0.1;
@@ -1187,9 +1191,13 @@ function initializeInstagramWhirl() {
       if (countdown <= 0) whirlStart = now;
     }
     grad.setAttribute('gradientTransform', `rotate(${(angle % 360).toFixed(2)} 0.5 0.5)`);
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  const igLink = document.querySelector('.frame-instagram');
+  if (igLink) {
+    igLink.addEventListener('pointerenter', () => { hovering = true; last = performance.now(); if (!rafId) rafId = requestAnimationFrame(frame); });
+    igLink.addEventListener('pointerleave', () => { hovering = false; });
+  }
 }
 
 function initializeCurrentPageModal() {
