@@ -3111,14 +3111,40 @@ body.is-switching .card-guide-line::before {
     font-size: 20px;
   }
 
+  /* Slide 1's number (01) shifts 1px right, with the
+     date strip (Mizuki 2026-12-05). Its SP base position
+     is left: 28px. */
+  .card__slide:first-child .number {
+    left: 29px;
+  }
+
+  /* The date strip (Abstract Artist / Look forward to
+     it) shifts 1px right (Mizuki 2026-12-05). */
+  .card__slide .date,
+  .card__slide.active .date {
+    left: 1px;
+  }
+
+  /* The L label's arms sit on the field's corner, but
+     the photo window starts 10px inside it. The arms are
+     15% white, so the parts over the white strip are
+     near-invisible and the label looked cut at the
+     window's edge. Shift the whole L 10px in, onto the
+     photo (Mizuki 2026-12-05). */
+  .creator-l {
+    left: 10px;
+    top: 10px;
+  }
+
   .content__slide .card-points-head {
-    font-size: 11px;
+    font-size: 10px;
     /* The headline column is centred on the "A" of
-       "Abstract" below: the A's glyph centre measures
-       74.97px and the headline glyph centre 74.25px at
-       left:-3.6px, so the column moves 0.7px right
-       (Mizuki 2026-12-05). The SP base value is -1.6px. */
-    left: -2.9px;
+       "Abstract" below. At the 10px size (Mizuki
+       2026-12-05) the headline glyph centre measures
+       74.11px at left:-2.9px against the A's 74.97px, so
+       the column moves 0.9px right. The SP base value is
+       -1.6px. */
+    left: -1.0px;
   }
 
   /* Move only the vertical headline 2px to the left
