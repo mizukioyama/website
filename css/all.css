@@ -455,6 +455,11 @@ a:focus-visible,
 .home header a::before,
 .home header .nav-label::before {
   color: var(--text);
+  /* The line is painted by its background, not its colour:
+     without this the band labels' line stayed light on the
+     home page while the I/P labels' line was dark. Unified
+     (Mizuki 2026-12-06). */
+  background-color: var(--text);
 }
 
 .home a:hover {
