@@ -2769,9 +2769,10 @@ body.is-switching .card-guide-line::before {
        redesign at every width. The redesign briefly
        set Shippori Mincho; Mizuki asked for the
        original face back (2026-12-03). */
-    font-size: clamp(20px, calc(var(--card-width) * 0.03345), 28px);
+    font-size: clamp(17px, calc(var(--card-width) * 0.02867), 24px);
+    font-weight: 300;
     line-height: 1.14;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.2rem;
     white-space: nowrap;
     background: none;
   }
