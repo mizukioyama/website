@@ -3302,3 +3302,34 @@ body.is-switching .card-guide-line::before {
 
 /* CALM: gradient rings rotate on hover only. */
 .card-nav:hover::before, .button:hover::before, #home-entry button:hover::before { animation: ring-spin 14s linear infinite; }
+
+/* Small-PC squeeze (Mizuki 2026-12-06): below the
+   reference width the column's gaps collapse faster
+   than the type (the pill keeps its 36px height and
+   the big word its size floor), so the rhythm gets a
+   small fixed assist: the small line and the byline
+   rise 5px, the head and prose drop 4/3px, and slide
+   2's paragraphs tighten. Above 1360px nothing here
+   applies, so the reference layout is untouched. */
+@media (min-width: 1025px) and (max-width: 1360px) {
+  .content__slide .desc--above,
+  .content__slide .card-byline {
+    margin-top: -5px;
+  }
+
+  .content__slide .card-points-head {
+    margin-top: 4px;
+  }
+
+  .content__slide .card-points {
+    margin-top: 3px;
+  }
+
+  .content__slide:nth-child(even) .card-points {
+    margin-top: 2px;
+  }
+
+  .content__slide:nth-child(even) .card-prose p {
+    line-height: 1.22;
+  }
+}
