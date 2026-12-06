@@ -2938,9 +2938,23 @@ body.is-switching .card-guide-line::before {
 
   /* The guide line and the switch bar belonged to the
      old right-cluster composition. */
-  .card-guide-line,
   .content__ping {
     display: none;
+  }
+
+  /* Guide line on PC too (Mizuki 2026-12-06):
+     same vertical line as phone/tablet, on the white
+     field at the right cluster's margin, running down
+     past NEXT's upper left to the card's bottom edge. */
+  .card-guide-line {
+    display: block;
+    top: calc(100% - 232px);
+    right: calc(var(--pc-right) - 14px);
+    background: rgba(46, 46, 46, 0.35);
+  }
+
+  .card-guide-line::before {
+    background: rgba(46, 46, 46, 0.55);
   }
 }
 
