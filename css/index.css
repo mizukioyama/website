@@ -2956,17 +2956,6 @@ body.is-switching .card-guide-line::before {
   .card-guide-line::before {
     background: rgba(46, 46, 46, 0.55);
   }
-
-  /* Top-right text horizontal on PC (Mizuki
-     2026-12-06): name/title and the small edge text
-     read left-to-right instead of vertically. */
-  .card-name-zone .title span[lang="ja"] {
-    writing-mode: horizontal-tb;
-  }
-
-  .card-edge-text {
-    writing-mode: horizontal-tb;
-  }
 }
 
 @media screen and (max-width: 599px) {
