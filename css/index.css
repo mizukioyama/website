@@ -2692,7 +2692,10 @@ body.is-switching .card-guide-line::before {
   .content__slide .card-points,
   .content__slide .button-wrap {
     position: absolute;
-    left: calc(var(--card-width) * 0.44204);
+    /* The dash before VIEW is gone with the pill, so the
+       pill's left edge sits on the column axis itself
+       (same 0.4898 as the number), not 44px to its left. */
+    left: calc(var(--card-width) * 0.4898);
     margin: 0;
     color: #fff;
     -webkit-text-fill-color: #fff;
@@ -2835,17 +2838,29 @@ body.is-switching .card-guide-line::before {
   }
 
   .top-page .button {
-    background: transparent;
-    border: none;
+    /* Pill like the smartphone (Mizuki 2026-12-06):
+       the PC text-link form is replaced by the same
+       quiet outlined pill the phone uses. The top stays
+       on the old text line, so the gaps above it do not
+       move; the pill extends downward from there. */
+    background: rgba(244, 246, 249, 0.08);
+    border: 1px solid rgba(244, 246, 249, 0.55);
+    border-radius: 999px;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     color: #fff;
     -webkit-text-fill-color: #fff;
-    letter-spacing: 0.38em;
+    letter-spacing: 0.22em;
     width: auto;
+    min-height: 36px;
     height: auto;
-    padding: 0;
+    padding: 10px 40px;
+    overflow: visible;
+  }
+
+  .content__slide .button-wrap::before {
+    display: none;
   }
 
   .top-page .button::before,
