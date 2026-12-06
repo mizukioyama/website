@@ -2963,6 +2963,15 @@ body.is-switching .card-guide-line::before {
   .card-guide-line::before {
     background: rgba(46, 46, 46, 0.55);
   }
+
+  /* Keep the name's gap to the small edge text at
+     10px (Mizuki 2026-12-06): the edge text column is
+     centred on NEXT (see its rule), so the name zone
+     follows it, offset by the half column width and
+     the 10px gap. */
+  .card-name-zone {
+    right: calc(var(--card-width) * 0.093 - var(--pc-right) + 10px + clamp(8px, calc(var(--card-width) * 0.01195), 10px) * 0.7);
+  }
 }
 
 @media screen and (max-width: 599px) {
