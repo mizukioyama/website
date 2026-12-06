@@ -2307,9 +2307,15 @@ footer,
      edge text on the prose tier. The smaller glyphs
      sit 0.5px deeper in the box (ink-verified A/B),
      so the offset narrows from 1.1px to 0.6px to keep
-     the glyph right edge on the subname's line. */
+     the glyph right edge on the subname's line.
+     Superseded 2026-12-06 (Mizuki): the column is now
+     centred on the NEXT button's centre instead (the
+     centre sits at cardW * 0.093 - 2px from the card's
+     right edge at every PC width); the value below is
+     that centre minus the half column width (the font
+     size) and a measured 1px block offset. */
   .card-edge-text {
-    right: calc(var(--pc-right) - 10.6px);
+    right: calc(var(--card-width) * 0.093 - 3px - clamp(8px, calc(var(--card-width) * 0.01195), 10px));
     font-size: 8px;
   }
 
@@ -2944,12 +2950,13 @@ body.is-switching .card-guide-line::before {
 
   /* Guide line on PC too (Mizuki 2026-12-06):
      same vertical line as phone/tablet, on the white
-     field at the right cluster's margin, running down
-     past NEXT's upper left to the card's bottom edge. */
+     field, centred on the NEXT button's centre (cardW
+     * 0.093 - 2px from the card's right edge) and
+     running down to the card's bottom edge. */
   .card-guide-line {
     display: block;
     top: calc(100% - 232px);
-    right: calc(var(--pc-right) - 14px);
+    right: calc(var(--card-width) * 0.093 - 3.25px);
     background: rgba(46, 46, 46, 0.35);
   }
 
