@@ -63,6 +63,8 @@
     "uniform float uMix;",
     "uniform vec2 uTilt;",
     "uniform vec2 uRes;",
+    "uniform vec2 uView;",
+    "uniform vec4 uRect;",
     "uniform vec2 i1;",
     "uniform vec2 i2;",
     "vec2 cover(vec2 uv, vec2 res, vec2 img){",
@@ -73,15 +75,15 @@
     "}",
     /* 3x3 binomial blur, standing in for .back__img's blur(5px). */
     "vec3 sampleBlur(sampler2D tex, vec2 uv, vec2 img, vec2 step){",
-    "  vec3 acc = texture2D(tex, cover(uv, uRes, img)).rgb * 0.25;",
-    "  acc += texture2D(tex, cover(uv + vec2(step.x, 0.0), uRes, img)).rgb * 0.125;",
-    "  acc += texture2D(tex, cover(uv - vec2(step.x, 0.0), uRes, img)).rgb * 0.125;",
-    "  acc += texture2D(tex, cover(uv + vec2(0.0, step.y), uRes, img)).rgb * 0.125;",
-    "  acc += texture2D(tex, cover(uv - vec2(0.0, step.y), uRes, img)).rgb * 0.125;",
-    "  acc += texture2D(tex, cover(uv + step, uRes, img)).rgb * 0.0625;",
-    "  acc += texture2D(tex, cover(uv - step, uRes, img)).rgb * 0.0625;",
-    "  acc += texture2D(tex, cover(uv + vec2(step.x, -step.y), uRes, img)).rgb * 0.0625;",
-    "  acc += texture2D(tex, cover(uv + vec2(-step.x, step.y), uRes, img)).rgb * 0.0625;",
+    "  vec3 acc = texture2D(tex, cover(uv, uView, img)).rgb * 0.25;",
+    "  acc += texture2D(tex, cover(uv + vec2(step.x, 0.0), uView, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv - vec2(step.x, 0.0), uView, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv + vec2(0.0, step.y), uView, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv - vec2(0.0, step.y), uView, img)).rgb * 0.125;",
+    "  acc += texture2D(tex, cover(uv + step, uView, img)).rgb * 0.0625;",
+    "  acc += texture2D(tex, cover(uv - step, uView, img)).rgb * 0.0625;",
+    "  acc += texture2D(tex, cover(uv + vec2(step.x, -step.y), uView, img)).rgb * 0.0625;",
+    "  acc += texture2D(tex, cover(uv + vec2(-step.x, step.y), uView, img)).rgb * 0.0625;",
     "  return acc;",
     "}",
     "void main(){",
@@ -94,11 +96,27 @@
     "  o.y += cos(uv.x*13.0 + uTime*0.55)*0.0032 + cos(uv.x*5.0 - uTime*0.38)*0.0026;",
     "  uv += o * 2.0;",
     "  uv = (uv - 0.5) / 1.08 + 0.5;",
-    "  vec2 step = vec2(4.0) / uRes;",
-    "  vec3 c1 = sampleBlur(t1, uv, i1, step);",
+    /* The still (CSS) background is a full-viewport cover
+       image; this canvas is only card-sized, so covering
+       the canvas cropped and scaled the artwork differently
+       from the phone's rendering. Map the fragment into
+       viewport space and cover against the viewport, so
+       the artwork's scale and position match the still
+       rendering exactly (Mizuki 2026-12-06). */
+    "  vec2 vuv = vec2((uRect.x + uv.x * uRect.z) / uView.x, 1.0 - (uRect.y + (1.0 - uv.y) * uRect.w) / uView.y);",
+    "  vec2 step = vec2(4.0) / uRes * uRect.zw / uView;",
+    "  vec3 c1 = sampleBlur(t1, vuv, i1, step);",
     "  c1 = mix(c1, vec3(180.0/255.0), 0.62);",
-    "  vec3 c2 = sampleBlur(t2, uv, i2, step);",
+    "  vec3 c2 = sampleBlur(t2, vuv, i2, step);",
     "  c2 = mix(c2, vec3(20.0/255.0), 0.20);",
+    /* Per-slide tone fitted against the still (CSS)
+       rendering of the same window: this canvas read
+       lighter and flatter on slide 1 and slightly dark
+       on slide 2. The corrections restore the still
+       rendering's level and contrast per slide (Mizuki
+       2026-12-06: match the phone, keep the ripple). */
+    "  c1 = c1 * 0.72 - 0.19;",
+    "  c2 = c2 * 1.32 + 0.39;",
     "  vec3 col = mix(c1, c2, uMix);",
     /* grayscale(30%) on the img composed with grayscale(40%) */
     /* on the slide: saturation x0.42, i.e. a 58% gray mix.   */
@@ -127,7 +145,7 @@
   gl.enableVertexAttribArray(pLoc);
   gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
   var U = {};
-  ["uTime", "uMix", "uTilt", "uRes", "i1", "i2", "t1", "t2"].forEach(function (n) {
+  ["uTime", "uMix", "uTilt", "uRes", "uView", "uRect", "i1", "i2", "t1", "t2"].forEach(function (n) {
     U[n] = gl.getUniformLocation(program, n);
   });
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -225,6 +243,9 @@
     gl.uniform1f(U.uMix, mix);
     gl.uniform2f(U.uTilt, tiltX, -tiltY);
     gl.uniform2f(U.uRes, cw, ch);
+    var rect = canvas.getBoundingClientRect();
+    gl.uniform2f(U.uView, window.innerWidth, window.innerHeight);
+    gl.uniform4f(U.uRect, rect.left, rect.top, rect.width, rect.height);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (!started) {
       started = true;
