@@ -1206,8 +1206,19 @@ h2.title span {
    lines Mizuki / oyamA in a thin square, set in Jost 100
    like NatureInspire. Slide 2's Yurayura takes the same
    square in one line. The dark fill is explicit so the
-   mark reads the same on both slides. */
-.card-name-zone .title span[lang="en"] {
+   mark reads the same on both slides. The mark lives in
+   .content, not in the title: the slides clip their
+   overflow, so inside the slide its top border was cut
+   at the slide's top edge and it could not rise to the
+   edge text's top (Mizuki 2026-12-07). Like the edge
+   text, it follows the active slide through :has().
+   Base position (tablet / landscape): the square's
+   current spot; the phone and PC blocks move it up to
+   the edge text's top. */
+.card-name-mark {
+  position: absolute;
+  top: 0;
+  right: 64.5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1222,7 +1233,23 @@ h2.title span {
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-align: left;
+  opacity: 0;
+  translate: 0 -48px;
+  transition: opacity 850ms linear, translate 850ms linear;
+}
 
+.content:has(.content__slide:first-child.active .card-points-head) .card-name-mark:not(.card-name-mark--yura) {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 2300ms;
+  animation: creator-in 850ms 2300ms linear backwards;
+}
+
+.content:has(.content__slide:nth-child(2).active) .card-name-mark--yura {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 2300ms;
+  animation: creator-in 850ms 2300ms linear backwards;
 }
 
 /* The big theme word in the lower-right zone, like the
@@ -2998,11 +3025,15 @@ body.is-switching .card-guide-line::before {
     right: calc(var(--card-width) * 0.093 - var(--pc-right) + 7px + clamp(8px, calc(var(--card-width) * 0.01195), 10px) * 0.7);
   }
 
-  /* EN square mark, PC size (Mizuki 2026-12-07). */
-  .card-name-zone .title span[lang="en"] {
+  /* EN square mark, PC size, its top on the edge
+     text's top and its right edge where the name
+     zone's right edge sits (Mizuki 2026-12-07). */
+  .card-name-mark {
     width: 118px;
     height: 118px;
     font-size: 21px;
+    top: 6px;
+    right: calc(var(--card-width) * 0.093 + 7px + clamp(8px, calc(var(--card-width) * 0.01195), 10px) * 0.7);
   }
 }
 
@@ -3017,6 +3048,14 @@ body.is-switching .card-guide-line::before {
     height: 100%;
     border-radius: 0;
     box-shadow: none;
+  }
+
+  /* EN square mark on the phone: its top on the edge
+     text's top, its right edge where the name zone's
+     right edge sits (Mizuki 2026-12-07). */
+  .card-name-mark {
+    top: 4px;
+    right: 55.4px;
   }
 
   .back__shadow {
