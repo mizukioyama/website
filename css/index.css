@@ -3480,26 +3480,8 @@ body.is-switching .card-guide-line::before {
   }
 }
 
-.card-name-mark--yura .mark-initial {
-  font-family: "Bodoni Moda", serif;
-  font-size: 46px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  position: relative;
+.card-name-mark--yura .mark-glyph svg {
+  width: 58px;
+  height: 58px;
 }
 
-.card-name-mark--yura .mark-dotcircle {
-  position: absolute;
-  right: -16px;
-  bottom: 1px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: #f4f6f9;
-}
-
-.card-name-mark--yura .mark-words {
-  font-size: 7px;
-  letter-spacing: 0.16em;
-}
