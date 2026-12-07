@@ -1202,6 +1202,28 @@ h2.title span {
   writing-mode: vertical-rl;
 }
 
+/* EN name as a square mark (Mizuki 2026-12-07): the two
+   lines Mizuki / oyamA in a thin square, set in Jost 100
+   like NatureInspire. Slide 2's Yurayura takes the same
+   square in one line. The dark fill is explicit so the
+   mark reads the same on both slides. */
+.card-name-zone .title span[lang="en"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border: 1px solid #2e2e2e;
+  color: #2e2e2e;
+  -webkit-text-fill-color: #2e2e2e;
+  font-family: "Jost", sans-serif;
+  font-size: 19px;
+  font-weight: 100;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
 /* The big theme word in the lower-right zone, like the
    poster's one large word. It sits 10px off the right
    alignment of the lines around it (a deliberate break). */
@@ -1260,7 +1282,7 @@ h2.title span {
 }
 
 .card-points-head[lang="en"] {
-  text-orientation: upright;
+  text-orientation: sideways;
   letter-spacing: 2px;
 }
 
@@ -1308,7 +1330,7 @@ h2.title span {
 }
 
 .card-edge-text span[lang="en"] {
-  text-orientation: upright;
+  text-orientation: sideways;
 }
 
 .content:has(.content__slide:first-child.active .card-points-head) .card-edge-text:not(.card-edge-text--yura) {
@@ -2973,6 +2995,13 @@ body.is-switching .card-guide-line::before {
      name 3px right later on 2026-12-06). */
   .card-name-zone {
     right: calc(var(--card-width) * 0.093 - var(--pc-right) + 7px + clamp(8px, calc(var(--card-width) * 0.01195), 10px) * 0.7);
+  }
+
+  /* EN square mark, PC size (Mizuki 2026-12-07). */
+  .card-name-zone .title span[lang="en"] {
+    width: 118px;
+    height: 118px;
+    font-size: 21px;
   }
 }
 
