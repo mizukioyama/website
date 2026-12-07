@@ -1222,6 +1222,9 @@ h2.title span {
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-align: left;
+  /* Pull the square's top edge up to the small edge
+     text's top (Mizuki 2026-12-07). */
+  margin-top: -13px;
 }
 
 /* The big theme word in the lower-right zone, like the
@@ -3002,6 +3005,7 @@ body.is-switching .card-guide-line::before {
     width: 118px;
     height: 118px;
     font-size: 21px;
+    margin-top: -16px;
   }
 }
 
