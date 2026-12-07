@@ -10,7 +10,12 @@
    speed is re-rolled at random (v7). A grade pass
    (u_grade) that would reproduce the still artwork's tone
    + composed grayscale is present but off: Mizuki chose
-   the piece's own colours (2026-12-07).
+   the piece's own colours (2026-12-07). Light reflection
+   (u_refl, fixed at the confirmed 0.6) was added 2026-12-08
+   with the canonical update: normals from the warp gradient,
+   a wandering light plus the pointer give specular
+   highlights, and tilted areas reflect the facing artwork
+   with a thin-film iridescent tint.
    Smartphones (under 600px), reduced motion and no-WebGL
    keep the DOM still background, as before. */
 (function () {
@@ -38,7 +43,7 @@
     'precision highp float; varying vec2 v_uv;',
     'uniform sampler2D u_artA; uniform sampler2D u_artB; uniform sampler2D u_prev;',
     'uniform float u_t; uniform vec2 u_res; uniform vec3 u_ptr; uniform float u_single; uniform float u_fbReady;',
-    'uniform float u_aspectA; uniform float u_aspectB; uniform float u_amp; uniform float u_swirl; uniform vec4 u_rect; uniform vec2 u_view; uniform float u_grade;',
+    'uniform float u_aspectA; uniform float u_aspectB; uniform float u_amp; uniform float u_swirl; uniform vec4 u_rect; uniform vec2 u_view; uniform float u_grade; uniform float u_refl;',
     'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}',
@@ -94,6 +99,20 @@
     ' col+=sheen*vec3(.9,.95,1.)*.28;',
     ' float fleck=smoothstep(.75,.95,lum(col))*(0.85+0.3*noise(uv*70.+t*1.5));',
     ' col*=(0.92+0.16*fleck);',
+    ' vec2 grad=(r-.5)*1.1+(m-.5)*.7+warpN*1.6;',
+    ' vec3 nrm=normalize(vec3(-grad.x*.85,-grad.y*.85,1.));',
+    ' vec2 lp=vec2(noise(vec2(t*.05,1.3)),noise(vec2(6.1,t*.043)))*1.7-.85;',
+    ' vec3 Ld=normalize(vec3(lp,.55)-vec3(p,0.));',
+    ' float spec=pow(max(dot(nrm,normalize(Ld+vec3(0.,0.,1.))),0.),48.);',
+    ' vec3 Ld2=normalize(vec3(ptr,.30)-vec3(p,0.));',
+    ' float spec2=pow(max(dot(nrm,normalize(Ld2+vec3(0.,0.,1.))),0.),36.)*u_ptr.z;',
+    ' float fres=pow(1.-max(nrm.z,0.),2.5);',
+    ' vec2 ruv=buv+grad*.30;',
+    ' vec3 env=mix(texture2D(u_artA,cover(ruv,u_aspectA)).rgb, texture2D(u_artB,cover(ruv*.97+.015,u_aspectB)).rgb, mixAB);',
+    ' float ga=atan(grad.y,grad.x);',
+    ' vec3 irid=.85+.30*vec3(sin(ga),sin(ga+2.1),sin(ga+4.2));',
+    ' col=mix(col, env*irid*1.05, clamp(fres*.6+spec*.4,0.,1.)*.38*u_refl);',
+    ' col+=(spec*.8+spec2*.6)*u_refl;',
     ' if(u_fbReady>.5){',
     '   float ang=.004*(noise(vec2(t*.02,1.7))-.5)*2.+dent*.02+u_swirl*.01; float ca=cos(ang); float sa=sin(ang);',
     '   vec2 fc=mat2(ca,-sa,sa,ca)*(cuv-.5);',
@@ -245,6 +264,7 @@
     gl.uniform4f(U(sceneProg, "u_rect"), rect.left, rect.top, rect.width, rect.height);
     gl.uniform2f(U(sceneProg, "u_view"), window.innerWidth, window.innerHeight);
     gl.uniform1f(U(sceneProg, "u_grade"), grade);
+    gl.uniform1f(U(sceneProg, "u_refl"), 0.6);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
