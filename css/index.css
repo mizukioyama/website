@@ -3010,7 +3010,6 @@ body.is-switching .card-guide-line::before {
 }
 
 @media screen and (max-width: 599px) {
-  /* The card alone enlarges to the full screen; the
   /* On the phone the square's top aligns to the F glyph
      of the edge text, which sits about 7px above the
      headless-measured box top (Mizuki's device check,
@@ -3019,6 +3018,7 @@ body.is-switching .card-guide-line::before {
     margin-top: -20px;
   }
 
+  /* The card alone enlarges to the full screen; the
      white field and the text keep the card's original
      size (Mizuki 2026-12-04). The content boxes are
      held at the field's size, centred, so every anchor
