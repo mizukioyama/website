@@ -3443,3 +3443,63 @@ body.is-switching .card-guide-line::before {
     line-height: 1.22;
   }
 }
+
+/* EN name mark: traced glyph with a dot (slide 1) and a
+   Bodoni initial with a dot (slide 2); small stacked words
+   sit beside each. */
+.card-name-mark {
+  flex-direction: row;
+  gap: 11px;
+}
+
+.card-name-mark .mark-glyph {
+  line-height: 0;
+}
+
+.card-name-mark .mark-glyph svg {
+  width: 58px;
+  height: 58px;
+  fill: #f4f6f9;
+  display: block;
+}
+
+.card-name-mark .mark-words {
+  position: relative;
+  top: -8px;
+  font-family: "Jost", sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.2em;
+  text-align: left;
+}
+
+@media (min-width: 1025px) {
+  .card-name-mark .mark-words {
+    font-size: 9px;
+  }
+}
+
+.card-name-mark--yura .mark-initial {
+  font-family: "Bodoni Moda", serif;
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  position: relative;
+}
+
+.card-name-mark--yura .mark-dotcircle {
+  position: absolute;
+  right: -16px;
+  bottom: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #f4f6f9;
+}
+
+.card-name-mark--yura .mark-words {
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}
