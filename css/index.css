@@ -1223,8 +1223,10 @@ h2.title span {
   letter-spacing: 0.08em;
   text-align: left;
   /* Pull the square's top edge up to the small edge
-     text's top (Mizuki 2026-12-07). */
-  margin-top: -13px;
+     text's top (Mizuki 2026-12-07). A translate is used
+     because the margin was absorbed differently across
+     devices. */
+  translate: 0 -13px;
 }
 
 /* The big theme word in the lower-right zone, like the
@@ -3005,17 +3007,18 @@ body.is-switching .card-guide-line::before {
     width: 118px;
     height: 118px;
     font-size: 21px;
-    margin-top: -16px;
+    translate: 0 -17px;
   }
 }
 
 @media screen and (max-width: 599px) {
   /* On the phone the square's top aligns to the F glyph
-     of the edge text, which sits about 7px above the
-     headless-measured box top (Mizuki's device check,
-     2026-12-07). */
+     of the edge text. The rotated text renders well
+     above its layout box, so this offset is larger than
+     the box difference (pixel-measured from Mizuki's
+     device screenshots, 2026-12-07). */
   .card-name-zone .title span[lang="en"] {
-    margin-top: -20px;
+    translate: 0 -13px;
   }
 
   /* The card alone enlarges to the full screen; the
