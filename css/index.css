@@ -211,17 +211,16 @@ body.bg-switching .back__slide.active {
   overflow: hidden;
 }
 
-/* WebGL ripple rendering of the same background artwork
-   (js/bg-ripple.js, Mizuki 2026-12-04). The canvas mirrors
+/* WebGL living artwork in place of the background stills
+   (js/bg-null.js, Mizuki 2026-12-07; the canvas and body
+   class keep the ripple-era names). The canvas mirrors
    .back__shadow's card-sized geometry in the .back layer,
    below the slides (their labels still paint above it),
    and takes over from the DOM images only once it is
    actually drawing (body.bg-ripple-on); without WebGL, or
    with reduced motion, nothing changes. It carries NO CSS
    filter: a blur on an animated canvas forces a full-layer
-   repaint every frame, so the blur and both grayscale
-   steps are baked into the shader instead. Opacity mirrors
-   .back__img's 0.75. */
+   repaint every frame. Opacity mirrors .back__img's 0.75. */
 .back-ripple-gl {
   position: absolute;
   left: 50%;

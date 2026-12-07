@@ -23,7 +23,7 @@ const rootVisualScripts = [
   "menu.js",
   "lens-cursor.js",
     "gate-fog.js",
-  "bg-ripple.js",
+  "bg-null.js",
   "mobile.js",
   "p5.min.js",
   "page-nation.js",
