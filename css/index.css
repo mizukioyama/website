@@ -1225,8 +1225,9 @@ h2.title span {
   width: 104px;
   height: 104px;
   border: 1px solid #2e2e2e;
-  color: #2e2e2e;
-  -webkit-text-fill-color: #2e2e2e;
+  background-color: #2e2e2e;
+  color: #f4f6f9;
+  -webkit-text-fill-color: #f4f6f9;
   font-family: "Jost", sans-serif;
   font-size: 19px;
   font-weight: 100;
