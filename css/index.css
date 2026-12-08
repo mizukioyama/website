@@ -2593,11 +2593,14 @@ body.is-switching .card-guide-line::before {
   background-image: linear-gradient(to right, rgba(244, 246, 249, 0.85));
 }
 
-/* Slide 1 name in the same display font as slide 2's
-   title (Mizuki 2026-12-06): typeface only, the name
-   keeps its own paint. */
+/* Slide 1 name (Mizuki 2026-12-08): AB Ootori. The
+   previous face, ab-yuhitsukaisho (kept for slide 2's
+   title above), has no glyphs for 瑞・樹, so those two
+   characters of the name fell back to a serif. Ootori
+   covers all four. Typeface only, the name keeps its
+   own paint. */
 .content__slide:nth-child(odd) .title__inner {
-  font-family: "ab-yuhitsukaisho", "Noto Serif JP", serif;
+  font-family: "ab-ootori", "Noto Serif JP", serif;
 }
 
 
