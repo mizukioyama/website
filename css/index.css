@@ -2603,6 +2603,18 @@ body.is-switching .card-guide-line::before {
   font-family: "ab-ootori", "Noto Serif JP", serif;
 }
 
+/* FOUT gate for the slide 1 name (2026-12-08): while the
+   ayw7iuy kit is loading, the Typekit loader in index.html
+   keeps wf-loading on <html>; hold the name back until the
+   loader swaps it for wf-active, so the serif fallback
+   never flashes first. On the loader's 3s timeout the
+   class becomes wf-inactive and the name shows in the
+   fallback instead of staying hidden. Slide 2's title
+   (even) is not gated. */
+html.wf-loading .content__slide:nth-child(odd) .title__inner {
+  visibility: hidden;
+}
+
 
 /* The white field of the PC composition below is the
    card's ::before (a real child element would shift the
