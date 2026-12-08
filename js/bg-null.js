@@ -1,7 +1,11 @@
 /* Living artwork for the TOP page card (Mizuki 2026-12-07):
-   the confirmed "null" piece (two artworks, 202501 x 202402,
-   melting into each other) replaces the still card artwork
-   and the earlier ripple rendering. The fragment shader is
+   the confirmed "null" piece replaces the still card artwork
+   and the earlier ripple rendering. The material was the
+   202501 x 202402 pair until 2026-12-08, when Mizuki chose
+   the single artwork "Shinju" (img/shinju.jpg, u_single on,
+   material B bound to the same texture, as in the
+   canonical prototype) with the motion and reflection
+   settings unchanged. The fragment shader is
    the confirmed v6 shader verbatim (4-layer flow, 5 vortices,
    shear band, no periodic pulse); only the integration
    differs: the field is evaluated in viewport space so the
@@ -170,8 +174,8 @@
     };
     img.src = url;
   }
-  loadArt(texA, "img/202501.jpg");
-  loadArt(texB, "img/202402.jpg");
+  loadArt(texA, "img/shinju.jpg");
+  loadArt(texB, "img/shinju.jpg");
 
   var fbos = [], cur = 0, fbReady = 0;
   function makeFBOs() {
@@ -253,7 +257,7 @@
     gl.uniform1f(U(sceneProg, "u_t"), phase);
     gl.uniform2f(U(sceneProg, "u_res"), window.innerWidth, window.innerHeight);
     gl.uniform3f(U(sceneProg, "u_ptr"), pSmooth.x, pSmooth.y, pActive);
-    gl.uniform1f(U(sceneProg, "u_single"), 0);
+    gl.uniform1f(U(sceneProg, "u_single"), 1);
     gl.uniform1f(U(sceneProg, "u_aspectA"), texA.aspect);
     gl.uniform1f(U(sceneProg, "u_aspectB"), texB.aspect);
     gl.uniform1f(U(sceneProg, "u_fbReady"), fbReady);
