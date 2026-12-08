@@ -3479,6 +3479,10 @@ body.is-switching .card-guide-line::before {
   }
 }
 
+.card-name-mark--yura {
+  gap: 10px;
+}
+
 .card-name-mark--yura .mark-glyph svg {
   width: 58px;
   height: 58px;
