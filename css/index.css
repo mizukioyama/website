@@ -3491,3 +3491,35 @@ body.is-switching .card-guide-line::before {
   height: 58px;
 }
 
+
+
+/* Card text colour unified (Mizuki 2026-12-08): every text
+   inside the TOP card, the 01/02 numbers included, takes the
+   same flat colour as the "Abstract Artist" date strip and
+   its leading bar (#2e2e2e, var(--text)). The white +
+   difference treatment is dropped inside the card at PC
+   widths; SP and tablet keep their per-width treatment. */
+@media (min-width: 1025px) {
+  .card__slide:first-child .number,
+  .card__slide:nth-child(even) .number,
+  .content__slide .desc,
+  .content__slide .card-byline,
+  .content__slide .card-bigword,
+  .content__slide .card-bigword span,
+  .content__slide .card-points-head,
+  .content__slide .card-points,
+  .content__slide .card-points p,
+  .content__slide:nth-child(even) .card-points p,
+  .content__slide .button-wrap,
+  .content__slide .button-wrap .button {
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+    mix-blend-mode: normal;
+  }
+
+  /* The pill outline follows the unified colour so the VIEW
+     control keeps its shape on the white field. */
+  .content__slide .button-wrap .button {
+    border-color: var(--text);
+  }
+}
