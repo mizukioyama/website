@@ -1,11 +1,11 @@
 /* Living artwork for the TOP page card (Mizuki 2026-12-07):
    the confirmed "null" piece replaces the still card artwork
-   and the earlier ripple rendering. The material was the
-   202501 x 202402 pair until 2026-12-08, when Mizuki chose
-   the single artwork "Shinju" (img/shinju.jpg, u_single on,
-   material B bound to the same texture, as in the
-   canonical prototype) with the motion and reflection
-   settings unchanged. The fragment shader is
+   and the earlier ripple rendering. Materials, chosen by
+   Mizuki on the canonical prototype: 202501 x 202402 until
+   2026-12-08, then "Shinju" alone for a few hours, and
+   from 2026-12-08 evening the confirmed site setting is
+   the pair "Shinju" (img/shinju.jpg) x 202501 with
+   u_amp 1.6 and u_refl 0.7. The fragment shader is
    the confirmed v6 shader verbatim (4-layer flow, 5 vortices,
    shear band, no periodic pulse); only the integration
    differs: the field is evaluated in viewport space so the
@@ -15,7 +15,7 @@
    (u_grade) that would reproduce the still artwork's tone
    + composed grayscale is present but off: Mizuki chose
    the piece's own colours (2026-12-07). Light reflection
-   (u_refl, fixed at the confirmed 0.6) was added 2026-12-08
+   (u_refl, 0.7 in the current setting) was added 2026-12-08
    with the canonical update: normals from the warp gradient,
    a wandering light plus the pointer give specular
    highlights, and tilted areas reflect the facing artwork
@@ -175,7 +175,7 @@
     img.src = url;
   }
   loadArt(texA, "img/shinju.jpg");
-  loadArt(texB, "img/shinju.jpg");
+  loadArt(texB, "img/202501.jpg");
 
   var fbos = [], cur = 0, fbReady = 0;
   function makeFBOs() {
@@ -257,18 +257,18 @@
     gl.uniform1f(U(sceneProg, "u_t"), phase);
     gl.uniform2f(U(sceneProg, "u_res"), window.innerWidth, window.innerHeight);
     gl.uniform3f(U(sceneProg, "u_ptr"), pSmooth.x, pSmooth.y, pActive);
-    gl.uniform1f(U(sceneProg, "u_single"), 1);
+    gl.uniform1f(U(sceneProg, "u_single"), 0);
     gl.uniform1f(U(sceneProg, "u_aspectA"), texA.aspect);
     gl.uniform1f(U(sceneProg, "u_aspectB"), texB.aspect);
     gl.uniform1f(U(sceneProg, "u_fbReady"), fbReady);
-    gl.uniform1f(U(sceneProg, "u_amp"), 1.8);
+    gl.uniform1f(U(sceneProg, "u_amp"), 1.6);
     swirl *= .965;
     gl.uniform1f(U(sceneProg, "u_swirl"), swirl);
     var rect = canvas.getBoundingClientRect();
     gl.uniform4f(U(sceneProg, "u_rect"), rect.left, rect.top, rect.width, rect.height);
     gl.uniform2f(U(sceneProg, "u_view"), window.innerWidth, window.innerHeight);
     gl.uniform1f(U(sceneProg, "u_grade"), grade);
-    gl.uniform1f(U(sceneProg, "u_refl"), 0.6);
+    gl.uniform1f(U(sceneProg, "u_refl"), 0.7);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
