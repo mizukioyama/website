@@ -3053,6 +3053,14 @@ html.wf-loading .content__slide:nth-child(odd) .title__inner {
 }
 
 @media screen and (max-width: 599px) {
+  /* The number/date layer holds no controls, only text:
+     let taps fall through it to the card content. It sat
+     above the View button at this width and swallowed
+     every tap on it (Mizuki 2026-12-09). */
+  .card {
+    pointer-events: none;
+  }
+
   /* The card alone enlarges to the full screen; the
      white field and the text keep the card's original
      size (Mizuki 2026-12-04). The content boxes are
