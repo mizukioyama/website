@@ -1078,7 +1078,12 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
 .frame-initials {
   position: fixed;
   left: calc(3.125vw - 12px);
-  bottom: calc(10.44dvh - 39px);
+  /* The floor keeps the P label's lower edge clear of the
+     PREV link on short viewports and phones, where the
+     dvh term alone would let them overlap (the frame
+     surface is gone since 2026-12-10, so nothing covers
+     the crossing). Tall viewports keep the dvh position. */
+  bottom: max(calc(10.44dvh - 39px), calc(1.333dvh + 62px));
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -1268,13 +1273,14 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   .frame-label, .frame-initial, .frame-label::before { transition: none; }
 }
 
-/* Frame bottom-left: the previous-page link, two lines, just above
-   the frame's bottom strip. Filled by menu.js (setupFramePrev);
-   the first page keeps it hidden. */
+/* Frame bottom-left: the previous-page link, two lines, on the
+   bottom row with the copyright (lowered 2026-12-10 so the
+   P label expanding rightward passes above it). Filled by
+   menu.js (setupFramePrev); the first page keeps it hidden. */
 .frame-prev {
   position: fixed;
   left: calc(6.25vw + 28px);
-  bottom: calc(2.67dvh + 10px);
+  bottom: calc(1.333dvh - 6px);
   /* Below the frame's layer (-1): when a tab label's protrusion
      grows over this spot, the liquid passes in front of PREV
      instead of PREV floating on top of it. The frame SVG is
