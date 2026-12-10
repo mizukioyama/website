@@ -1377,3 +1377,11 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
 
 /* CALM: gradient rings rotate on hover only. */
 .lang-button:hover::before { animation: ring-spin 14s linear infinite; }
+
+/* Frame surface removed (Mizuki 2026-12-10): the frame's
+   filled surface is gone at every width and on every page;
+   only its text and links remain (band initials, I/P tabs,
+   PREV, copyright, Instagram). The SVG markup and the
+   liquid-frame code stay in place, so deleting this block
+   brings the surface back. */
+.site-frame, .site-frame-sp, .site-frame-tp { display: none; }
