@@ -42,6 +42,10 @@ form input[type="checkbox"]:focus-visible {
 /* 選択されたときだけラベルにスタイルを適用 */
 input[type="radio"]:checked+label {
    opacity: 1;
+   /* Underline so the selected state reads at a glance, not
+      by opacity alone (design check 2026-12-11). */
+   text-decoration: underline;
+   text-underline-offset: 6px;
 }
 
 /* チェックボックス */
