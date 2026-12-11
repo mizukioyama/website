@@ -319,4 +319,28 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="frameIgGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#79aebb" stop-opacity="0.95"/><stop offset="0.33" stop-color="#f9fafb" stop-opacity="0.95"/><stop offset="0.66" stop-color="#54648f" stop-opacity="0.95"/><stop offset="1" stop-color="#101918" stop-opacity="0.95"/></linearGradient></defs><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" stroke="url(#frameIgGrad)"/><circle cx="12" cy="12" r="4" stroke="url(#frameIgGrad)"/><circle cx="17.2" cy="6.8" r="0.6" fill="url(#frameIgGrad)" stroke="none"/></svg>
   </a>
   <div class="frame-copy">&copy; <span id="frameYear"></span> Mizuki Oyama</div>
+  <!-- Smartphone menu (Mizuki 2026-12-11, variant 3): at 767px and
+       below the frame initials give way to a hamburger button and
+       a full-screen dark menu with all eight links; a share button
+       sits above the copyright. Hidden at wider widths. -->
+  <button class="sp-menu-btn" type="button" aria-controls="sp-menu" aria-expanded="false" aria-label="Open navigation menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav class="sp-menu" id="sp-menu" aria-label="Primary navigation">
+    <ul>
+      <li class="sp-menu-item"><a href="@@SITE:@@"><span class="sp-menu-initial" aria-hidden="true">T</span><span class="sp-menu-name">Top</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:gallery.html@@"><span class="sp-menu-initial" aria-hidden="true">A</span><span class="sp-menu-name">Art Index</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:biography.html@@"><span class="sp-menu-initial" aria-hidden="true">B</span><span class="sp-menu-name">Biography</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:artist-statement.html@@"><span class="sp-menu-initial" aria-hidden="true">S</span><span class="sp-menu-name">Artist Statement</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:order.html@@"><span class="sp-menu-initial" aria-hidden="true">O</span><span class="sp-menu-name">Order</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:contact.html@@"><span class="sp-menu-initial" aria-hidden="true">C</span><span class="sp-menu-name">Contact</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:information.html@@"><span class="sp-menu-initial" aria-hidden="true">I</span><span class="sp-menu-name">Information</span></a></li>
+      <li class="sp-menu-item"><a href="@@SITE:policy.html@@"><span class="sp-menu-initial" aria-hidden="true">P</span><span class="sp-menu-name">Site Policy</span></a></li>
+    </ul>
+  </nav>
+  <button class="frame-share" type="button" aria-label="Share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.8 15.2 6.7M8.4 13.2l6.8 4.1"/></svg>
+  </button>
 </header>
