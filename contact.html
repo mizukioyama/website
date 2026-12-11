@@ -155,7 +155,7 @@
         <input type="radio" id="radio1" name="inquiryType" value="依頼" required>
         <label for="radio1"><span lang="ja">依頼</span><span lang="en">request</span></label>
 
-        <input type="radio" id="radio2" name="inquiryType" value="問い合わせ">
+        <input type="radio" id="radio2" name="inquiryType" value="問い合わせ" checked>
         <label for="radio2"><span lang="ja">問い合わせ</span><span lang="en">inquiry</span></label>
       </fieldset>
 
@@ -170,24 +170,24 @@
           </div>
 
           <div class="form-field col x-50">
-            <input type="email" id="email" name="email" class="input-text" autocomplete="email" maxlength="254" required>
+            <input type="email" id="email" name="email" class="input-text" autocomplete="email" inputmode="email" maxlength="254" required>
             <label for="email" class="label"><span class="required-marker">*</span> Email（メールアドレス）</label>
           </div>
         </div>
 
         <div class="form-field col x-100">
           <textarea id="message" name="message" class="input-text" maxlength="3000" required></textarea>
-          <label for="message" class="label label-text">Message（お問い合わせ内容）</label>
+          <label for="message" class="label label-text"><span class="required-marker">*</span> Message（お問い合わせ内容）</label>
         </div>
       </div>
 
       <div class="form-field col align-center">
         <label>
           <p>
-            Please review the Site Policy before submitting.
+            <span lang="ja">送信前にSite Policyをご確認ください。</span><span lang="en">Please review the Site Policy before submitting.</span>
             <br>
             <input type="checkbox" id="consent" name="consent" value="同意する" required disabled>
-            <span id="consent-text" class="consent-text">I have read and agree to the Site Policy.</span>
+            <span id="consent-text" class="consent-text"><span lang="ja">Site Policyを確認し、同意します。</span><span lang="en">I have read and agree to the Site Policy.</span></span>
           </p>
         </label>
         <button type="button" class="modal-open-label">Site Policy</button>

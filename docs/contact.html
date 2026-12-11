@@ -11,11 +11,11 @@
   <link rel="stylesheet" href="css/noise.css?v=b8f783b14583">
   <link rel="stylesheet" href="css/modal.css?v=069b2e076f69">
   <link rel="stylesheet" href="css/all.css?v=f0594ea2c59d">
-  <link rel="stylesheet" href="css/gallery.css?v=39f6bab8e53b">
+  <link rel="stylesheet" href="css/gallery.css?v=df831d4c3e57">
   <link rel="stylesheet" href="css/mobile.css?v=9907d6485d29">
-  <link rel="stylesheet" href="css/form.css?v=d01d2b69d606">
+  <link rel="stylesheet" href="css/form.css?v=477fc8e3eec7">
   <link rel="stylesheet" href="css/footer.css?v=cd9abfca178b">
-  <link rel="stylesheet" href="css/menu.css?v=bdfcc18499a1">
+  <link rel="stylesheet" href="css/menu.css?v=54af4fcf5858">
   <link rel="stylesheet" href="assets/css/user-settings.css?v=fabaf6a3e511">
   <link rel="stylesheet" href="css/page-transition.css?v=615c3157eaff">
   <script src="js/page-transition.js?v=c6a5158b00a8"></script>
@@ -27,7 +27,7 @@
 
   <script src="js/menu.js?v=4b76df8b7c56"></script>
   <script src="js/lens-cursor.js?v=21a3cfac3489"></script>
-  <script src="js/form.js?v=03e5c79b8921"></script>
+  <script src="js/form.js?v=c428945afad6"></script>
 
   <!-- Font -->
   <link rel="stylesheet" href="https://use.typekit.net/meg7mel.css">
@@ -155,7 +155,7 @@
         <input type="radio" id="radio1" name="inquiryType" value="依頼" required>
         <label for="radio1"><span lang="ja">依頼</span><span lang="en">request</span></label>
 
-        <input type="radio" id="radio2" name="inquiryType" value="問い合わせ">
+        <input type="radio" id="radio2" name="inquiryType" value="問い合わせ" checked>
         <label for="radio2"><span lang="ja">問い合わせ</span><span lang="en">inquiry</span></label>
       </fieldset>
 
@@ -170,24 +170,24 @@
           </div>
 
           <div class="form-field col x-50">
-            <input type="email" id="email" name="email" class="input-text" autocomplete="email" maxlength="254" required>
+            <input type="email" id="email" name="email" class="input-text" autocomplete="email" inputmode="email" maxlength="254" required>
             <label for="email" class="label"><span class="required-marker">*</span> Email（メールアドレス）</label>
           </div>
         </div>
 
         <div class="form-field col x-100">
           <textarea id="message" name="message" class="input-text" maxlength="3000" required></textarea>
-          <label for="message" class="label label-text">Message（お問い合わせ内容）</label>
+          <label for="message" class="label label-text"><span class="required-marker">*</span> Message（お問い合わせ内容）</label>
         </div>
       </div>
 
       <div class="form-field col align-center">
         <label>
           <p>
-            Please review the Site Policy before submitting.
+            <span lang="ja">送信前にSite Policyをご確認ください。</span><span lang="en">Please review the Site Policy before submitting.</span>
             <br>
             <input type="checkbox" id="consent" name="consent" value="同意する" required disabled>
-            <span id="consent-text" class="consent-text">I have read and agree to the Site Policy.</span>
+            <span id="consent-text" class="consent-text"><span lang="ja">Site Policyを確認し、同意します。</span><span lang="en">I have read and agree to the Site Policy.</span></span>
           </p>
         </label>
         <button type="button" class="modal-open-label">Site Policy</button>

@@ -1025,7 +1025,7 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
    140px, 18px, stacked vertically. */
 .frame-initials {
   position: fixed;
-  left: calc(3.125vw - 12px);
+  left: calc(3.125vw + 11px);
   /* The floor keeps the P label's lower edge clear of the
      PREV link on short viewports and phones, where the
      dvh term alone would let them overlap (the frame

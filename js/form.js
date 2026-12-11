@@ -132,39 +132,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
-  const requestOptions = document.createElement("fieldset");
-  requestOptions.className = "request-options";
-  requestOptions.hidden = true;
-  requestOptions.innerHTML = `
-    <legend><span lang="ja">依頼内容</span><span lang="en">Request type</span></legend>
-    <div class="request-option-list">
-      <input type="radio" id="request-order" name="requestCategory" value="オーダー制作">
-      <label for="request-order"><span lang="ja">オーダー制作</span><span lang="en">Commission</span></label>
-      <input type="radio" id="request-purchase" name="requestCategory" value="作品購入">
-      <label for="request-purchase"><span lang="ja">作品購入</span><span lang="en">Purchase</span></label>
-      <input type="radio" id="request-exhibition" name="requestCategory" value="展示・出展について">
-      <label for="request-exhibition"><span lang="ja">展示・出展について</span><span lang="en">Exhibition</span></label>
-      <input type="radio" id="request-work" name="requestCategory" value="仕事・制作のご依頼">
-      <label for="request-work"><span lang="ja">仕事・制作のご依頼</span><span lang="en">Work</span></label>
-      <input type="radio" id="request-other" name="requestCategory" value="その他">
-      <label for="request-other"><span lang="ja">その他</span><span lang="en">Other</span></label>
-    </div>
-  `;
-  if (primaryGroup) primaryGroup.insertAdjacentElement("afterend", requestOptions);
-  window.refreshPortfolioLanguageContent?.();
-
-  const requestCategoryInputs = Array.from(requestOptions.querySelectorAll('input[name="requestCategory"]'));
-  function setRequestMode(isRequest) {
-    requestOptions.hidden = !isRequest;
-    requestCategoryInputs.forEach(input => {
-      input.required = isRequest;
-      if (!isRequest) input.checked = false;
-    });
-  }
-  requestRadio?.addEventListener("change", () => setRequestMode(true));
-  inquiryRadio?.addEventListener("change", () => setRequestMode(false));
-  setRequestMode(Boolean(requestRadio?.checked));
-
   const honeypotWrap = document.createElement("div");
   honeypotWrap.className = "contact-honeypot";
   honeypotWrap.setAttribute("aria-hidden", "true");
@@ -188,23 +155,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const style = document.createElement("style");
   style.textContent = `
     .radio-group label { letter-spacing: 1px; }
-    .request-options { border: 0; padding: 0; margin: 1.75rem 0 .5rem; color: var(--inv); }
-    .request-options[hidden] { display: none !important; }
-    .request-options legend { margin-bottom: .85rem; font-size: clamp(var(--legacy-px-0_8), calc(var(--legacy-px-0_7) + .35vw), var(--legacy-px-1)); font-weight: 300; letter-spacing: 1px; opacity: .65; }
-    .request-options legend span { margin-left: .45rem; letter-spacing: 1px; }
-    .request-option-list { display: grid; grid-template-columns: repeat(3, max-content); grid-auto-rows: auto; column-gap: 24px; row-gap: 12px; justify-content: start; align-items: stretch; }
-    .request-option-list label { display: flex; flex-direction: column; justify-content: center; width: max-content; max-width: 100%; min-width: 44px; min-height: 44px; margin: 0 !important; padding: 4px 0; border: 0; border-bottom: 1px solid transparent; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; font-size: clamp(var(--legacy-px-0_75), calc(var(--legacy-px-0_68) + .3vw), var(--legacy-px-0_95)); line-height: 1.45; letter-spacing: 1px; font-weight: 300; opacity: .55; cursor: pointer; transition: opacity .25s ease, border-color .25s ease; box-sizing: border-box; }
-    .request-option-list label span { font-size: clamp(var(--legacy-px-0_66), calc(var(--legacy-px-0_5984) + .264vw), var(--legacy-px-0_836)); }
-    .request-option-list input[type="radio"]:checked + label { opacity: 1; background: transparent; border-bottom-color: currentColor; }
     .contact-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
     .form-status { min-height: 1.5em; margin: 1rem 0 0; font-size: clamp(var(--legacy-px-0_7), calc(var(--legacy-px-0_62) + .3vw), var(--legacy-px-0_85)); opacity: .7; }
     .submit-btn[disabled] { opacity: .4; cursor: wait; }
     @media screen and (max-width: 600px) {
-      .request-options { margin-top: 1.35rem; }
-      .request-option-list { grid-template-columns: repeat(3, max-content); column-gap: 24px; row-gap: 12px; justify-content: start; }
-      .request-option-list label { margin: 0 !important; padding: 2px 0; background: transparent; font-size: clamp(var(--legacy-px-0_68), 2.8vw, var(--legacy-px-0_82)); }
-      .request-option-list label span { font-size: clamp(var(--legacy-px-0_5984), 2.464vw, var(--legacy-px-0_7216)); }
-    }
+            }
   `;
   document.head.appendChild(style);
 
@@ -219,22 +174,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (!contactForm.reportValidity()) return;
     const selectedType = contactForm.querySelector('input[name="inquiryType"]:checked')?.value || "";
-    const selectedCategory = contactForm.querySelector('input[name="requestCategory"]:checked')?.value || "";
-    if (selectedType === "依頼" && !selectedCategory) {
-      setLocalizedText(status, "依頼内容を選択してください。", "Please select a request type.");
-      requestOptions.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
     if (formStartedAt && !formStartedAt.value) formStartedAt.value = String(Date.now());
     const formData = new FormData(contactForm);
-    formData.set("requestCategory", selectedCategory);
-    if (selectedType === "依頼" && selectedCategory) {
-      formData.set("inquiryType", "依頼");
-      formData.set("text", selectedCategory);
-      if (messageInput) formData.set("message", `依頼内容：${selectedCategory}\n${messageInput.value.trim()}`);
-    } else {
-      formData.set("text", "問い合わせ");
-    }
+    formData.set("text", selectedType || "問い合わせ");
     formData.set("formStartedAt", formStartedAt?.value || String(Date.now()));
     thanksOpener = document.activeElement !== document.body ? document.activeElement : submitButton;
     isSubmitting = true;
@@ -254,7 +196,6 @@ document.addEventListener("DOMContentLoaded", function () {
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       contactForm.reset();
-      setRequestMode(false);
       inputs.forEach(input => input.classList.remove("not-empty"));
       setLocalizedText(status, "送信しました。", "Your message has been sent.");
     } catch (error) {

@@ -1291,6 +1291,10 @@ main {
    the headings sat directly against the preceding paragraph.
    4rem matches the section gaps on Information / Yurayura. */
 #state.statement .statement-section-heading:not(:first-child) { margin-top: 7rem; }
+
+/* Order headings: no extra top margin on the element right
+   below, at every width (see the PC block for the 32px rule). */
+main.order-page h2 + :is(.timeline, .work) { margin-top: 0; }
 #state.statement :is(.work > p, .biography-section > p) {
   word-break: normal;
   overflow-wrap: break-word;
@@ -1386,6 +1390,11 @@ body.art-page:not(.home) main.gallery {
   /* Heading to body: 32px under every h2 in the group. */
   :is(.information-page, .order-page, .exhibition-page) h2,
   #policy h2 { margin-bottom: 32px; }
+
+  /* The element right under an Order heading adds no extra
+     top margin, so the gap stays at the unified 32px
+     (Mizuki 2026-12-11: the gap under headings was too wide). */
+  main.order-page h2 + :is(.timeline, .work) { margin-top: 0; }
 
   /* Paragraph gap between consecutive prose paragraphs. */
   :is(#state, #policy, .information-page, .order-page, .exhibition-page) .content p + p { margin-top: 16px; }
