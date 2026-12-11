@@ -502,7 +502,7 @@ function applyLocalizedContent(language) {
 
   if (isBilingualPage()) {
     localizedElements.forEach(element => {
-      if (element.closest('#thanksModal') || (element.closest('.modal-box') && document.getElementById('policy-modal-content'))) {
+      if (element.closest('#thanksModal') || element.closest('.frame-prev') || (element.closest('.modal-box') && document.getElementById('policy-modal-content'))) {
         element.style.display = element.lang === selectedLanguage ? '' : 'none';
       } else if (!showPersistentSubtitle(element)) element.style.display = 'block';
     });
