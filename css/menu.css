@@ -1391,3 +1391,118 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
    liquid-frame code stay in place, so deleting this block
    brings the surface back. */
 .site-frame, .site-frame-sp, .site-frame-tp { display: none; }
+
+/* Smartphone hamburger menu + share button (Mizuki 2026-12-11,
+   variant 3: full-screen dark menu, eight links). At 767px and
+   below the frame initials (right band and I/P) are replaced by
+   the hamburger; wider widths never show these elements. The
+   share button takes the Instagram slot above the copyright and
+   Instagram moves one slot up, keeping the right-edge axis and
+   the vertical rhythm. */
+.sp-menu-btn, .sp-menu, .frame-share { display: none; }
+@media screen and (max-width: 767px) {
+  #navArea #primary-navigation, .frame-initials { display: none; }
+  body.sp-menu-open { overflow: hidden; }
+  .sp-menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: fixed;
+    top: 36px;
+    right: calc(1.6667vw + 12px);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    z-index: 1102;
+    color: var(--inv);
+  }
+  .home .sp-menu-btn { color: var(--text); }
+  .sp-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  body.sp-menu-open .sp-menu-btn { color: #f4f6f9; }
+  body.sp-menu-open .sp-menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  body.sp-menu-open .sp-menu-btn span:nth-child(2) { opacity: 0; }
+  body.sp-menu-open .sp-menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .sp-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    z-index: 1101;
+    padding: 0 40px;
+    box-sizing: border-box;
+    background: rgb(34, 37, 39);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+  body.sp-menu-open .sp-menu { visibility: visible; opacity: 1; pointer-events: auto; }
+  .sp-menu ul { list-style: none; margin: 0; padding: 0; width: 100%; }
+  .sp-menu li { width: 100%; }
+  .sp-menu li { border-bottom: 1px solid rgba(244, 246, 249, 0.18); }
+  .sp-menu li:last-child { border-bottom: 0; }
+  .sp-menu a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    color: #f4f6f9;
+    text-decoration: none;
+  }
+  .sp-menu-initial {
+    width: 20px;
+    font-family: "Jost", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: rgba(244, 246, 249, 0.6);
+  }
+  .sp-menu-name {
+    font-family: "Jost", sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+  .sp-menu a[aria-current="page"] .sp-menu-initial { color: #f4f6f9; }
+  .sp-menu a[aria-current="page"] .sp-menu-name { text-decoration: underline; text-underline-offset: 6px; }
+  .frame-share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: calc(1.6667vw + 12px);
+    bottom: calc(1.333dvh + 16px);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    z-index: 1000;
+    color: var(--inv);
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+  }
+  .home .frame-share { color: var(--text); }
+  .frame-share:hover, .frame-share:focus-visible { opacity: 1; }
+  .frame-share svg { width: 24px; height: 24px; display: block; }
+  .frame-instagram { bottom: calc(1.333dvh + 66px); }
+}
+@media screen and (max-width: 600px) {
+  .sp-menu-btn { right: calc(1.667vw + 6px); }
+  .frame-share { right: calc(1.667vw + 6px); bottom: 26px; }
+  .frame-instagram { bottom: 74px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-menu, .sp-menu-btn span { transition: none; }
+}
