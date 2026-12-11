@@ -257,7 +257,7 @@ h1 {
   /*text-shadow: -1px -1px rgba(255, 255, 255, 0.5), 2px 2px 2px rgba(0, 0, 0, 0.95);
     background-image: linear-gradient(to right, var(--text), var(--bg));
     text-shadow: 0px 0px rgba(255, 255, 255, 0.25), 3px 2px 1px rgba(0, 0, 0);*/
-  background-image: linear-gradient(to right, #ffffff 0%, #d9d9d9 100%);
+  background-image: linear-gradient(to right, #ffffff -40%, transparent 100%);
   text-shadow: 0px 0px rgba(255, 255, 255, 0.25);
   /*
     background-size: 200%;
@@ -280,14 +280,6 @@ h1 {
     h1-liner var(--hour) linear infinite;*/
 }
 
-/* Page headings keep the gradient but drop the noise mask:
-   the mask ate whole letters and the page name was not
-   readable (Mizuki 2026-12-11, weaken the heading noise). */
-.h1-text h1.noise,
-.h1-text .subtext.noise {
-  mask: none;
-  animation: none;
-}
 
 .h1-text {
   position: relative;
@@ -1278,17 +1270,27 @@ main {
   font-size: var(--type-page-span-size);
 }
 #state.statement :is(.biography-section h2, .biography-section h3, .statement-section-heading) {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   overflow-wrap: break-word;
 }
-#state.statement .biography-section + .biography-section { margin-top: clamp(4rem, 10vmin, 7rem); }
+#state.statement .biography-section + .biography-section { margin-top: clamp(7rem, 17.5vmin, 12.25rem); }
+
+/* Section headings keep a scanline noise texture instead of
+   the radial mask, which ate the strokes and made the
+   headings unreadable as section dividers (Mizuki
+   2026-12-11: spacing wider, noise kept but readable). */
+#state.statement h2.noise {
+  animation: none;
+  mask: none;
+  background-image: repeating-linear-gradient(0deg, #ffffff 0, #ffffff 1.6px, #7d7d7d 1.6px, #7d7d7d 2.6px);
+}
 
 /* Section headings that follow body text get the same top space
    at every width (Mizuki 2026-11-23). This rule used to exist
    only in the small-screen block in mobile.css, so on desktop
    the headings sat directly against the preceding paragraph.
    4rem matches the section gaps on Information / Yurayura. */
-#state.statement .statement-section-heading:not(:first-child) { margin-top: 4rem; }
+#state.statement .statement-section-heading:not(:first-child) { margin-top: 7rem; }
 #state.statement :is(.work > p, .biography-section > p) {
   word-break: normal;
   overflow-wrap: break-word;
@@ -1389,7 +1391,7 @@ body.art-page:not(.home) main.gallery {
   :is(#state, #policy, .information-page, .order-page, .exhibition-page) .content p + p { margin-top: 16px; }
 
   /* Section gap: 128px, replacing 90 / 135 / 144px variants. */
-  #state.statement .biography-section + .biography-section { margin-top: 8rem; }
+  #state.statement .biography-section + .biography-section { margin-top: 14rem; }
   .gallery.statement .page-line, #policy .page-line { margin-top: 8rem; margin-bottom: 8rem; }
 
   /* Page-line spacing unified (Mizuki 2026-11-25): standalone
