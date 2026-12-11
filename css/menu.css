@@ -599,37 +599,18 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
   .home #langChange .ja, .home #langChange .en { color: var(--text); }
 }
 
-/* === Site frame header (2026-11-18; all widths since 2026-11-19) ===
-   The top bar is replaced by a fixed frame around the whole
-   viewport (inline SVG .site-frame in the shared header
-   component): a thin edge everywhere, a rectangle at the
-   top-left wrapping the brand and the language switch, and
-   a rectangle on the right wrapping the global menu. The
-   menu shows initials; the hovered or focused row switches
-   to its full label. One geometry at every width: tablets
-   and phones use the same ratios as PC, so on small screens
-   the brand is set smaller to stay on one line inside the
-   narrower rectangle (see the small-screen adjustments
-   after this block). Below 768px the frame is drawn by
-   .site-frame-sp, the same ratios in a 390x844 space, so
-   the corner arcs stay circular instead of stretching into
-   tall ellipses. The frame menu is permanent at every
-   width, so the drawer and the scroll-compact behaviour
-   are retired: menu.js treats every width as the desktop
-   (permanent) navigation. */
-.site-frame, .site-frame-sp, .site-frame-tp { display: none; }
-/* Home only: the frame wears the same ecru washi as the
-   TOP card's white field (Mizuki 2026-12-04), so the
-   header ships a .frame-washi group next to .frame-dark
-   in each frame SVG. It is hidden everywhere else, and
-   the frame's text (band initials, I/P tabs, copyright)
-   turns dark with it. While the liquid frame is live the
-   open label's tab is the frame itself, so the dark text
-   stays; only the no-liquid fallback keeps the dark tab,
-   and there the label text stays light. */
-.site-frame .frame-washi, .site-frame-sp .frame-washi, .site-frame-tp .frame-washi { display: none; }
-.home .site-frame .frame-dark, .home .site-frame-sp .frame-dark, .home .site-frame-tp .frame-dark { display: none; }
-.home .site-frame .frame-washi, .home .site-frame-sp .frame-washi, .home .site-frame-tp .frame-washi { display: inline; }
+/* === Frame header layout (2026-11-18; all widths since
+   2026-11-19) === The frame's filled surface was removed
+   2026-12-10 and its SVG markup deleted 2026-12-11; the
+   layout it defined remains: brand and language switch at
+   the top-left, initials menu on the right (hovered or
+   focused row switches to its full label), I/P at the
+   bottom-left, PREV and copyright along the bottom. The
+   menu is permanent at every width, so the drawer and the
+   scroll-compact behaviour are retired: menu.js treats
+   every width as the desktop (permanent) navigation.
+   Below 768px the hamburger menu replaces the initials
+   (see the end of this file). */
 .home #navArea .inner a.noise { color: var(--text); }
 .home .frame-initials, .home .frame-copy { color: var(--text); }
 /* The hover labels keep the link colour at every width
@@ -638,23 +619,6 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
    needed on the home page is gone. */
 @media screen {
   .header-bar { display: none; }
-  .site-frame {
-    display: block;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100dvh;
-    z-index: -1;
-    pointer-events: none;
-    /* The frame's shadow: a drop-shadow follows the frame
-       shape's alpha, so it falls along the inner contour
-       into the page with a uniform screen-space blur
-       (replaces the in-SVG blurred strokes, whose blur
-       stretched unevenly with the viewport). */
-    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 1));
-  }
-  .site-frame .frame-light { display: none; }
-  .home .site-frame { filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5)); }
 
   /* The brand and the language switch sit centred, both
      ways, in the frame's top-left rectangle (342x128 of
@@ -932,22 +896,6 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
    user over wrapping to two lines), and the language
    switch's grid is narrowed to fit the same rectangle. */
 @media screen and (max-width: 767px) {
-  /* Small screens draw the frame in a 390x844 space (same
-     ratios, circular corner arcs) instead of stretching
-     the 1440x900 frame. */
-  .site-frame { display: none; }
-  .site-frame-sp {
-    display: block;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100dvh;
-    z-index: -1;
-    pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 1));
-  }
-  .site-frame-sp .frame-light { display: none; }
-  .home .site-frame-sp { filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5)); }
   #header-container .header-inner { gap: 4px; }
   /* The shared 44px tap-target floor is wider than the
      24px band and pushes the initials off the right edge;
@@ -1140,23 +1088,6 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
   text-shadow: none;
 }
 
-/* While the liquid frame is live (menu.js adds .frame-liquid-on
-   to <html>), the frame's own contour draws the open label's
-   background and junctions: the label keeps only its text, and
-   the CSS fillet patches are hidden. Without the class (no JS,
-   reduced motion, touch), the labels keep their own
-   backgrounds and fillets. */
-html.frame-liquid-on #navArea .inner li a:hover .nav-label,
-html.frame-liquid-on #navArea .inner li a:focus-visible .nav-label,
-html.frame-liquid-on .frame-initials a:hover .frame-label,
-html.frame-liquid-on .frame-initials a:focus-visible .frame-label {
-  background-color: transparent;
-}
-html.frame-liquid-on #navArea .inner li a:is(:hover, :focus-visible)::after,
-html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible)::after,
-html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial::after {
-  opacity: 0;
-}
 .frame-label {
   position: absolute;
   left: calc(12px - 3.125vw);
@@ -1361,44 +1292,21 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   .frame-instagram svg { width: 30px; height: 30px; }
 }
 
-/* Portrait tablets (2026-11-23): the frame is drawn in a
-   native 800x1280 space (.site-frame-tp in the header), so
-   the corner arcs stay circular instead of stretching into
-   tall ellipses in the 1440x900 space. */
-@media screen and (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
-  .site-frame { display: none; }
-  .site-frame-tp {
-    display: block;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100dvh;
-    z-index: -1;
-    pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 1));
-  }
-  .site-frame-tp .frame-light { display: none; }
-  .home .site-frame-tp { filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5)); }
-}
-
 /* CALM: gradient rings rotate on hover only. */
 .lang-button:hover::before { animation: ring-spin 14s linear infinite; }
 
-/* Frame surface removed (Mizuki 2026-12-10): the frame's
-   filled surface is gone at every width and on every page;
-   only its text and links remain (band initials, I/P tabs,
-   PREV, copyright, Instagram). The SVG markup and the
-   liquid-frame code stay in place, so deleting this block
-   brings the surface back. */
-.site-frame, .site-frame-sp, .site-frame-tp { display: none; }
+/* Frame surface removed 2026-12-10; its SVG markup, the
+   liquid-frame code and the frame texture generator were
+   deleted 2026-12-11 (Mizuki). Only frame text and links
+   remain. */
 
 /* Smartphone hamburger menu + share button (Mizuki 2026-12-11,
    variant 3: full-screen dark menu, eight links). At 767px and
    below the frame initials (right band and I/P) are replaced by
    the hamburger; wider widths never show these elements. The
-   share button takes the Instagram slot above the copyright and
-   Instagram moves one slot up, keeping the right-edge axis and
-   the vertical rhythm. */
+   share button sits left of Instagram above the copyright
+   (moved beside it 2026-12-11 so Instagram clears the NEXT
+   circle at real-device viewport heights). */
 .sp-menu-btn, .sp-menu, .frame-share { display: none; }
 @media screen and (max-width: 767px) {
   #navArea #primary-navigation, .frame-initials { display: none; }
