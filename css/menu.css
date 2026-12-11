@@ -1427,6 +1427,7 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
     width: 24px;
     height: 2px;
     background: currentColor;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
   body.sp-menu-open .sp-menu-btn { color: #f4f6f9; }
@@ -1480,7 +1481,7 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
     align-items: center;
     justify-content: center;
     position: fixed;
-    right: calc(1.6667vw + 12px);
+    right: calc(1.6667vw + 64px);
     bottom: calc(1.333dvh + 16px);
     width: 44px;
     height: 44px;
@@ -1495,13 +1496,11 @@ html.frame-liquid-on .frame-initials a:is(:hover, :focus-visible) .frame-initial
   }
   .home .frame-share { color: var(--text); }
   .frame-share:hover, .frame-share:focus-visible { opacity: 1; }
-  .frame-share svg { width: 24px; height: 24px; display: block; }
-  .frame-instagram { bottom: calc(1.333dvh + 66px); }
+  .frame-share svg { width: 24px; height: 24px; display: block; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45)); }
 }
 @media screen and (max-width: 600px) {
   .sp-menu-btn { right: calc(1.667vw + 6px); }
-  .frame-share { right: calc(1.667vw + 6px); bottom: 26px; }
-  .frame-instagram { bottom: 74px; }
+  .frame-share { right: calc(1.667vw + 58px); bottom: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sp-menu, .sp-menu-btn span { transition: none; }
