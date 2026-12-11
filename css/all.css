@@ -758,3 +758,11 @@ body.lens-cursor-on * {
 @keyframes ring-spin {
   to { --ring-angle: 570deg; }
 }
+
+/* External links carry a diagonal arrow; internal links use
+   a straight arrow where an arrow is shown (Mizuki
+   2026-12-12). Icon-only links (Instagram) are excluded. */
+a[target="_blank"]:not(.frame-instagram)::after {
+  content: " \2197";
+  font-size: 0.85em;
+}
