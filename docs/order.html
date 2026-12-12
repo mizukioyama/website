@@ -372,10 +372,40 @@
 
             .order-page .order-cta::after {
                 content: " \2192";
+                display: inline-block;
+                transition: transform 250ms ease;
+            }
+
+            /* Hover: the underline draws in and the arrow
+               slides right; no scaling, which clipped the
+               text (Mizuki 2026-12-12). */
+            .order-page .order-cta {
+                background-image: linear-gradient(#fff, #fff);
+                background-repeat: no-repeat;
+                background-position: left bottom;
+                background-size: 0% 1px;
+                transition: background-size 300ms ease;
             }
 
             .order-page .order-cta:hover {
-                border-bottom-color: #fff;
+                border-bottom-color: rgba(255, 255, 255, 0.8);
+                background-size: 100% 1px;
+                transform: none;
+            }
+
+            .order-page .order-cta:hover::after {
+                transform: translateX(4px);
+            }
+
+            .order-page .order-cta:active {
+                transform: none;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .order-page .order-cta,
+                .order-page .order-cta::after {
+                    transition: none;
+                }
             }
 
         @media (max-width: 768px) {
