@@ -894,6 +894,18 @@ function showModal(item) {
     const prevLabel = lang === "ja" ? "前の作品" : "Previous";
     const nextLabel = lang === "ja" ? "次の作品" : "Next";
 
+    // Purchase availability (Mizuki 2026-12-12): analog works
+    // from 2026 and "Chosen" are available as originals; digital
+    // works as NFT or washi print (NFT in preparation); others
+    // vary and need consultation.
+    const isDigital = categories.includes("Digital");
+    const isOriginalAvailable = (Number(year) >= 2026 && categories.includes("Paint")) || item.title.ja === "挑戦";
+    const availabilityMessage = isOriginalAvailable
+        ? (lang === "ja" ? "購入可能（原画）" : "Available (original)")
+        : isDigital
+            ? (lang === "ja" ? "購入可能（NFT・和紙プリント／NFT準備中）" : "Available (NFT or washi print; NFT in preparation)")
+            : (lang === "ja" ? "物によって購入できますが要相談" : "Availability varies; please inquire");
+
     // 言語別メッセージ
     const inquiryMessage = lang === "ja"
         ? `作品「${item.title.ja}」についてのお問い合せ、購入は当WebサイトのContactページのフォームよりご連絡ください。`
@@ -911,6 +923,7 @@ function showModal(item) {
             <div class="gallery-modal-metadata">
                 <p>${truncateText(item.caption[lang])}</p>
                 <p>${truncateText(item.textContent[lang])}</p>
+                <p class="gallery-modal-availability">${availabilityMessage}</p>
             </div>
             <div class="gallery-modal-ornament" aria-hidden="true"></div>
             <div class="modal-text">
