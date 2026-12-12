@@ -366,8 +366,28 @@
                 padding: 12px 2px;
             }
 
+            /* Same white-line draw as the other links
+               (all.css a::before): a 10px line at the left
+               grows to 110% on hover (Mizuki 2026-12-12). */
             .order-page .order-cta::before {
-                display: none;
+                content: "";
+                position: absolute;
+                display: block;
+                width: 10px;
+                height: 1px;
+                left: -10px;
+                bottom: 0;
+                padding: 0;
+                background: #fff;
+                -webkit-mask: none;
+                mask: none;
+                opacity: 1;
+                transition: all 0.5s ease;
+            }
+
+            .order-page .order-cta:hover::before {
+                width: 110%;
+                opacity: 1;
             }
 
             .order-page .order-cta::after {
@@ -376,20 +396,12 @@
                 transition: transform 250ms ease;
             }
 
-            /* Hover: the underline draws in and the arrow
-               slides right; no scaling, which clipped the
-               text (Mizuki 2026-12-12). */
-            .order-page .order-cta {
-                background-image: linear-gradient(#fff, #fff);
-                background-repeat: no-repeat;
-                background-position: left bottom;
-                background-size: 0% 1px;
-                transition: background-size 300ms ease;
-            }
-
+            /* Hover: the white line draws left to right
+               (above) and the arrow slides right; no
+               scaling, which clipped the text (Mizuki
+               2026-12-12). */
             .order-page .order-cta:hover {
                 border-bottom-color: rgba(255, 255, 255, 0.8);
-                background-size: 100% 1px;
                 transform: none;
             }
 
