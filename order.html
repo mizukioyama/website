@@ -346,10 +346,10 @@
             }
         }
 
-        /* PC: underline + arrow text link instead of the
-           liquid-glass pill (Mizuki 2026-12-12). The noise
-           mask is dropped so the text stays readable. */
-        @media (min-width: 769px) {
+        /* Underline + arrow text link instead of the
+           liquid-glass pill, all widths (Mizuki
+           2026-12-12). The noise mask is dropped so the
+           text stays readable. */
             .order-page .order-cta {
                 mask: none;
                 animation: none;
@@ -363,7 +363,7 @@
                 border: none;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.8);
                 border-radius: 0;
-                padding: 8px 2px;
+                padding: 12px 2px;
             }
 
             .order-page .order-cta::before {
@@ -377,7 +377,6 @@
             .order-page .order-cta:hover {
                 border-bottom-color: #fff;
             }
-        }
 
         @media (max-width: 768px) {
             .order-page .history-table col.history-year-column {
