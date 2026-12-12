@@ -1413,3 +1413,20 @@ html:has(.page-transition-overlay) #header-container > .static-primary-navigatio
 @media (prefers-reduced-motion: reduce) {
   .sp-menu, .sp-menu-btn span { transition: none; }
 }
+
+/* Translucent ground for the fixed language switch on
+   small screens, so scrolled text does not show through
+   (Mizuki 2026-12-12). Placed after the solid-letters
+   rule, whose background shorthand would otherwise win. */
+@media screen and (max-width: 767px) {
+  body:not(.home) #langChange .lang-button.ja,
+  body:not(.home) #langChange .lang-button.en {
+    background-color: rgba(20, 22, 24, 0.94);
+    /* The inactive button's 0.65 opacity would let scrolled
+       text show through the ground; dim the letters instead. */
+    opacity: 1;
+  }
+  body:not(.home) #langChange .lang-button:not(.active) {
+    color: rgba(244, 246, 249, 0.65);
+  }
+}
