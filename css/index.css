@@ -3506,6 +3506,33 @@ html.wf-loading .content__slide:nth-child(odd) .title__inner {
   gap: 10px;
 }
 
+/* English name in script (Allura, Mizuki
+   2026-12-14, decision 293-B). The script runs wider
+   than the Jost capitals, so slide 1's square widens
+   to the left; its right edge and height stay. */
+.card-name-mark:not(.card-name-mark--yura) {
+  width: 134px;
+}
+
+.card-name-mark .mark-words--script {
+  top: -2px;
+  font-family: "Allura", cursive;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1025px) {
+  .card-name-mark:not(.card-name-mark--yura) {
+    width: 148px;
+  }
+
+  .card-name-mark .mark-words--script {
+    font-size: 23px;
+  }
+}
+
 .card-name-mark--yura .mark-glyph svg {
   width: 58px;
   height: 58px;
