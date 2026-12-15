@@ -2,14 +2,6 @@
 <html lang="ja" data-background-accent="trunkSphere">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GF2JB9YGK3"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-GF2JB9YGK3');
-  </script>
   <script src="js/background-system-config.js?v=3b4f877108e7"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -33,7 +25,7 @@
 
     <!-- 背景用 JavaScript -->
 
-    <script src="js/menu.js?v=4b76df8b7c56"></script>
+    <script src="js/menu.js?v=814341d6c3e7"></script>
     <script src="js/lens-cursor.js?v=21a3cfac3489"></script>
 
     <!-- Font -->
@@ -101,11 +93,11 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
-        script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline' https://www.googletagmanager.com;
+        script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline';
         style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net;
         font-src 'self' https://use.typekit.net https://fonts.gstatic.com;
         img-src 'self' data: https:;
-        connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com;
+        connect-src 'self';
         object-src 'none';
     ">
 
