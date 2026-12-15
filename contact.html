@@ -246,6 +246,34 @@
 
 
   <style>
+    /* Form improvement (2026-12-16): bring the form into the
+       first view. PC/tablet landscape halves the gap under the
+       hero; phones show the form before the intro text. */
+    @media screen and (min-width: 600px) and (orientation: landscape), screen and (min-width: 1200px) {
+      #contact .content,
+      #contact .contact-form { margin-top: 18vmin; }
+    }
+    @media screen and (max-width: 599px) {
+      #contact { display: flex; flex-direction: column; }
+      #contact .h1-text { order: 1; margin-bottom: 1rem; min-height: 38svh; }
+      #contact .contact-form { order: 2; margin-top: 0; }
+      #contact .content { order: 3; margin-top: 3rem; }
+      #contact .contact-alt { order: 4; }
+    }
+    /* Tap targets and state clarity. */
+    .radio-group label { padding: 0.625rem 0.25rem; }
+    #contactForm label:has(#consent) { padding: 0.625rem 0; }
+    .contact-form .input-text:user-invalid {
+      outline: 1px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #consent:disabled + .consent-text { opacity: 0.45; }
+    .modal-open-label {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      min-height: 44px;
+    }
+
     .contact-alt {
       grid-column: 1 / -1;
       width: 100%;
