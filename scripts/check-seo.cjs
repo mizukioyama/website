@@ -14,7 +14,7 @@ const canonicalPersonJobTitle = "Abstract Artist";
 const confirmedPersonSameAs = [
    "https://camp-fire.jp/profile/OyamaMizuki",
    "https://note.com/merry_ruff8755",
-   "https://www.instagram.com/1998_m.oyama/"
+   "https://www.instagram.com/o.mizuki_1998/"
 ];
 const retiredDomains = [
    "oyama-artist-gallery.online",
