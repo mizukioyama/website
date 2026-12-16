@@ -1570,14 +1570,14 @@ html[lang="en"] .content__slide.exit .title__inner {
 .button {
   display: inline-block;
   font-weight: inherit;
-  font-size: 12px;
+  font-size: 11px;
   min-height: 44px;
   box-sizing: border-box;
   width: min(100%, 240px);
   text-align: center;
   color: var(--inv);
   line-height: 1;
-  letter-spacing: var(--tracking-ui-015);
+  letter-spacing: 0.08em;
   padding: 15px 20px;
   margin: 0 auto;
   position: relative;
