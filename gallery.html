@@ -8,7 +8,14 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-GF2JB9YGK3');
+    gtag('config', 'G-GF2JB9YGK3', new URLSearchParams(location.search).get('traffic_type')==='internal' ? {traffic_type:'internal'} : {});
+  </script>
+  <script>
+    (function(){var p=new URLSearchParams(location.search);if(p.get('traffic_type')==='internal'){gtag('set',{traffic_type:'internal'});}
+    if(/gallery/.test(location.pathname)){gtag('event','gallery_view');}
+    document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!a.href)return;
+    if(a.href.indexOf('booth.pm')>-1){gtag('event','booth_click',{link_url:a.href});}
+    else if(a.href.indexOf('contact.html')>-1||a.href.indexOf('mailto:')===0){gtag('event','contact_click',{link_url:a.href});}});})();
   </script>
   <script src="js/background-system-config.js"></script>
   <meta charset="UTF-8">
